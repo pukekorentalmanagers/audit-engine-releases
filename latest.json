@@ -1,0 +1,5 @@
+{
+  "version": "1.55",
+  "notes": "The version number shows at the top right. Settings > Share & about can check for updates, and the Home page tells you when a new version is ready. Update now installs it and keeps the previous one as Audit Engine.old.exe.",
+  "exe": "Audit Engine.exe"
+}
