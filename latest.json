@@ -1,5 +1,5 @@
 {
-  "version": "1.58",
-  "notes": "OneDrive sharing can now be checked with Microsoft 365: once your administrator registers Audit Engine and you sign in (Settings > Portfolio & reports > Microsoft 365), each property shows who its Owner and tenant folders are shared with, compared with the owner's and tenant's emails. Without signing in, you tick it off yourself as in 1.57.",
+  "version": "1.59",
+  "notes": "Microsoft 365 sign-in needs no set-up: Pukeko's registration is built in, so just click Sign in to Microsoft 365 (Settings > Portfolio & reports). New versions are now noticed within the hour.",
   "exe": "Audit Engine.exe"
 }
