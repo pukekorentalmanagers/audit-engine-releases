@@ -1,5 +1,5 @@
 {
- "version": "1.70",
- "notes": "Inspection photos: photos taken in Palace Liquid (no location) are matched to the inspection report they appear in, so the right ones are ticked even with several inspections in a day.",
+ "version": "1.71",
+ "notes": "New: do inspections on your phone (Settings > Portfolio & reports > Inspections on your phone). Import makes the report PDF and files the photos by room.",
  "exe": "Audit Engine.exe"
 }
