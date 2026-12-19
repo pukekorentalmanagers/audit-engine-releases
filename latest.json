@@ -1,5 +1,5 @@
 {
-  "version": "1.60",
-  "notes": "Microsoft 365 sign-in needs no set-up: Pukeko's registration is built in, so just click Sign in to Microsoft 365 (Settings > Portfolio & reports). New versions are now noticed within the hour. (1.60 fixes a fault in 1.59.)",
+  "version": "1.61",
+  "notes": "New Rename document\u2026 button on every document check: a window fills in the type, options, result and date from the current name and (where it can be read) the document itself. Open the document to check, then click Rename.",
   "exe": "Audit Engine.exe"
 }
