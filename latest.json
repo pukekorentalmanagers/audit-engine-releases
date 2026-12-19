@@ -1,5 +1,5 @@
 {
-  "version": "1.63",
-  "notes": "Adding a property photo now opens Windows' file window straight in your Camera Roll, and photos still stored only in OneDrive are downloaded as they're picked.",
-  "exe": "Audit Engine.exe"
+ "version": "1.64",
+ "notes": "Simpler Home tiles: just the address, owner, tenant and property photo, with the coloured status strip down the left side.",
+ "exe": "Audit Engine.exe"
 }
