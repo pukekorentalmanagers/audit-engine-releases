@@ -1,5 +1,5 @@
 {
- "version": "1.65",
- "notes": "Change any property photo in Settings > Portfolio & reports > Property photos. Tiles with no photo show the last inspection date.",
+ "version": "1.66",
+ "notes": "Inspection photos: shows progress while searching, can be stopped, and no longer hangs on photos OneDrive cannot download.",
  "exe": "Audit Engine.exe"
 }
