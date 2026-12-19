@@ -1,5 +1,5 @@
 {
- "version": "1.69",
- "notes": "Inspection photos: photos with no date or location saved in them (e.g. from an inspection app) are now shown, by the time in their name. Tick all / Untick all buttons.",
+ "version": "1.70",
+ "notes": "Inspection photos: photos taken in Palace Liquid (no location) are matched to the inspection report they appear in, so the right ones are ticked even with several inspections in a day.",
  "exe": "Audit Engine.exe"
 }
