@@ -1,5 +1,5 @@
 {
- "version": "1.68",
- "notes": "Inspection photos: dates with photos already saved in the property Photos folder show how many, and clicking one shows them straight away (no camera roll search).",
+ "version": "1.69",
+ "notes": "Inspection photos: photos with no date or location saved in them (e.g. from an inspection app) are now shown, by the time in their name. Tick all / Untick all buttons.",
  "exe": "Audit Engine.exe"
 }
