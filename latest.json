@@ -1,5 +1,5 @@
 {
-  "version": "1.61",
-  "notes": "New Rename document\u2026 button on every document check: a window fills in the type, options, result and date from the current name and (where it can be read) the document itself. Open the document to check, then click Rename.",
+  "version": "1.62",
+  "notes": "Inspection photos: on a property, pick an inspection date and Audit Engine finds the camera roll photos taken there that day (by date and location) and copies the ones you tick into Photos/<date>. Property photos on the Home tiles: click an empty tile to add one; its location tells Audit Engine where the property is.",
   "exe": "Audit Engine.exe"
 }
