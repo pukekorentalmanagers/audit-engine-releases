@@ -1,5 +1,5 @@
 {
- "version": "1.67",
- "notes": "Fixes Inspection photos closing without showing anything when no photos were found. Unexpected errors are now shown instead of nothing happening.",
+ "version": "1.68",
+ "notes": "Inspection photos: dates with photos already saved in the property Photos folder show how many, and clicking one shows them straight away (no camera roll search).",
  "exe": "Audit Engine.exe"
 }
