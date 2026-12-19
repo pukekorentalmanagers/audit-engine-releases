@@ -1,5 +1,5 @@
 {
-  "version": "1.59",
-  "notes": "Microsoft 365 sign-in needs no set-up: Pukeko's registration is built in, so just click Sign in to Microsoft 365 (Settings > Portfolio & reports). New versions are now noticed within the hour.",
+  "version": "1.60",
+  "notes": "Microsoft 365 sign-in needs no set-up: Pukeko's registration is built in, so just click Sign in to Microsoft 365 (Settings > Portfolio & reports). New versions are now noticed within the hour. (1.60 fixes a fault in 1.59.)",
   "exe": "Audit Engine.exe"
 }
