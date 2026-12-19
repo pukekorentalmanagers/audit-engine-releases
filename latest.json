@@ -1,5 +1,5 @@
 {
- "version": "1.71",
- "notes": "New: do inspections on your phone (Settings > Portfolio & reports > Inspections on your phone). Import makes the report PDF and files the photos by room.",
+ "version": "1.72",
+ "notes": "New: Monthly reports (Home page) - a PDF per property of what Audit Engine did that month, to attach to the Palace diary, with invoices to enter in Palace. Also includes the phone inspection app (1.71).",
  "exe": "Audit Engine.exe"
 }
