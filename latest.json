@@ -1,5 +1,5 @@
 {
- "version": "1.66",
- "notes": "Inspection photos: shows progress while searching, can be stopped, and no longer hangs on photos OneDrive cannot download.",
+ "version": "1.67",
+ "notes": "Fixes Inspection photos closing without showing anything when no photos were found. Unexpected errors are now shown instead of nothing happening.",
  "exe": "Audit Engine.exe"
 }
