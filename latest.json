@@ -1,5 +1,5 @@
 {
-  "version": "1.57",
-  "notes": "New OneDrive sharing check: tick when a property's folder is shared with the owner and with the tenant (from the check or the New tenant / Inheriting a tenant checklists).",
+  "version": "1.58",
+  "notes": "OneDrive sharing can now be checked with Microsoft 365: once your administrator registers Audit Engine and you sign in (Settings > Portfolio & reports > Microsoft 365), each property shows who its Owner and tenant folders are shared with, compared with the owner's and tenant's emails. Without signing in, you tick it off yourself as in 1.57.",
   "exe": "Audit Engine.exe"
 }
