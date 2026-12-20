@@ -1,6 +1,6 @@
 {
- "version": "2.32",
- "notes": "Settings tidied up: new This computer and Palace imports tabs, every section opens and closes, and any \"Settings > ...\" wording is a link that jumps straight there.",
+ "version": "2.33",
+ "notes": "The property photo now shows at the top of each property page. Click it to go back to Home. Turn it off in Settings > Portfolio & reports > Property photos.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": []
