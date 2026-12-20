@@ -1,5 +1,5 @@
 {
-  "version": "1.80",
-  "notes": "Clearer photo captions in inspection reports (room and photo number).",
+  "version": "1.81",
+  "notes": "Photo storage: four photo sizes, built-in compression of saved photos, and moving older photos to an external drive.",
   "exe": "Audit Engine.exe"
 }
