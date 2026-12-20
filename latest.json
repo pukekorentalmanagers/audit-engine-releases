@@ -1,6 +1,6 @@
 {
- "version": "2.35",
- "notes": "Keys you have made now have a Resend email button. Also fixes the error on Settings > This computer and shows the property photo on each property page.",
+ "version": "2.36",
+ "notes": "Owner with several properties: pick Same owner as another property in the Owner section (or Set up a new property) to fill in their details.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": []
