@@ -1,6 +1,6 @@
 {
- "version": "2.26",
- "notes": "Audit Engine now uses keys. If you used it before, it keeps working for 30 days: ask for your key and enter it in Settings > Share & about.",
+ "version": "2.27",
+ "notes": "Trial key messages now include the download link and set-up steps, with an Open in email button.",
  "exe": "Audit Engine.exe",
  "revoked": []
 }
