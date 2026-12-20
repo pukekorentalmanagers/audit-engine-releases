@@ -1,5 +1,5 @@
 {
-  "version": "1.81",
-  "notes": "Photo storage: four photo sizes, built-in compression of saved photos, and moving older photos to an external drive.",
+  "version": "1.82",
+  "notes": "Property page sections fold away, with a red or amber strip on any section that needs attention.",
   "exe": "Audit Engine.exe"
 }
