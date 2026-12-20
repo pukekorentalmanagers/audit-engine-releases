@@ -1,5 +1,5 @@
 {
- "version": "2.13",
- "notes": "Read scans…: on a property's Folder structure line or Folder tree page. Finds scanned documents in the property's folders, lets you tick which folders to read, shows how long it will take, and skips anything already read (so inspection photos never come up again).",
+ "version": "2.14",
+ "notes": "Tidier Folder tree: the property page's Open folder button is now Folder tree… (double-click the house there to open the property folder). The compliance dot sits inside each folder, names are plain bold, and folders with lots of dated folders inside (Photos, Inspections) can be opened and closed with the small arrows.",
  "exe": "Audit Engine.exe"
 }
