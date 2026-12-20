@@ -1,5 +1,5 @@
 {
- "version": "2.10",
- "notes": "New Folder tree for each property (button on the Folder structure check): red/amber/green shows whether each folder holds what it should, grey/yellow shows empty or has files (with a count), Import document… on every folder, + Sub-folder, and double-click to open.",
+ "version": "2.11",
+ "notes": "Folder tree: after importing a document you're offered to rename it the standard way (type, result, date), using the same rename window as the Compliance checks.",
  "exe": "Audit Engine.exe"
 }
