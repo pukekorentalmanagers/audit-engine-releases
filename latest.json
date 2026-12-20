@@ -1,5 +1,5 @@
 {
- "version": "2.7",
- "notes": "Your page layout (button order, section order, open sections, sorting) is now saved with your settings, so it's kept even if the browser is cleared or changed.",
+ "version": "2.8",
+ "notes": "New installs now start with the standard Pukeko layout. 'Run an audit' is now 'Set up & run audit', with its own help and settings buttons.",
  "exe": "Audit Engine.exe"
 }
