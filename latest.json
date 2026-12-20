@@ -1,5 +1,5 @@
 {
- "version": "1.96",
- "notes": "Settings > Folder structure > Sync folders in all properties: moves your own folders in existing properties to match the folder tree (only where they exist), and can create missing standard folders. Shows the list first.",
+ "version": "1.97",
+ "notes": "The folder sync button is now called \"Sync folder structure across all property folders\".",
  "exe": "Audit Engine.exe"
 }
