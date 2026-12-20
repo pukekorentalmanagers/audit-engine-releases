@@ -1,5 +1,5 @@
 {
- "version": "1.89",
- "notes": "New Records and reporting section: a summary report saved automatically for each property every month, plus sent emails and reports with buttons to open their folders.",
+ "version": "1.90",
+ "notes": "Compliance score for each property, recorded daily, shown as a line graph at the bottom of the property page and available in reports.",
  "exe": "Audit Engine.exe"
 }
