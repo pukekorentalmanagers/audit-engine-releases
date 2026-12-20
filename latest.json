@@ -1,5 +1,5 @@
 {
- "version": "2.14",
- "notes": "Tidier Folder tree: the property page's Open folder button is now Folder tree… (double-click the house there to open the property folder). The compliance dot sits inside each folder, names are plain bold, and folders with lots of dated folders inside (Photos, Inspections) can be opened and closed with the small arrows.",
+ "version": "2.15",
+ "notes": "Folder tree: every folder is yellow again. The dot inside shows red = not compliant, blue = to check, green = OK, grey = empty, and a Show dots tick box turns the dots on and off.",
  "exe": "Audit Engine.exe"
 }
