@@ -1,5 +1,5 @@
 {
- "version": "2.15",
- "notes": "Folder tree: every folder is yellow again. The dot inside shows red = not compliant, blue = to check, green = OK, grey = empty, and a Show dots tick box turns the dots on and off.",
+ "version": "2.16",
+ "notes": "\"To check\" is now blue everywhere (Compliance list, section strips, Home tiles, reports and help), matching the Folder tree. Red still means action needed and green means OK.",
  "exe": "Audit Engine.exe"
 }
