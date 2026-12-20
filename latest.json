@@ -1,5 +1,5 @@
 {
- "version": "1.92",
- "notes": "Every section on the Home and property pages now has a ? button explaining what it is for and how it connects to the rest of Audit Engine. Help > Each section explained lists them all.",
+ "version": "1.93",
+ "notes": "The Reports box now displays properly, and has a button to open the Rental Inspections folder, where inspection reports are kept.",
  "exe": "Audit Engine.exe"
 }
