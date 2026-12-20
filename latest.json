@@ -1,6 +1,6 @@
 {
- "version": "2.27",
- "notes": "Trial key messages now include the download link and set-up steps, with an Open in email button.",
+ "version": "2.28",
+ "notes": "Trial keys can now be locked to one computer. Each computer has a code shown on the key page and in Settings > Share & about.",
  "exe": "Audit Engine.exe",
  "revoked": []
 }
