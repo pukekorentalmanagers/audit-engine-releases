@@ -1,5 +1,5 @@
 {
- "version": "1.87",
- "notes": "Summary report on the property page (tick what goes in, grouped by section), a Report button in each section, and Compliance can be dragged too.",
+ "version": "1.88",
+ "notes": "Open folder buttons on Inspections and Work orders, a copy of every sent email kept in the property folder, and Tidy folder names for consistent folder names.",
  "exe": "Audit Engine.exe"
 }
