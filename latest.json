@@ -1,5 +1,5 @@
 {
- "version": "2.8",
- "notes": "New installs now start with the standard Pukeko layout. 'Run an audit' is now 'Set up & run audit', with its own help and settings buttons.",
+ "version": "2.9",
+ "notes": "Tenants and Owners pages: new 'Edit tenant details' and 'Edit owner details' buttons take you straight to that property's Tenancy or Owner section.",
  "exe": "Audit Engine.exe"
 }
