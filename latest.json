@@ -1,5 +1,5 @@
 {
- "version": "2.12",
- "notes": "Scanned documents can now be read: Windows' own text reader (OCR) reads scans and photos of documents on your computer, so the Rename window and the checks can find dates, results and Fixed/Periodic. Try it in Settings > Portfolio & reports > Scanned documents.",
+ "version": "2.13",
+ "notes": "Read scans…: on a property's Folder structure line or Folder tree page. Finds scanned documents in the property's folders, lets you tick which folders to read, shows how long it will take, and skips anything already read (so inspection photos never come up again).",
  "exe": "Audit Engine.exe"
 }
