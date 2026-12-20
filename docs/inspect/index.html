@@ -54,7 +54,7 @@ label{display:block;font-size:13px;color:var(--muted);margin:8px 0 3px}
 <input type="file" id="library" accept="image/*" multiple style="display:none">
 <script>
 'use strict';
-const APPVER = '1.1';
+const APPVER = '1.2';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const toast = m => { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 3000); };
@@ -161,14 +161,25 @@ function startFor(p) {
     <label>Date</label><input type="date" id="date" value="${isoDay(new Date())}">
     <label>Inspected by</label><input id="who" value="${esc(localStorage.getItem('who') || PACK.inspector || '')}">
     <label>Tenant(s)</label><input id="ten" value="${esc(p.tenants || '')}">
-    <p class="small muted">${p.lastDate ? `Rooms and last results come from the inspection on ${dmy(p.lastDate)}${p.lastFrom ? ' (' + esc(p.lastFrom) + ')' : ''}.` : 'No earlier inspection: starting from the standard room list.'}</p></div>`;
+    <p class="small muted" id="srcNote"></p></div>`;
+  // 1.2: routine inspections carry on from the last routine one (filled in, edit what's changed);
+  // ingoing/exit (full) inspections from the last full one, every feature to be checked again.
+  const src = t => t === 'Routine'
+    ? (p.rooms && p.rooms.length ? { rooms: p.rooms, date: p.lastDate, from: p.lastFrom, type: p.lastType, prefill: !!p.lastDate } : null)
+    : (p.fullRooms && p.fullRooms.length ? { rooms: p.fullRooms, date: p.fullDate, from: p.fullFrom, type: p.fullType, prefill: false }
+      : p.rooms && p.rooms.length && p.lastDate ? { rooms: p.rooms, date: p.lastDate, from: p.lastFrom, type: p.lastType, prefill: false } : null);
+  const note = () => { const t = $('type').value, x = src(t);
+    $('srcNote').innerHTML = x && x.date ? `Rooms and features come from the ${esc((x.type || 'last').toLowerCase())} inspection on ${dmy(x.date)}${x.from ? ' (' + esc(x.from) + ')' : ''}. ${x.prefill ? 'Last time\u2019s results are filled in: change only what\u2019s different.' : 'Every feature starts blank, with last time\u2019s result shown under it.'}` : 'No earlier inspection: starting from the standard room list.'; };
+  $('type').onchange = note; note();
   bar('<button class="btn primary" id="go">Start inspection</button>');
   $('go').onclick = async () => {
     localStorage.setItem('who', $('who').value.trim());
     const pos = await locate();
     CUR = { id: uid(), v: 1, propertyId: p.id, address: p.address, tenants: $('ten').value.trim(), type: $('type').value, date: $('date').value,
       inspector: $('who').value.trim(), started: new Date().toISOString(), lat: pos ? pos.lat : 0, lon: pos ? pos.lon : 0, general: '',
-      rooms: (p.rooms && p.rooms.length ? p.rooms : PACK.template).map(r => ({ name: r.room, notes: '', photos: [], items: r.features.map(f => ({ feature: f.feature, status: '', comment: '', wo: false, lastStatus: f.status || '', lastComment: f.comment || '' })) })) };
+      rooms: [] };
+    const x = src(CUR.type), pre = x && x.prefill;
+    CUR.rooms = (x ? x.rooms : PACK.template).map(r => ({ name: r.room, notes: '', photos: [], items: r.features.map(f => ({ feature: f.feature, status: pre ? (f.status || '') : '', comment: pre ? (f.comment || '') : '', wo: false, lastStatus: f.status || '', lastComment: f.comment || '' })) }));
     await save(); overview();
   };
 }
@@ -208,7 +219,7 @@ async function room(ri) {
   const r = CUR.rooms[ri];
   setTitle(r.name, overview);
   const sts = PACK.statuses || ['Excellent Condition', 'Good Condition', 'Fair Condition', 'Needs Work', 'Needing Repair', 'N/A'];
-  const feat = (it, k) => `<div class="feat" data-k="${k}"><div class="row" style="justify-content:space-between"><b>${esc(it.feature)}</b><button class="chip wo ${it.wo ? 'on' : ''}" data-wo="${k}">WO</button></div>
+  const feat = (it, k) => `<div class="feat" data-k="${k}"><div class="row" style="justify-content:space-between"><b data-fn="${k}" style="flex:1">${esc(it.feature)}</b><button class="chip wo ${it.wo ? 'on' : ''}" data-wo="${k}">WO</button><button class="chip" data-fx="${k}" aria-label="Remove feature" title="Remove feature">✕</button></div>
       ${it.lastStatus || it.lastComment ? `<div class="last">Last time: ${esc(short(it.lastStatus))}${it.lastComment ? ' · ' + esc(it.lastComment) : ''}</div>` : ''}
       <div class="chips">${sts.map(s => `<button class="chip ${it.status === s ? 'on ' + sev(s) : ''}" data-s="${esc(s)}" data-k="${k}">${esc(short(s))}</button>`).join('')}</div>
       <textarea data-c="${k}" rows="1" placeholder="Comment">${esc(it.comment)}</textarea></div>`;
@@ -223,6 +234,8 @@ async function room(ri) {
   document.querySelectorAll('[data-c]').forEach(t => { t.onchange = async () => { r.items[+t.dataset.c].comment = t.value; await save(); }; });
   $('notes').onchange = async () => { r.notes = $('notes').value; await save(); };
   $('asLast').onclick = async () => { let n = 0; r.items.forEach(it => { if (!it.status && it.lastStatus) { it.status = it.lastStatus; n++; } }); await save(); toast(n + ' set'); room(ri); };
+  document.querySelectorAll('[data-fx]').forEach(b => b.onclick = async () => { const it = r.items[+b.dataset.fx]; if (!confirm('Remove ' + it.feature + ' from ' + r.name + '? It won\u2019t come up in the next inspection either.')) return; r.items.splice(+b.dataset.fx, 1); await save(); room(ri); });
+  document.querySelectorAll('[data-fn]').forEach(b => b.onclick = async () => { const it = r.items[+b.dataset.fn]; const n = prompt('Feature name', it.feature); if (!n || !n.trim()) return; it.feature = n.trim(); await save(); room(ri); });
   $('addF').onclick = async () => { const f = prompt('Feature (e.g. Heat pump, Smoke alarm)'); if (!f) return; r.items.push({ feature: f.trim(), status: '', comment: '', wo: false, lastStatus: '', lastComment: '' }); await save(); room(ri); };
   $('ren').onclick = async () => { const n = prompt('Room name', r.name); if (!n) return; r.name = n.trim(); await save(); room(ri); };
   $('rm').onclick = async () => { if (!confirm('Remove ' + r.name + ' from this inspection?')) return; for (const ph of r.photos) await photoDel(ph.id); CUR.rooms.splice(ri, 1); await save(); overview(); };

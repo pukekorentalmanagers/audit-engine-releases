@@ -1,5 +1,5 @@
 {
-  "version": "1.73",
-  "notes": "New Inspections button at the top of each property: every inspection with its photo count, Open report, View photos and Find photos.",
+  "version": "1.74",
+  "notes": "Phone inspections: routine and ingoing/exit inspections are kept apart. A routine inspection starts from the last routine one with results filled in; features can be added, renamed or removed.",
   "exe": "Audit Engine.exe"
 }
