@@ -1,5 +1,5 @@
 {
- "version": "2.2",
- "notes": "Help is now written for beginners and you can reword any section's help (Edit help). Each section has a ⚙ button that opens its settings. Home 'Inspections coming up' now looks 3 weeks ahead, and you can change that in Settings > Audit checks.",
+ "version": "2.3",
+ "notes": "Suppliers page: new Import from CSV button to bring in your suppliers from a Palace export. Its ? help walks you through exporting from Palace step by step.",
  "exe": "Audit Engine.exe"
 }
