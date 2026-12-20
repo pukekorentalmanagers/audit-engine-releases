@@ -1,5 +1,5 @@
 {
-  "version": "1.77",
-  "notes": "New look for inspection reports: Pukeko branding, an overview and a list of items needing attention up front, cleaner room table and larger photos.",
+  "version": "1.78",
+  "notes": "Inspection reports now match the Pukeko letterhead: logo, colours, tagline and contact footer.",
   "exe": "Audit Engine.exe"
 }
