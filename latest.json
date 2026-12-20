@@ -1,5 +1,5 @@
 {
- "version": "2.21",
- "notes": "Compliance score settings: click the score by the logo to choose which properties and checks count (properties being set up are left out by default), how 'to check' counts, and the green/blue levels. Also fixes the score showing too low.",
+ "version": "2.22",
+ "notes": "Each property page now shows its own compliance score beside the address. In Settings > Audit checks, Compliance score, Inspections coming up and Christmas break open and close, and the score options are explained more clearly.",
  "exe": "Audit Engine.exe"
 }
