@@ -1,5 +1,5 @@
 {
-  "version": "1.82",
-  "notes": "Property page sections fold away, with a red or amber strip on any section that needs attention.",
+  "version": "1.83",
+  "notes": "Tenancy details has its own folding section on the property page.",
   "exe": "Audit Engine.exe"
 }
