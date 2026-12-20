@@ -1,5 +1,5 @@
 {
- "version": "2.3",
- "notes": "Suppliers page: new Import from CSV button to bring in your suppliers from a Palace export. Its ? help walks you through exporting from Palace step by step.",
+ "version": "2.4",
+ "notes": "New Tenants and Owners pages on Home: everyone with their address, details when you open them, ready-written emails, one email to everyone at once (Bcc), and the Palace import buttons. You can now drag the Home buttons into your own order.",
  "exe": "Audit Engine.exe"
 }
