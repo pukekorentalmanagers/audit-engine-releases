@@ -34,7 +34,7 @@ textarea{min-height:42px;resize:vertical}
 label{display:block;font-size:13px;color:var(--muted);margin:8px 0 3px}
 .feat{padding:10px 0;border-top:1px solid var(--line)}.feat:first-of-type{border-top:0}
 .feat b{font-size:16px}
-.last{font-size:12px;color:var(--muted)}
+.last{font-size:12px;color:var(--muted)}.wobox{margin-top:8px;padding:8px;border-radius:10px;background:#fff6e5;border:1px solid #f0c36d}.wobox label{margin-top:0}
 .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
 .thumbs div{position:relative}.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
 .thumbs button{position:absolute;top:3px;right:3px;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:50%;width:26px;height:26px}
@@ -49,12 +49,13 @@ label{display:block;font-size:13px;color:var(--muted);margin:8px 0 3px}
 <body>
 <header><button id="back" style="display:none">‹ Back</button><h1 id="title">Inspections</h1></header>
 <main id="main"></main>
+<datalist id="suplist"></datalist>
 <input type="file" id="packFile" accept=".json,application/json" style="display:none">
 <input type="file" id="camera" accept="image/*" capture="environment" style="display:none">
 <input type="file" id="library" accept="image/*" multiple style="display:none">
 <script>
 'use strict';
-const APPVER = '1.2';
+const APPVER = '1.3';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const toast = m => { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 3000); };
@@ -112,6 +113,7 @@ async function home() {
   CUR = null; clearUrls(); window.scrollTo(0, 0);
   setTitle('Inspections'); bar('');
   PACK = await kvGet('pack');
+  $('suplist').innerHTML = ((PACK && PACK.suppliers) || []).map(x => `<option value="${esc(x)}">`).join('');
   const list = (await inspAll()).sort((a, b) => (b.updated || '').localeCompare(a.updated || ''));
   const open = list.filter(i => !i.savedAt), done = list.filter(i => i.savedAt);
   let h = `<div class="card">${PACK ? `<div><b>${esc(PACK.business || 'Properties')}</b></div><div class="small muted">${PACK.properties.length} properties · pack made ${new Date(PACK.made).toLocaleString('en-NZ', { dateStyle: 'medium', timeStyle: 'short' })}</div>` : `<p>Start by loading your properties: on the computer, Audit Engine keeps a file called <b>Inspection pack.json</b> in your Phone Inspections folder in OneDrive.</p>`}
@@ -222,7 +224,9 @@ async function room(ri) {
   const feat = (it, k) => `<div class="feat" data-k="${k}"><div class="row" style="justify-content:space-between"><b data-fn="${k}" style="flex:1">${esc(it.feature)}</b><button class="chip wo ${it.wo ? 'on' : ''}" data-wo="${k}">WO</button><button class="chip" data-fx="${k}" aria-label="Remove feature" title="Remove feature">✕</button></div>
       ${it.lastStatus || it.lastComment ? `<div class="last">Last time: ${esc(short(it.lastStatus))}${it.lastComment ? ' · ' + esc(it.lastComment) : ''}</div>` : ''}
       <div class="chips">${sts.map(s => `<button class="chip ${it.status === s ? 'on ' + sev(s) : ''}" data-s="${esc(s)}" data-k="${k}">${esc(short(s))}</button>`).join('')}</div>
-      <textarea data-c="${k}" rows="1" placeholder="Comment">${esc(it.comment)}</textarea></div>`;
+      <textarea data-c="${k}" rows="1" placeholder="Comment">${esc(it.comment)}</textarea>
+      ${it.wo ? `<div class="wobox"><label>Work order: message for the supplier</label><textarea data-wm="${k}" rows="2" placeholder="e.g. Please fix the hoist mechanism on the clothesline at the rear of the property.">${esc(it.woMessage || '')}</textarea>
+        <input data-ws="${k}" list="suplist" placeholder="Supplier (optional)" value="${esc(it.woSupplier || '')}"></div>` : ''}</div>`;
   $('main').innerHTML = `<div class="card"><div class="row"><button class="btn" id="cam" style="flex:1">📷 Take photo</button><button class="btn" id="lib">Add from photos</button></div><div class="thumbs" id="thumbs"></div></div>
     <div class="card">${r.items.map(feat).join('')}</div>
     <div class="row"><button class="btn" id="asLast">Same as last time for the rest</button><button class="btn" id="addF">+ Feature</button></div>
@@ -230,7 +234,9 @@ async function room(ri) {
     <div class="row" style="margin-top:14px"><button class="btn" id="ren">Rename room</button><button class="btn danger" id="rm">Remove room</button></div>`;
   drawThumbs();
   document.querySelectorAll('[data-s]').forEach(b => b.onclick = async () => { const it = r.items[+b.dataset.k]; it.status = it.status === b.dataset.s ? '' : b.dataset.s; await save(); b.parentElement.querySelectorAll('.chip').forEach(c => c.className = 'chip' + (c.dataset.s === it.status ? ' on ' + sev(it.status) : '')); });
-  document.querySelectorAll('[data-wo]').forEach(b => b.onclick = async () => { const it = r.items[+b.dataset.wo]; it.wo = !it.wo; b.classList.toggle('on', it.wo); await save(); });
+  document.querySelectorAll('[data-wo]').forEach(b => b.onclick = async () => { const k = +b.dataset.wo, it = r.items[k]; it.wo = !it.wo; await save(); const y = window.scrollY; room(ri); window.scrollTo(0, y); if (it.wo) { const t = document.querySelector(`[data-wm="${k}"]`); t && t.focus(); } });
+  document.querySelectorAll('[data-wm]').forEach(t => { t.onchange = async () => { r.items[+t.dataset.wm].woMessage = t.value; await save(); }; });
+  document.querySelectorAll('[data-ws]').forEach(t => { t.onchange = async () => { r.items[+t.dataset.ws].woSupplier = t.value; await save(); }; });
   document.querySelectorAll('[data-c]').forEach(t => { t.onchange = async () => { r.items[+t.dataset.c].comment = t.value; await save(); }; });
   $('notes').onchange = async () => { r.notes = $('notes').value; await save(); };
   $('asLast').onclick = async () => { let n = 0; r.items.forEach(it => { if (!it.status && it.lastStatus) { it.status = it.lastStatus; n++; } }); await save(); toast(n + ' set'); room(ri); };
@@ -313,7 +319,7 @@ async function finish() {
   const files = [], out = JSON.parse(JSON.stringify(CUR));
   let n = 0;
   for (let ri = 0; ri < CUR.rooms.length; ri++) {
-    out.rooms[ri].items = out.rooms[ri].items.map(({ feature, status, comment, wo }) => ({ feature, status, comment, wo }));
+    out.rooms[ri].items = out.rooms[ri].items.map(({ feature, status, comment, wo, woMessage, woSupplier }) => (wo ? { feature, status, comment, wo, woMessage: woMessage || '', woSupplier: woSupplier || '' } : { feature, status, comment, wo }));
     for (let k = 0; k < CUR.rooms[ri].photos.length; k++) {
       const p = await photoGet(CUR.rooms[ri].photos[k].id); if (!p) continue;
       const name = `p${String(++n).padStart(3, '0')}.jpg`;
