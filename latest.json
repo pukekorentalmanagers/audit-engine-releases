@@ -1,6 +1,6 @@
 {
- "version": "2.30",
- "notes": "Long emails (like trial key emails) now open in Outlook on the web ready to paste, instead of an error.",
+ "version": "2.31",
+ "notes": "Settings > Share & about now has collapsible sections. Long emails open in Outlook ready to paste.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": []
