@@ -1,5 +1,5 @@
 {
- "version": "2.11",
- "notes": "Folder tree: after importing a document you're offered to rename it the standard way (type, result, date), using the same rename window as the Compliance checks.",
+ "version": "2.12",
+ "notes": "Scanned documents can now be read: Windows' own text reader (OCR) reads scans and photos of documents on your computer, so the Rename window and the checks can find dates, results and Fixed/Periodic. Try it in Settings > Portfolio & reports > Scanned documents.",
  "exe": "Audit Engine.exe"
 }
