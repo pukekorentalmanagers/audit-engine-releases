@@ -1,5 +1,5 @@
 {
- "version": "1.94",
- "notes": "Each property has one Reports folder (Admin\\Reports) with a subfolder for each type of report, and the Reports box has a Folder button beside each report. Activity reports move into Admin\\Reports\\Activity Reports.",
+ "version": "1.95",
+ "notes": "Settings > Folder structure is now an indented tree like File Explorer. Standard folders are locked; your own folders can be dragged into another folder, renamed or removed.",
  "exe": "Audit Engine.exe"
 }
