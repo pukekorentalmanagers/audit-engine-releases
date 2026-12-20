@@ -1,5 +1,5 @@
 {
- "version": "2.20",
- "notes": "Your portfolio's compliance score shows beside the Pūkeko logo at the top. Rest your mouse on it to see what it means; click it to open its settings (where you can turn it off). The Folder tree button is now only at the top of the property page.",
+ "version": "2.21",
+ "notes": "Compliance score settings: click the score by the logo to choose which properties and checks count (properties being set up are left out by default), how 'to check' counts, and the green/blue levels. Also fixes the score showing too low.",
  "exe": "Audit Engine.exe"
 }
