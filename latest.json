@@ -1,5 +1,5 @@
 {
- "version": "1.86",
- "notes": "Home page sections fold up and can be dragged into your own order, with red/amber strips. New Rent reviews section gives early warning of reviews coming up.",
+ "version": "1.87",
+ "notes": "Summary report on the property page (tick what goes in, grouped by section), a Report button in each section, and Compliance can be dragged too.",
  "exe": "Audit Engine.exe"
 }
