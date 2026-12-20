@@ -1,5 +1,5 @@
 {
- "version": "1.88",
- "notes": "Open folder buttons on Inspections and Work orders, a copy of every sent email kept in the property folder, and Tidy folder names for consistent folder names.",
+ "version": "1.89",
+ "notes": "New Records and reporting section: a summary report saved automatically for each property every month, plus sent emails and reports with buttons to open their folders.",
  "exe": "Audit Engine.exe"
 }
