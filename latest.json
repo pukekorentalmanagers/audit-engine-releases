@@ -1,5 +1,5 @@
 {
- "version": "2.24",
- "notes": "Audit Engine can now put an icon on your desktop and in the Start menu, and can open when Windows starts (Settings > Share & about > Opening Audit Engine).",
+ "version": "2.25",
+ "notes": "Getting ready for trial keys: the owner sets up key making in Settings > Share & about. Nothing changes for anyone else yet.",
  "exe": "Audit Engine.exe"
 }
