@@ -1,6 +1,7 @@
 {
- "version": "2.28",
- "notes": "Trial keys can now be locked to one computer. Each computer has a code shown on the key page and in Settings > Share & about.",
+ "version": "2.29",
+ "notes": "Audit Engine now has a Mac version (test). Windows: no changes you will notice.",
  "exe": "Audit Engine.exe",
+ "mac": "Audit Engine Mac",
  "revoked": []
 }
