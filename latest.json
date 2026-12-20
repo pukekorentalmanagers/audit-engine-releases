@@ -1,6 +1,6 @@
 {
- "version": "2.29",
- "notes": "Audit Engine now has a Mac version (test). Windows: no changes you will notice.",
+ "version": "2.30",
+ "notes": "Long emails (like trial key emails) now open in Outlook on the web ready to paste, instead of an error.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": []
