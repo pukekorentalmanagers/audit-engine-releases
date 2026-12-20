@@ -1,5 +1,5 @@
 {
- "version": "2.1",
- "notes": "New Suppliers page on Home: search and filter by service and area, add suppliers and your own columns, and send a work order to any supplier for any property. Work orders now ask if the job is urgent (sets the tenant notice) and whether to include the key box code.",
+ "version": "2.2",
+ "notes": "Help is now written for beginners and you can reword any section's help (Edit help). Each section has a ⚙ button that opens its settings. Home 'Inspections coming up' now looks 3 weeks ahead, and you can change that in Settings > Audit checks.",
  "exe": "Audit Engine.exe"
 }
