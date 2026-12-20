@@ -1,5 +1,5 @@
 {
- "version": "2.16",
- "notes": "\"To check\" is now blue everywhere (Compliance list, section strips, Home tiles, reports and help), matching the Folder tree. Red still means action needed and green means OK.",
+ "version": "2.17",
+ "notes": "Clearer help for Read scans: what scanned documents are, why Audit Engine needs their writing turned into text, and how to use it. There's a ? button in the Read scans window.",
  "exe": "Audit Engine.exe"
 }
