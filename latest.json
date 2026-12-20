@@ -1,6 +1,6 @@
 {
- "version": "2.33",
- "notes": "The property photo now shows at the top of each property page. Click it to go back to Home. Turn it off in Settings > Portfolio & reports > Property photos.",
+ "version": "2.34",
+ "notes": "Fixes the error message on Settings > This computer. Also shows the property photo at the top of each property page (click it to go back to Home).",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": []
