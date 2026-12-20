@@ -6,16 +6,17 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Inspections">
-<meta name="theme-color" content="#0b2f5c">
+<meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Inspections</title>
 <style>
-:root{--ink:#14202b;--muted:#5b6b78;--line:#dfe5ea;--bg:#f3f6f8;--navy:#0b2f5c;--ok:#1f8a4c;--warn:#b26a00;--bad:#c0392b}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
-header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;display:flex;align-items:center;gap:10px}
-header h1{font-size:18px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-header button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:8px;padding:7px 11px;font-size:15px}
+:root{--ink:#14202b;--muted:#5b6b78;--line:#dfe5ea;--bg:#f4f6f8;--navy:#0A2F41;--blue:#326197;--red:#EA1B2B;--ok:#1f8a4c;--warn:#b26a00;--bad:#a3171f}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Arial,"Helvetica Neue",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:5;background:#fff;color:var(--navy);padding:calc(env(safe-area-inset-top) + 8px) 14px 8px;display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--red);box-shadow:0 1px 6px rgba(10,47,65,.08)}
+header .logo{height:36px;width:auto;display:block;flex:none}
+header h1{font-size:17px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--navy)}
+header button{background:#fff;color:var(--navy);border:1px solid var(--navy);border-radius:8px;padding:6px 10px;font-size:15px;flex:none}
 main{padding:12px 12px calc(env(safe-area-inset-bottom) + 90px)}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
 .btn{display:inline-block;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:11px 14px;font-size:16px;text-decoration:none;margin:3px 0}
@@ -26,9 +27,9 @@ main{padding:12px 12px calc(env(safe-area-inset-bottom) + 90px)}
 .item:first-child{border-top:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .chip{border:1px solid var(--line);background:#fff;border-radius:18px;padding:7px 11px;font-size:14px}
-.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .chip.on.bad{background:var(--bad);border-color:var(--bad)}.chip.on.warn{background:var(--warn);border-color:var(--warn)}
-.chip.wo.on{background:#7a3db8;border-color:#7a3db8}
+.chip.wo{border-color:var(--red);color:var(--red);font-weight:700}.chip.wo.on{background:var(--red);border-color:var(--red);color:#fff}
 textarea,input,select{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
 textarea{min-height:42px;resize:vertical}
 label{display:block;font-size:13px;color:var(--muted);margin:8px 0 3px}
@@ -44,10 +45,14 @@ label{display:block;font-size:13px;color:var(--muted);margin:8px 0 3px}
 .bar .btn{flex:1;text-align:center;margin:0}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 80px);background:#222;color:#fff;padding:10px 14px;border-radius:10px;z-index:20;max-width:90vw;font-size:14px}
 .search{margin-bottom:8px}
+h3{color:var(--navy);font-size:16px;margin:18px 2px 8px}h3::after{content:"";display:block;width:26px;height:3px;background:var(--red);margin-top:5px;border-radius:2px}
+.btn.primary:active{background:var(--blue)}.chip:active,.btn:active{opacity:.85}
+.hero{text-align:center;padding:14px 0 4px}.hero img{height:84px}.tag{color:var(--navy);font-weight:700;text-align:center;margin:18px 0 2px}.web{color:var(--red);text-align:center;font-size:13px;font-weight:700}
+
 </style>
 </head>
 <body>
-<header><button id="back" style="display:none">‹ Back</button><h1 id="title">Inspections</h1></header>
+<header><button id="back" style="display:none">‹ Back</button><img class="logo" src="logo.png" alt="Pukeko Rental Managers"><h1 id="title">Inspections</h1></header>
 <main id="main"></main>
 <datalist id="suplist"></datalist>
 <input type="file" id="packFile" accept=".json,application/json" style="display:none">
@@ -55,7 +60,7 @@ label{display:block;font-size:13px;color:var(--muted);margin:8px 0 3px}
 <input type="file" id="library" accept="image/*" multiple style="display:none">
 <script>
 'use strict';
-const APPVER = '1.5';
+const APPVER = '1.6';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const toast = m => { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 3000); };
@@ -121,7 +126,7 @@ async function home() {
   if (PACK) h += `<button class="btn primary full" id="new">New inspection</button>`;
   if (open.length) h += `<h3>In progress</h3><div class="card">${open.map(i => `<div class="item" data-id="${i.id}"><div><b>${esc(i.address)}</b><div class="small muted">${esc(i.type)} · ${dmy(i.date)}</div></div><span class="badge">${progress(i)}</span></div>`).join('')}</div>`;
   if (done.length) h += `<h3>Saved</h3><div class="card">${done.map(i => `<div class="item" data-id="${i.id}"><div><b>${esc(i.address)}</b><div class="small muted">${esc(i.type)} · ${dmy(i.date)} · saved ${new Date(i.savedAt).toLocaleDateString('en-NZ')}</div></div><span class="badge done">Saved</span></div>`).join('')}<p class="small muted">Once Audit Engine has imported a saved inspection you can delete it here (open it, then Delete).</p></div>`;
-  h += `<p class="small muted" style="text-align:center">Audit Engine Inspections ${APPVER}</p>`;
+  h += `<p class="tag">Proud to be the best, not the biggest</p><p class="web">www.pukekorentalmanagers.co.nz</p><p class="small muted" style="text-align:center">Audit Engine Inspections ${APPVER}</p>`;
   $('main').innerHTML = h;
   $('load').onclick = () => $('packFile').click();
   if ($('new')) $('new').onclick = newInsp;
