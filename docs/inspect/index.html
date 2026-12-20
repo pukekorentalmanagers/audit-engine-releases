@@ -54,7 +54,7 @@ label{display:block;font-size:13px;color:var(--muted);margin:8px 0 3px}
 <input type="file" id="library" accept="image/*" multiple style="display:none">
 <script>
 'use strict';
-const APPVER = '1.0';
+const APPVER = '1.1';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const toast = m => { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 3000); };
@@ -314,7 +314,7 @@ async function finish() {
   const file = new File([makeZip(files)], fname, { type: 'application/zip' });
   let ok = false;
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
-    try { await navigator.share({ files: [file], title: fname }); ok = true; } catch (e) { if (e.name === 'AbortError') { toast('Not saved'); return; } }
+    try { await navigator.share({ files: [file] }); ok = true; } /* files only: with a title, iOS 'Save to Files' saves the title as text.txt */ catch (e) { if (e.name === 'AbortError') { toast('Not saved'); return; } }
   }
   if (!ok) { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = fname; document.body.appendChild(a); a.click(); a.remove(); ok = true; toast('Downloaded: move it to the Phone Inspections folder in OneDrive'); }
   CUR.savedAt = new Date().toISOString(); await save();
