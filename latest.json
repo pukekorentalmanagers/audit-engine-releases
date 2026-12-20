@@ -1,5 +1,5 @@
 {
-  "version": "1.85",
-  "notes": "Property page buttons regrouped (Reports button, Check again in Compliance); flagged properties stay at the top of the Home page.",
-  "exe": "Audit Engine.exe"
+ "version": "1.86",
+ "notes": "Home page sections fold up and can be dragged into your own order, with red/amber strips. New Rent reviews section gives early warning of reviews coming up.",
+ "exe": "Audit Engine.exe"
 }
