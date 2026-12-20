@@ -1,5 +1,5 @@
 {
- "version": "2.23",
- "notes": "Audit Engine now asks before you leave a page with unsaved changes (Settings and property details), and shows a Save bar at the bottom of the screen while changes aren't saved.",
+ "version": "2.24",
+ "notes": "Audit Engine can now put an icon on your desktop and in the Start menu, and can open when Windows starts (Settings > Share & about > Opening Audit Engine).",
  "exe": "Audit Engine.exe"
 }
