@@ -1,5 +1,5 @@
 {
- "version": "1.97",
- "notes": "The folder sync button is now called \"Sync folder structure across all property folders\".",
+ "version": "1.98",
+ "notes": "The folder tree now shows Admin\\Reports and a subfolder for each type of report. They are created the first time a report of that type is saved.",
  "exe": "Audit Engine.exe"
 }
