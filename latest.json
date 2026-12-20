@@ -1,5 +1,5 @@
 {
- "version": "2.18",
- "notes": "Fix: after reading scans, closing or updating Audit Engine could leave a stuck copy running, so the new version wouldn't open. It now always closes cleanly, and if a stuck copy is ever found it tells you how to end it.",
+ "version": "2.19",
+ "notes": "Your portfolio's compliance score now shows beside the Pūkeko logo at the top (rest your mouse on it for what it means; hide it in Settings > Audit checks). The Folder tree button is gone from the Folder structure check, as it's at the top of the property page.",
  "exe": "Audit Engine.exe"
 }
