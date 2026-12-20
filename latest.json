@@ -1,5 +1,5 @@
 {
- "version": "2.6",
- "notes": "New Properties page on Home: every property in a simple list, in the same order as Your portfolio. Click one to open it.",
+ "version": "2.7",
+ "notes": "Your page layout (button order, section order, open sections, sorting) is now saved with your settings, so it's kept even if the browser is cleared or changed.",
  "exe": "Audit Engine.exe"
 }
