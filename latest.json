@@ -1,5 +1,5 @@
 {
- "version": "1.98",
- "notes": "The folder tree now shows Admin\\Reports and a subfolder for each type of report. They are created the first time a report of that type is saved.",
+ "version": "1.99",
+ "notes": "Reports now go in each property's own Reports folder (moved out of Admin). Audit Engine keeps safety copies of its Admin files and restores them automatically if they go missing or are damaged.",
  "exe": "Audit Engine.exe"
 }
