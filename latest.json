@@ -1,5 +1,5 @@
 {
- "version": "2.5",
- "notes": "Settings > Share & about: save your whole set-up (checks, folders, emails, checklists, help wording and page layout) as a starting set-up file for new users. New users can start from it on the Welcome screen.",
+ "version": "2.6",
+ "notes": "New Properties page on Home: every property in a simple list, in the same order as Your portfolio. Click one to open it.",
  "exe": "Audit Engine.exe"
 }
