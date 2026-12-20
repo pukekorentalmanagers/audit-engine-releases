@@ -1,5 +1,5 @@
 {
-  "version": "1.76",
-  "notes": "Work orders ticked on your phone (with your message for the supplier) arrive as drafts to check and send.",
+  "version": "1.77",
+  "notes": "New look for inspection reports: Pukeko branding, an overview and a list of items needing attention up front, cleaner room table and larger photos.",
   "exe": "Audit Engine.exe"
 }
