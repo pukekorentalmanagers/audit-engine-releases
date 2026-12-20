@@ -1,5 +1,5 @@
 {
- "version": "2.19",
- "notes": "Your portfolio's compliance score now shows beside the Pūkeko logo at the top (rest your mouse on it for what it means; hide it in Settings > Audit checks). The Folder tree button is gone from the Folder structure check, as it's at the top of the property page.",
+ "version": "2.20",
+ "notes": "Your portfolio's compliance score shows beside the Pūkeko logo at the top. Rest your mouse on it to see what it means; click it to open its settings (where you can turn it off). The Folder tree button is now only at the top of the property page.",
  "exe": "Audit Engine.exe"
 }
