@@ -1,5 +1,5 @@
 {
- "version": "1.93",
- "notes": "The Reports box now displays properly, and has a button to open the Rental Inspections folder, where inspection reports are kept.",
+ "version": "1.94",
+ "notes": "Each property has one Reports folder (Admin\\Reports) with a subfolder for each type of report, and the Reports box has a Folder button beside each report. Activity reports move into Admin\\Reports\\Activity Reports.",
  "exe": "Audit Engine.exe"
 }
