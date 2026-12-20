@@ -1,5 +1,5 @@
 {
- "version": "1.99",
- "notes": "Reports now go in each property's own Reports folder (moved out of Admin). Audit Engine keeps safety copies of its Admin files and restores them automatically if they go missing or are damaged.",
+ "version": "2.0",
+ "notes": "Reports now go in each property's Owner\\Reports folder (existing reports are moved there from Admin). Audit Engine keeps safety copies of its Admin files and restores them automatically if they go missing or are damaged.",
  "exe": "Audit Engine.exe"
 }
