@@ -1,5 +1,5 @@
 {
- "version": "1.72",
- "notes": "New: Monthly reports (Home page) - a PDF per property of what Audit Engine did that month, to attach to the Palace diary, with invoices to enter in Palace. Also includes the phone inspection app (1.71).",
- "exe": "Audit Engine.exe"
+  "version": "1.73",
+  "notes": "New Inspections button at the top of each property: every inspection with its photo count, Open report, View photos and Find photos.",
+  "exe": "Audit Engine.exe"
 }
