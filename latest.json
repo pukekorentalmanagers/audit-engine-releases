@@ -1,5 +1,5 @@
 {
-  "version": "1.83",
-  "notes": "Tenancy details has its own folding section on the property page.",
+  "version": "1.84",
+  "notes": "Property page sections follow the workflow (Owner, Property, Tenancy, Inspections, Work orders) and can be dragged into your own order.",
   "exe": "Audit Engine.exe"
 }
