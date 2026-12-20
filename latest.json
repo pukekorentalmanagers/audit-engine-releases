@@ -1,5 +1,5 @@
 {
- "version": "1.90",
- "notes": "Compliance score for each property, recorded daily, shown as a line graph at the bottom of the property page and available in reports.",
+ "version": "1.91",
+ "notes": "Email an inspection report to the owner or tenant, email the phone app set-up instructions, and a Help guide for inspections. The phone app now has Pukeko branding and a ? help guide.",
  "exe": "Audit Engine.exe"
 }

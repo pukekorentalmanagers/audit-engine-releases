@@ -16,6 +16,7 @@
 header{position:sticky;top:0;z-index:5;background:#fff;color:var(--navy);padding:calc(env(safe-area-inset-top) + 8px) 14px 8px;display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--red);box-shadow:0 1px 6px rgba(10,47,65,.08)}
 header .logo{height:36px;width:auto;display:block;flex:none}
 header h1{font-size:17px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--navy)}
+header a#help{flex:none;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center}
 header button{background:#fff;color:var(--navy);border:1px solid var(--navy);border-radius:8px;padding:6px 10px;font-size:15px;flex:none}
 main{padding:12px 12px calc(env(safe-area-inset-bottom) + 90px)}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
@@ -52,7 +53,7 @@ h3{color:var(--navy);font-size:16px;margin:18px 2px 8px}h3::after{content:"";dis
 </style>
 </head>
 <body>
-<header><button id="back" style="display:none">‹ Back</button><img class="logo" src="logo.png" alt="Pukeko Rental Managers"><h1 id="title">Inspections</h1></header>
+<header><button id="back" style="display:none">‹ Back</button><img class="logo" src="logo.png" alt="Pukeko Rental Managers"><h1 id="title">Inspections</h1><a id="help" href="guide.html" aria-label="Help" title="How to use this app">?</a></header>
 <main id="main"></main>
 <datalist id="suplist"></datalist>
 <input type="file" id="packFile" accept=".json,application/json" style="display:none">
@@ -60,7 +61,7 @@ h3{color:var(--navy);font-size:16px;margin:18px 2px 8px}h3::after{content:"";dis
 <input type="file" id="library" accept="image/*" multiple style="display:none">
 <script>
 'use strict';
-const APPVER = '1.6';
+const APPVER = '1.7';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const toast = m => { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 3000); };

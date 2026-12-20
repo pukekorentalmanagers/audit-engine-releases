@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>How to use Pukeko Inspections</title>
+<style>
+:root{--ink:#14202b;--muted:#5b6b78;--line:#dfe5ea;--bg:#f4f6f8;--navy:#0A2F41;--blue:#326197;--red:#EA1B2B}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,"Helvetica Neue",-apple-system,sans-serif;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:5;background:#fff;padding:calc(env(safe-area-inset-top) + 8px) 14px 8px;display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--red)}
+header img{height:36px}header h1{font-size:17px;margin:0;flex:1;color:var(--navy)}
+header a{color:var(--navy);border:1px solid var(--navy);border-radius:8px;padding:6px 10px;text-decoration:none;font-size:15px;white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:14px 14px 40px}
+.cover{text-align:center;padding:10px 0 4px}.cover img{height:90px}
+.cover h2{color:var(--navy);margin:10px 0 4px;font-size:24px}.cover p{color:var(--muted);margin:0}
+nav{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:14px 0}
+nav a{display:block;color:var(--blue);text-decoration:none;padding:5px 0;font-weight:700}
+section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 14px;break-inside:avoid-page}
+h3{color:var(--navy);margin:0 0 10px;font-size:19px}h3::after{content:"";display:block;width:28px;height:3px;background:var(--red);margin-top:6px;border-radius:2px}
+h3 .n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;align-items:center;justify-content:center;font-size:15px;margin-right:8px;vertical-align:2px}
+ol,ul{padding-left:22px;margin:6px 0}li{margin:5px 0}
+.pc{display:inline-block;font-size:11px;font-weight:700;background:#e8eef5;color:var(--blue);border-radius:10px;padding:1px 8px;vertical-align:2px;margin-left:4px}
+.ph{display:inline-block;font-size:11px;font-weight:700;background:#fde8ea;color:#b3121f;border-radius:10px;padding:1px 8px;vertical-align:2px;margin-left:4px}
+.shots{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0 4px}
+figure{margin:0;flex:1 1 200px;max-width:240px}figure img{width:100%;border:1px solid var(--line);border-radius:14px;display:block}
+figcaption{font-size:13px;color:var(--muted);margin-top:4px;text-align:center}
+.tip{background:#eef4fa;border-left:4px solid var(--blue);padding:8px 12px;border-radius:6px;margin:10px 0;font-size:15px}
+.warn{background:#fff6e5;border-left:4px solid #d08a00;padding:8px 12px;border-radius:6px;margin:10px 0;font-size:15px}
+b.wo{color:var(--red)}
+footer{text-align:center;margin-top:20px}footer .t{color:var(--navy);font-weight:700}footer .w{color:var(--red);font-weight:700;font-size:13px}
+@media print{section{break-inside:auto}.shots,figure,li{break-inside:avoid}header{position:static}nav{display:none}body{background:#fff}section{border-color:#ccd5dd}header a{display:none}}
+</style>
+</head>
+<body>
+<header><img src="logo.png" alt="Pukeko Rental Managers"><h1>How to use the app</h1><a href="./">‹ Back to app</a></header>
+<main>
+<div class="cover"><img src="logo.png" alt=""><h2>Pukeko Inspections</h2><p>Property inspections on your phone, filed and reported by Audit Engine.</p></div>
+<nav>
+<a href="#setup">1. Set up the app (once)</a>
+<a href="#load">2. Before you go: load your properties</a>
+<a href="#start">3. Start an inspection</a>
+<a href="#rooms">4. Room by room</a>
+<a href="#finish">5. Finish and send it</a>
+<a href="#import">6. Back at the computer: import it</a>
+<a href="#owner">7. Send a copy to the owner or tenant</a>
+<a href="#previous">8. Find previous reports</a>
+<a href="#tips">Tips</a>
+</nav>
+<p class="small" style="color:var(--muted);font-size:14px"><span class="ph">PHONE</span> means on your phone, <span class="pc">COMPUTER</span> means in Audit Engine on your computer.</p>
+
+<section id="setup"><h3><span class="n">1</span>Set up the app (once)</h3>
+<ol>
+<li><span class="ph">PHONE</span> Open <b>pukekorentalmanagers.github.io/audit-engine-releases/inspect</b> in <b>Safari</b> (the link in your set-up email).</li>
+<li>Tap the <b>Share</b> button, then <b>Add to Home Screen</b>. Open the app from the Pukeko icon from now on.</li>
+<li>Make sure OneDrive is installed on your phone and signed in with your work account.</li>
+<li>iPhone camera: Settings &gt; Camera &gt; Formats &gt; <b>Most Compatible</b>, and Settings &gt; Privacy &gt; Location Services &gt; Camera &gt; <b>While Using</b>. Then photos are saved as JPG with their location.</li>
+</ol>
+<div class="tip">The app works without signal on site. It only needs the internet to update itself.</div>
+</section>
+
+<section id="load"><h3><span class="n">2</span>Before you go: load your properties</h3>
+<ol>
+<li><span class="pc">COMPUTER</span> Audit Engine keeps a file called <b>Inspection pack.json</b> up to date in your <b>Phone Inspections</b> folder in OneDrive. It lists your properties with the rooms and results of their last inspection. (Settings &gt; Portfolio &amp; reports &gt; Inspections on your phone &gt; <b>Update phone pack</b> makes a fresh one straight away.)</li>
+<li><span class="ph">PHONE</span> Tap <b>Load properties</b> (or <b>Load a newer property list</b>), then Browse &gt; <b>OneDrive</b> &gt; <b>Phone Inspections</b> &gt; <b>Inspection pack.json</b>.</li>
+</ol>
+<div class="shots"><figure><img src="guide/s1.jpg" alt=""><figcaption>First time: Load properties</figcaption></figure><figure><img src="guide/s2.jpg" alt=""><figcaption>Loaded: ready to start</figcaption></figure></div>
+<div class="tip">Load a newer list now and then (for example on Monday morning) so new properties and last inspections are on your phone.</div>
+</section>
+
+<section id="start"><h3><span class="n">3</span>Start an inspection</h3>
+<ol>
+<li><span class="ph">PHONE</span> Tap <b>New inspection</b> and pick the property (type part of the address to search).</li>
+<li>Choose the <b>Type</b>:
+<ul><li><b>Routine</b>: only issues to deal with or note. It starts with last routine inspection's results filled in, so you only change what's different.</li>
+<li><b>Ingoing</b> or <b>Exit</b>: a full inspection of every detail. It starts blank, with "Last time" from the last full inspection as a guide.</li></ul></li>
+<li>Check the date, your name and the tenants, then tap <b>Start inspection</b>.</li>
+</ol>
+<div class="shots"><figure><img src="guide/s3.jpg" alt=""><figcaption>Pick the property</figcaption></figure><figure><img src="guide/s4.jpg" alt=""><figcaption>Type, date and names</figcaption></figure></div>
+</section>
+
+<section id="rooms"><h3><span class="n">4</span>Room by room</h3>
+<ol>
+<li><span class="ph">PHONE</span> Tap a room. Take photos with <b>📷 Take photo</b> (or <b>Add from photos</b>): they're filed under that room.</li>
+<li>For each feature tap its condition: <b>Excellent, Good, Fair, Needs Work, Needing Repair</b> or <b>N/A</b>. Add a comment if needed.</li>
+<li>Something to fix? Tap <b class="wo">WO</b> (work order) and type the message for the supplier, for example "Please repair the latch on the side gate so it closes securely. Tenant has a dog." Add the supplier if you know it.</li>
+<li><b>Same as last time for the rest</b> fills in the features you haven't touched with last time's condition.</li>
+<li>Tap a feature's name to rename it, <b>✕</b> to remove it, or <b>+ Feature</b> to add one. Changes carry forward to the next inspection.</li>
+<li>Tap <b>Next</b> to go to the next room. The rooms list shows how many features are done in each.</li>
+</ol>
+<div class="shots"><figure><img src="guide/s5.jpg" alt=""><figcaption>The rooms, with progress</figcaption></figure><figure><img src="guide/s6.jpg" alt=""><figcaption>Photos, conditions and comments</figcaption></figure><figure><img src="guide/s7.jpg" alt=""><figcaption>WO: message for the supplier</figcaption></figure></div>
+<div class="tip">Everything is saved on the phone as you go. You can leave and come back to an inspection later: it's under <b>In progress</b> on the first screen.</div>
+</section>
+
+<section id="finish"><h3><span class="n">5</span>Finish and send it</h3>
+<ol>
+<li><span class="ph">PHONE</span> On the rooms list, add any <b>Recommendations / comments for the owner</b> at the bottom.</li>
+<li>Tap <b>Finish &amp; save</b>, then <b>Save to Files</b> &gt; <b>OneDrive</b> &gt; <b>Phone Inspections</b> &gt; <b>Save</b>.</li>
+<li>OneDrive uploads it as soon as you have signal. The inspection moves to <b>Saved</b> on the first screen.</li>
+</ol>
+<div class="shots"><figure><img src="guide/s8.jpg" alt=""><figcaption>Owner comments, then Finish &amp; save</figcaption></figure></div>
+<div class="warn">Keep the inspection on your phone until Audit Engine has imported it. Then you can open it and tap <b>Delete this inspection</b> to free up space.</div>
+</section>
+
+<section id="import"><h3><span class="n">6</span>Back at the computer: import it</h3>
+<ol>
+<li><span class="pc">COMPUTER</span> Open Audit Engine. The Home page shows <b>Inspections from your phone</b>.</li>
+<li>Click <b>Import</b>. Audit Engine makes the branded inspection report (PDF) in the property's inspections folder, files the photos in Photos by date and room, and updates the property.</li>
+<li>If you ticked <b class="wo">WO</b> on anything, it asks you to check the work orders: confirm the supplier and message, then send. They wait on the property's Routine inspections check until you do.</li>
+</ol>
+</section>
+
+<section id="owner"><h3><span class="n">7</span>Send a copy to the owner or tenant</h3>
+<ol>
+<li><span class="pc">COMPUTER</span> Open the property, then the <b>Inspections</b> section.</li>
+<li>Next to the report, click <b>Email…</b> and choose the owner or the tenant. Audit Engine writes the email and opens it in Outlook.</li>
+<li>With Outlook on the web, the report's folder opens too: drag the PDF into the email, then press Send. Click <b>Yes, I sent it</b> and a copy of the email is kept in the property's Emails Sent folder.</li>
+</ol>
+</section>
+
+<section id="previous"><h3><span class="n">8</span>Find previous reports</h3>
+<ul>
+<li><span class="pc">COMPUTER</span> Property page &gt; <b>Inspections</b> section: the latest reports with <b>Open report</b> and <b>Photos</b>; <b>All inspections and photos</b> lists every one; <b>Open folder</b> opens the inspections folder.</li>
+<li><span class="pc">COMPUTER</span> <b>Reports… &gt; Inspection reports</b> at the top of the property page shows the same list.</li>
+<li><span class="ph">PHONE</span> Inspections you've saved stay under <b>Saved</b> until you delete them.</li>
+</ul>
+</section>
+
+<section id="tips"><h3>Tips</h3>
+<ul>
+<li>Use <b>Routine</b> for 3-monthly inspections and <b>Ingoing / Exit</b> at the start and end of a tenancy, so each starts from the right last inspection.</li>
+<li>Write smoke alarm notes in the comment, for example "Replace 2031" or "Tested and working". Audit Engine reads them for the Smoke alarms check.</li>
+<li>Don't remove the app from your Home Screen while you have inspections that haven't been imported: removing it deletes them.</li>
+<li>This guide is always in the app: tap the <b>?</b> at the top right.</li>
+</ul>
+</section>
+<footer><p class="t">Proud to be the best, not the biggest</p><p class="w">www.pukekorentalmanagers.co.nz</p></footer>
+</main>
+</body>
+</html>
