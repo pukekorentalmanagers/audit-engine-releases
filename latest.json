@@ -1,5 +1,5 @@
 {
- "version": "2.4",
- "notes": "New Tenants and Owners pages on Home: everyone with their address, details when you open them, ready-written emails, one email to everyone at once (Bcc), and the Palace import buttons. You can now drag the Home buttons into your own order.",
+ "version": "2.5",
+ "notes": "Settings > Share & about: save your whole set-up (checks, folders, emails, checklists, help wording and page layout) as a starting set-up file for new users. New users can start from it on the Welcome screen.",
  "exe": "Audit Engine.exe"
 }
