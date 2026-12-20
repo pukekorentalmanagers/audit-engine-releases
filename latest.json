@@ -1,5 +1,5 @@
 {
-  "version": "1.79",
-  "notes": "Photo storage: keep inspection photos on an external drive (Settings > Portfolio & reports > Photo storage), compact phone photos, smaller reports, sharper logo.",
+  "version": "1.80",
+  "notes": "Clearer photo captions in inspection reports (room and photo number).",
   "exe": "Audit Engine.exe"
 }
