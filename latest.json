@@ -1,6 +1,6 @@
 {
- "version": "2.40",
- "notes": "Market rent: bedrooms and bathrooms shown as icons on listing pictures are now read, and Tidy names & folders can check every listing's bedrooms against its picture.",
+ "version": "2.41",
+ "notes": "Market rent: the bedroom and bathroom numbers beside the icons on Trade Me listing pictures are now recognised from the picture (tested on 39 of your screenshots, all right). Check every listing's bedrooms now takes a few minutes.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": []
