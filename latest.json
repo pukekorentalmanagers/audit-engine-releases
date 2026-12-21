@@ -1,6 +1,6 @@
 {
-  "version": "2.58",
-  "notes": "Work orders, step 2 of 5: invoices, receipts and quotes. Save every bill into one inbox folder (INVOICES AND RECEIPTS beside your portfolio folder, or choose one in Settings > Contacts & work orders). On the Home page, Invoices and receipts > Open the inbox: Audit Engine reads each bill, suggests which work order, work task or quote it belongs to, checks invoices against the quote, and File it renames it and moves it into the job's folder. Bills that aren't a job (lawn contract, council rates, insurance) are filed as Other expenses on the property; set up regular ones once (+ Regular bill) and you're told if one doesn't come in. Also: the word 'task' now means a Work Task only. The property section 'Follow-ups and tasks' is now 'Follow-ups and reminders'.",
+  "version": "2.59",
+  "notes": "Bills the owner pays directly: advertising a vacant property, tenant vetting and background checks, big jobs, and your own invoice to the owner for extra work. When you file a bill, choose \"Who pays it?\" > The owner pays it directly, and Audit Engine offers an email to the owner with the invoice attached. They stay listed under \"Invoices the owner pays directly\" (inbox page and Home) until you click Owner paid. One invoice for several jobs: when a supplier sends one invoice for several work orders (even at different properties), choose \"Several jobs on one invoice\", tick the jobs and check each share. Each job gets a copy in its folder and its own share. Training mode has practice bills for both.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
