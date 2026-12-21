@@ -1,6 +1,6 @@
 {
- "version": "2.42",
- "notes": "File all your new screenshots in one go (Market rent > New screenshots > Read all and file). Filing now moves the screenshot instead of copying it, and screenshots filed earlier can be moved out of the Screenshots folder.",
+ "version": "2.43",
+ "notes": "Tidy names & folders: Open in folder and Delete (to the Recycle Bin) beside each file that needs a look. Also from 2.42: file all new screenshots in one go; filing moves screenshots instead of copying.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": []
