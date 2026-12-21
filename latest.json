@@ -1,6 +1,6 @@
 {
- "version": "2.50",
- "notes": "Help has a new step-by-step guide for every task. Ask how to do something now answers with simple steps, with more detail if you want it.",
+ "version": "2.51",
+ "notes": "\"Take me there\" on compliance checks opens the exact field to fill in. Training properties show their colours straight away.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": []
