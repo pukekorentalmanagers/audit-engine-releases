@@ -1,6 +1,6 @@
 {
- "version": "2.41",
- "notes": "Market rent: the bedroom and bathroom numbers beside the icons on Trade Me listing pictures are now recognised from the picture (tested on 39 of your screenshots, all right). Check every listing's bedrooms now takes a few minutes.",
+ "version": "2.42",
+ "notes": "File all your new screenshots in one go (Market rent > New screenshots > Read all and file). Filing now moves the screenshot instead of copying it, and screenshots filed earlier can be moved out of the Screenshots folder.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": []
