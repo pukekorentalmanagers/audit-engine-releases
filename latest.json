@@ -1,6 +1,6 @@
 {
- "version": "2.38",
- "notes": "Tidy names & folders: fix a whole group of listings at once (assume 1 bathroom, use the file's date, trust the name or the folder), and fix the rest one by one with Rename & next.",
+ "version": "2.39",
+ "notes": "Market rent: Fix from the pictures reads each problem listing and files it in the right folder with the right name; duplicates are moved to a _Duplicates folder. The \u25b2/\u25bc trend arrows are explained in the help.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": []
