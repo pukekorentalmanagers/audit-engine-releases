@@ -1,6 +1,6 @@
 {
- "version": "2.37",
- "notes": "Market rent: a table of listed rents by suburb and bedrooms from your Latest Listings folder, paste or pick up new listing screenshots, tidy names and folders, MBIE bond figures, and one-click rent appraisals (PDF) for properties and enquiries.",
+ "version": "2.38",
+ "notes": "Tidy names & folders: fix a whole group of listings at once (assume 1 bathroom, use the file's date, trust the name or the folder), and fix the rest one by one with Rename & next.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": []
