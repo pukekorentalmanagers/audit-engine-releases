@@ -1,7 +1,8 @@
 {
- "version": "2.54",
- "notes": "Training mode: three finished phone-app inspections are waiting to import on the Home page (Inspections from your phone), one with work orders. Use Start fresh to get them.",
+ "version": "2.55",
+ "notes": "Page tips now have a Take me there button when they talk about something you can go to. New: What's coming next (Help page, page tips, Settings > Share & about).",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
- "revoked": []
+ "revoked": [],
+ "coming": []
 }
