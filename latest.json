@@ -1,6 +1,6 @@
 {
- "version": "2.36",
- "notes": "Owner with several properties: pick Same owner as another property in the Owner section (or Set up a new property) to fill in their details.",
+ "version": "2.37",
+ "notes": "Market rent: a table of listed rents by suburb and bedrooms from your Latest Listings folder, paste or pick up new listing screenshots, tidy names and folders, MBIE bond figures, and one-click rent appraisals (PDF) for properties and enquiries.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": []
