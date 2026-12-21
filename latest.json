@@ -1,11 +1,10 @@
 {
-  "version": "2.59",
-  "notes": "Bills the owner pays directly: advertising a vacant property, tenant vetting and background checks, big jobs, and your own invoice to the owner for extra work. When you file a bill, choose \"Who pays it?\" > The owner pays it directly, and Audit Engine offers an email to the owner with the invoice attached. They stay listed under \"Invoices the owner pays directly\" (inbox page and Home) until you click Owner paid. One invoice for several jobs: when a supplier sends one invoice for several work orders (even at different properties), choose \"Several jobs on one invoice\", tick the jobs and check each share. Each job gets a copy in its folder and its own share. Training mode has practice bills for both.",
+  "version": "2.60",
+  "notes": "Month end for Holly. Home > \"Month end: invoices to pay\" lists every filed invoice and receipt not yet paid, grouped by owner: supplier invoices, your work task receipts (charge the owner) and other expenses like rates. Click \"Make the payments list\" for a PDF and spreadsheet with everything needed for Palace (saved in the Month End folder inside the invoices inbox). Enter them in Palace, come back, tick them and click \"Mark ticked as paid\". It also lists finished jobs still waiting for an invoice and regular bills that haven't come in, and shows the bills the owner pays directly for the record. Training mode has practice invoices to pay.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
   "coming": [
-    "Work orders step 3: Holly's month end. One screen to tick what Palace has paid and see invoices that are missing or late.",
     "Work orders step 4: a job log per property with totals, the spreadsheet with totals, and the monthly report for the Palace diary.",
     "Work orders step 5: compliance jobs (e.g. a new smoke alarm) update the compliance checks and gather the evidence for sign-off."
   ]
