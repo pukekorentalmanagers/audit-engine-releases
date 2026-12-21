@@ -1,6 +1,6 @@
 {
- "version": "2.44",
- "notes": "Rent appraisals: add the people who can sign (Settings > Market rent > Appraisals) and pick who signs each appraisal, with an optional second person.",
+ "version": "2.45",
+ "notes": "Rent appraisals: add a picture (drag, paste a snip or choose one), management fee is now a setting, and Signed by is back to one box that remembers the last name typed.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": []
