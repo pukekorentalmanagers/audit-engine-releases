@@ -1,6 +1,6 @@
 {
- "version": "2.53",
- "notes": "Training mode: property tiles on Home now always show their compliance colour, even in a training folder made by an older version.",
+ "version": "2.54",
+ "notes": "Training mode: three finished phone-app inspections are waiting to import on the Home page (Inspections from your phone), one with work orders. Use Start fresh to get them.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": []
