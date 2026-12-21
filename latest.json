@@ -1,6 +1,6 @@
 {
- "version": "2.39",
- "notes": "Market rent: Fix from the pictures reads each problem listing and files it in the right folder with the right name; duplicates are moved to a _Duplicates folder. The \u25b2/\u25bc trend arrows are explained in the help.",
+ "version": "2.40",
+ "notes": "Market rent: bedrooms and bathrooms shown as icons on listing pictures are now read, and Tidy names & folders can check every listing's bedrooms against its picture.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": []
