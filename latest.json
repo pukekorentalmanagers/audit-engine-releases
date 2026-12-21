@@ -1,8 +1,13 @@
 {
- "version": "2.56",
- "notes": "Training mode now stays in the training folder. When you import a Palace file (owners, tenants, suppliers or the key register), Audit Engine shows the training folder's own Downloads folder with the practice files, not your real Downloads. Photo searches use a training Camera Roll too. New practice file: a key register. Fixed: the practice Owner List couldn't be imported.",
+ "version": "2.57",
+ "notes": "Work orders, step 1 of 5. New: Work Tasks, for jobs you do yourself (keys cut, a light bulb). Add one with + New work task in a property's Work orders section, or tick WT on the phone app during an inspection. They remind you under Your work tasks on the Home page until you click Done and add what it cost. Every job now gets a short number (WO-0001, WT-0001), says where it came from (inspection, tenant, supplier, owner, you), and has its own folder with its emails in it (Folder button). Cancelling asks why, and the job stays on record. Work Orders.xlsx now lists work orders and work tasks together, with a Type column to filter. The phone app (1.8) has the new WT button: open it once with signal to update.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
- "coming": []
+ "coming": [
+  "Work orders step 2: an inbox folder for invoices, receipts and quotes. Audit Engine reads each scan, matches it to the job, checks it against the quote and files it in the job's folder. Bills that aren't a job (lawn contract, council rates, insurance) are filed as other expenses.",
+  "Work orders step 3: Holly's month end. One screen to tick what Palace has paid and see invoices that are missing or late.",
+  "Work orders step 4: a job log per property with totals, the spreadsheet with totals, and the monthly report for the Palace diary.",
+  "Work orders step 5: compliance jobs (e.g. a new smoke alarm) update the compliance checks and gather the evidence for sign-off."
+ ]
 }

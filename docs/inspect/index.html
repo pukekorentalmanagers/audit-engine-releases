@@ -30,7 +30,7 @@ main{padding:12px 12px calc(env(safe-area-inset-bottom) + 90px)}
 .chip{border:1px solid var(--line);background:#fff;border-radius:18px;padding:7px 11px;font-size:14px}
 .chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .chip.on.bad{background:var(--bad);border-color:var(--bad)}.chip.on.warn{background:var(--warn);border-color:var(--warn)}
-.chip.wo{border-color:var(--red);color:var(--red);font-weight:700}.chip.wo.on{background:var(--red);border-color:var(--red);color:#fff}
+.chip.wo{border-color:var(--red);color:var(--red);font-weight:700}.chip.wo.on{background:var(--red);border-color:var(--red);color:#fff}.chip.wt{border-color:#0A2F41;color:#0A2F41;font-weight:700}.chip.wt.on{background:#0A2F41;border-color:#0A2F41;color:#fff}
 textarea,input,select{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
 textarea{min-height:42px;resize:vertical}
 label{display:block;font-size:13px;color:var(--muted);margin:8px 0 3px}
@@ -61,7 +61,7 @@ h3{color:var(--navy);font-size:16px;margin:18px 2px 8px}h3::after{content:"";dis
 <input type="file" id="library" accept="image/*" multiple style="display:none">
 <script>
 'use strict';
-const APPVER = '1.7';
+const APPVER = '1.8';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const toast = m => { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 3000); };
@@ -196,7 +196,7 @@ function startFor(p) {
 async function overview() {
   clearUrls(); window.scrollTo(0, 0);
   setTitle(CUR.address, home);
-  const roomLine = (r, i) => { const n = r.items.filter(x => x.status).length; return `<div class="item" data-r="${i}"><div><b>${esc(r.name)}</b><div class="small muted">${r.items.length} features${r.photos.length ? ' · ' + r.photos.length + ' photo(s)' : ''}${r.items.some(x => x.wo) ? ' · WO' : ''}</div></div><span class="badge ${n === r.items.length && n ? 'done' : ''}">${n}/${r.items.length}</span></div>`; };
+  const roomLine = (r, i) => { const n = r.items.filter(x => x.status).length; return `<div class="item" data-r="${i}"><div><b>${esc(r.name)}</b><div class="small muted">${r.items.length} features${r.photos.length ? ' · ' + r.photos.length + ' photo(s)' : ''}${r.items.some(x => x.wo) ? ' · WO' : ''}${r.items.some(x => x.wt) ? ' · WT' : ''}</div></div><span class="badge ${n === r.items.length && n ? 'done' : ''}">${n}/${r.items.length}</span></div>`; };
   $('main').innerHTML = `<div class="small muted" style="margin-bottom:8px">${esc(CUR.type)} inspection · ${dmy(CUR.date)}${CUR.savedAt ? ' · <b>saved</b>' : ''}</div>
     <div class="card">${CUR.rooms.map(roomLine).join('')}</div>
     <button class="btn full" id="addRoom">+ Add a room</button>
@@ -227,12 +227,13 @@ async function room(ri) {
   const r = CUR.rooms[ri];
   setTitle(r.name, overview);
   const sts = PACK.statuses || ['Excellent Condition', 'Good Condition', 'Fair Condition', 'Needs Work', 'Needing Repair', 'N/A'];
-  const feat = (it, k) => `<div class="feat" data-k="${k}"><div class="row" style="justify-content:space-between"><b data-fn="${k}" style="flex:1">${esc(it.feature)}</b><button class="chip wo ${it.wo ? 'on' : ''}" data-wo="${k}">WO</button><button class="chip" data-fx="${k}" aria-label="Remove feature" title="Remove feature">✕</button></div>
+  const feat = (it, k) => `<div class="feat" data-k="${k}"><div class="row" style="justify-content:space-between"><b data-fn="${k}" style="flex:1">${esc(it.feature)}</b><button class="chip wo ${it.wo ? 'on' : ''}" data-wo="${k}" title="Work order: a supplier does the job">WO</button><button class="chip wt ${it.wt ? 'on' : ''}" data-wt="${k}" title="Work task: you do the job yourself">WT</button><button class="chip" data-fx="${k}" aria-label="Remove feature" title="Remove feature">✕</button></div>
       ${it.lastStatus || it.lastComment ? `<div class="last">Last time: ${esc(short(it.lastStatus))}${it.lastComment ? ' · ' + esc(it.lastComment) : ''}</div>` : ''}
       <div class="chips">${sts.map(s => `<button class="chip ${it.status === s ? 'on ' + sev(s) : ''}" data-s="${esc(s)}" data-k="${k}">${esc(short(s))}</button>`).join('')}</div>
       <textarea data-c="${k}" rows="1" placeholder="Comment">${esc(it.comment)}</textarea>
       ${it.wo ? `<div class="wobox"><label>Work order: message for the supplier</label><textarea data-wm="${k}" rows="2" placeholder="e.g. Please fix the hoist mechanism on the clothesline at the rear of the property.">${esc(it.woMessage || '')}</textarea>
-        <input data-ws="${k}" list="suplist" placeholder="Supplier (optional)" value="${esc(it.woSupplier || '')}"></div>` : ''}</div>`;
+        <input data-ws="${k}" list="suplist" placeholder="Supplier (optional)" value="${esc(it.woSupplier || '')}"></div>` : ''}
+      ${it.wt ? `<div class="wobox"><label>Work task: what you'll do yourself</label><textarea data-tn="${k}" rows="2" placeholder="e.g. Replace the hallway light bulb.">${esc(it.wtNote || '')}</textarea></div>` : ''}</div>`;
   $('main').innerHTML = `<div class="card"><div class="row"><button class="btn" id="cam" style="flex:1">📷 Take photo</button><button class="btn" id="lib">Add from photos</button></div><div class="thumbs" id="thumbs"></div></div>
     <div class="card">${r.items.map(feat).join('')}</div>
     <div class="row"><button class="btn" id="asLast">Same as last time for the rest</button><button class="btn" id="addF">+ Feature</button></div>
@@ -241,6 +242,8 @@ async function room(ri) {
   drawThumbs();
   document.querySelectorAll('[data-s]').forEach(b => b.onclick = async () => { const it = r.items[+b.dataset.k]; it.status = it.status === b.dataset.s ? '' : b.dataset.s; await save(); b.parentElement.querySelectorAll('.chip').forEach(c => c.className = 'chip' + (c.dataset.s === it.status ? ' on ' + sev(it.status) : '')); });
   document.querySelectorAll('[data-wo]').forEach(b => b.onclick = async () => { const k = +b.dataset.wo, it = r.items[k]; it.wo = !it.wo; await save(); const y = window.scrollY; room(ri); window.scrollTo(0, y); if (it.wo) { const t = document.querySelector(`[data-wm="${k}"]`); t && t.focus(); } });
+  document.querySelectorAll('[data-wt]').forEach(b => b.onclick = async () => { const k = +b.dataset.wt, it = r.items[k]; it.wt = !it.wt; await save(); const y = window.scrollY; room(ri); window.scrollTo(0, y); if (it.wt) { const t = document.querySelector(`[data-tn="${k}"]`); t && t.focus(); } });
+  document.querySelectorAll('[data-tn]').forEach(t => { t.onchange = async () => { r.items[+t.dataset.tn].wtNote = t.value; await save(); }; });
   document.querySelectorAll('[data-wm]').forEach(t => { t.onchange = async () => { r.items[+t.dataset.wm].woMessage = t.value; await save(); }; });
   document.querySelectorAll('[data-ws]').forEach(t => { t.onchange = async () => { r.items[+t.dataset.ws].woSupplier = t.value; await save(); }; });
   document.querySelectorAll('[data-c]').forEach(t => { t.onchange = async () => { r.items[+t.dataset.c].comment = t.value; await save(); }; });
@@ -325,7 +328,7 @@ async function finish() {
   const files = [], out = JSON.parse(JSON.stringify(CUR));
   let n = 0;
   for (let ri = 0; ri < CUR.rooms.length; ri++) {
-    out.rooms[ri].items = out.rooms[ri].items.map(({ feature, status, comment, wo, woMessage, woSupplier }) => (wo ? { feature, status, comment, wo, woMessage: woMessage || '', woSupplier: woSupplier || '' } : { feature, status, comment, wo }));
+    out.rooms[ri].items = out.rooms[ri].items.map(({ feature, status, comment, wo, woMessage, woSupplier, wt, wtNote }) => Object.assign(wo ? { feature, status, comment, wo, woMessage: woMessage || '', woSupplier: woSupplier || '' } : { feature, status, comment, wo }, wt ? { wt: true, wtNote: wtNote || '' } : {}));
     for (let k = 0; k < CUR.rooms[ri].photos.length; k++) {
       const p = await photoGet(CUR.rooms[ri].photos[k].id); if (!p) continue;
       const name = `p${String(++n).padStart(3, '0')}.jpg`;
