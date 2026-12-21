@@ -1,6 +1,6 @@
 {
- "version": "2.55",
- "notes": "Page tips now have a Take me there button when they talk about something you can go to. New: What's coming next (Help page, page tips, Settings > Share & about).",
+ "version": "2.56",
+ "notes": "Training mode now stays in the training folder. When you import a Palace file (owners, tenants, suppliers or the key register), Audit Engine shows the training folder's own Downloads folder with the practice files, not your real Downloads. Photo searches use a training Camera Roll too. New practice file: a key register. Fixed: the practice Owner List couldn't be imported.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
