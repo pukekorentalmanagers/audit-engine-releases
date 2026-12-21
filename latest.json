@@ -1,6 +1,6 @@
 {
- "version": "2.46",
- "notes": "Tips: a tip about the page you're on (features and quick workflows) shows in the bottom corner and changes every 20 seconds. Turn them off in the tip's corner; back on in Settings > Help tips.",
+ "version": "2.47",
+ "notes": "Training mode: practise on fictional example properties (compliant and with problems), listings, appraisals and import files, without touching your real set-up. Settings > Share & about > Training mode.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": []
