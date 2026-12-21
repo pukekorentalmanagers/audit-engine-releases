@@ -1,6 +1,6 @@
 {
- "version": "2.43",
- "notes": "Tidy names & folders: Open in folder and Delete (to the Recycle Bin) beside each file that needs a look. Also from 2.42: file all new screenshots in one go; filing moves screenshots instead of copying.",
+ "version": "2.44",
+ "notes": "Rent appraisals: add the people who can sign (Settings > Market rent > Appraisals) and pick who signs each appraisal, with an optional second person.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": []
