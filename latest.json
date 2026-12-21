@@ -1,6 +1,6 @@
 {
- "version": "2.51",
- "notes": "\"Take me there\" on compliance checks opens the exact field to fill in. Training properties show their colours straight away.",
+ "version": "2.52",
+ "notes": "Training mode: when you start it again, choose Start fresh (a brand new set of example properties; the old training folder goes to the Recycle Bin) or Carry on where you left off.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": []
