@@ -1,6 +1,6 @@
 {
- "version": "2.49",
- "notes": "Help now has \"Ask how to do something\": type a question in your own words and get the best answers from all of the help.",
+ "version": "2.50",
+ "notes": "Help has a new step-by-step guide for every task. Ask how to do something now answers with simple steps, with more detail if you want it.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": []
