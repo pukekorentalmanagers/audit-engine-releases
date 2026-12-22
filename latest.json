@@ -1,15 +1,15 @@
 {
-  "version": "2.75",
-  "notes": "New: a first-time set-up. Like any new program, Audit Engine now walks a new user through setting up, step by step, before they can use it: their details, one Audit Engine folder (Portfolio, Input with New Listings and Invoices and Receipts, Output), copying their old property folders and listing screenshots in (the originals are never changed), tidying the listings before any new snips go in, and the Palace imports. Steps that can be done later have a Skip button, and the best choice says Recommended. Already set up? Settings > This computer > Folder set-up takes you through it (you can cancel before the last step and everything goes back as it was); after that, snips go to the new New Listings folder by themselves. In training mode, Practise the first-time set-up shows exactly what a new user sees.",
-  "exe": "Audit Engine.exe",
-  "mac": "Audit Engine Mac",
-  "revoked": [],
-  "coming": [
-    "3D Walkthrough, compatible with TradeMe",
-    "Property-specific blurbs for TradeMe listings",
-    "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
-    "An Owner's Portal",
-    "A Tenant's Portal (Request maintenance, etc)",
-    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps"
-  ]
+ "version": "2.76",
+ "notes": "New: a toolbar beside Help for the feature icons, with a new Inspections icon (the same bird as the phone inspection app), next to the filing cabinet and snip. A red number at the top shows how many inspections from your phone are waiting to be imported. A blue number at the bottom shows inspections booked or due soon, and a red line under the bird means one is overdue. Rest the mouse on it to see it in words. Click the bird for the new Inspections page (Import all, what's waiting, inspections coming up, and ones imported lately). Right-click it for a quick menu.",
+ "exe": "Audit Engine.exe",
+ "mac": "Audit Engine Mac",
+ "revoked": [],
+ "coming": [
+  "3D Walkthrough, compatible with TradeMe",
+  "Property-specific blurbs for TradeMe listings",
+  "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
+  "An Owner's Portal",
+  "A Tenant's Portal (Request maintenance, etc)",
+  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps"
+ ]
 }
