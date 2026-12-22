@@ -1,6 +1,6 @@
 {
- "version": "2.77",
- "notes": "New: Process inspections. Right-click the Inspections bird (beside Help) and choose Process inspections. For each inspection from your phone: Open document shows the report before anything is filed. Not right? Fix it in the phone app and send it again: the new copy replaces the old one. Happy with it? File it, then Email the owner: the email opens in Outlook and the folder the report was filed in opens beside it, so you can drag the report into the email. The red number on the bird now means inspections waiting to be processed.",
+ "version": "2.78",
+ "notes": "The Inspections icon is now the clipboard with green ticks, the same as the inspection app on your phone (it was the Pukeko bird by mistake). It now sits between the filing cabinet and snip. Right-click it for Process inspections: open each report, file it, and email the owner.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
