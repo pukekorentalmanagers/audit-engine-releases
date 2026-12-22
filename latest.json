@@ -1,6 +1,6 @@
 {
-  "version": "2.83",
-  "notes": "New: print Holly's month-end payments list straight from the filing cabinet. Right-click the cabinet > Print the month-end payments list. The little arrow beside it opens the settings for the list (Settings > Contacts & work orders > Month-end payments list), where you tick what goes in it: supplier invoices, work task receipts, other expenses, business receipts, bills the owner pays, the chase list, owner totals, instructions, tick boxes and the spreadsheet.",
+  "version": "2.84",
+  "notes": "A tidier Market rent page: the snip icon in the toolbar is how you add listings now, so the Snip button has gone. Add listing and New screenshots are folded away under the table (\"Other ways to add listings\"), and Tidy names & folders has moved to Settings > Market rent, where it's handy when you bring in old listings.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
@@ -10,6 +10,7 @@
     "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
     "An Owner's Portal",
     "A Tenant's Portal (Request maintenance, etc)",
-    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps"
+    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
+    "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures"
   ]
 }
