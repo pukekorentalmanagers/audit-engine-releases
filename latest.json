@@ -1,6 +1,6 @@
 {
- "version": "2.61",
- "notes": "Phone app: tap \"Take photos\" and take as many photos as you like in a row, then \"Use these photos\". Each owner now has a spending limit (property page > Owner, from the management agreement; your usual amount, $500 to start, is in Settings > Contacts > Work orders). A new work order can ask the supplier for a quote first if the job will cost more, and a quote or invoice over the limit shows blue \"To check\" until you click \"Owner said yes\". New AO (ask owner) button on the phone app next to WO and WT: your questions go at the end of the inspection report and into the email when you send the owner the report (both can be switched off in Settings). Fixed a report after checking it? Fix the inspection on the phone, save it again and import it again: the new report replaces the old one (the old one is kept in Old Versions).",
+ "version": "2.62",
+ "notes": "Emailing an owner their inspection report now writes the middle for you: which work orders you placed, the jobs you'll do yourself, the other items marked on the inspection with \"Please advise me on these as to what you would like done\", and any AO questions. Emails now end with just your sign-off (e.g. \"Kind regards,\") because Outlook adds your signature. If you want your name and details added, tick it in Settings > Your details.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
