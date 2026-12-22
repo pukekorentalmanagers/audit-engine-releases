@@ -1,6 +1,6 @@
 {
- "version": "2.68",
- "notes": "Filing cabinet, round two. Drop up to 20 documents at once: they're read one at a time and listed, the ones Audit Engine is sure about are ticked, and Accept all ticked files them in one go (Check… any to change it first). A small cabinet now sits beside Help on every page and works the same way; on a property's page, that property is guessed first. Right-click the cabinet for Find a document…: type what you're after, and if none of the results is right, narrow it down by property, type and dates, or look inside the documents.",
+ "version": "2.69",
+ "notes": "The filing cabinet now spots duplicates: if the same file is already in the property (or already filed, or waiting in the invoices inbox), or the same invoice or quote number is already recorded, it says where and suggests Reject. In a list of several, duplicates start unticked. The small cabinet has moved to the top left, beside the logo.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
