@@ -1,6 +1,6 @@
 {
-  "version": "2.73",
-  "notes": "Snip tool: after a listing is filed, the screen now unlocks a moment later, so you can go to the next listing and press Ctrl + ~ again. Want another listing that's on the same screen? Start dragging the next box while \"Filed\" is showing. The checking window no longer freezes the screen again after File it or Reject.",
+  "version": "2.74",
+  "notes": "Snip tool: snipping a listing you've already filed is now flagged as a duplicate even when the address is read a little differently (for example \"Street\" instead of \"St\"). Audit Engine matches the street number, the street name, the rent and the bedrooms within 60 days. And when a snip is filed, you'll see it drop into the filing cabinet's middle drawer.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
