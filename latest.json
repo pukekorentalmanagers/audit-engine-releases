@@ -1,6 +1,6 @@
 {
- "version": "2.62",
- "notes": "Emailing an owner their inspection report now writes the middle for you: which work orders you placed, the jobs you'll do yourself, the other items marked on the inspection with \"Please advise me on these as to what you would like done\", and any AO questions. Emails now end with just your sign-off (e.g. \"Kind regards,\") because Outlook adds your signature. If you want your name and details added, tick it in Settings > Your details.",
+ "version": "2.63",
+ "notes": "Work tasks now have a Delete button (Home > Your work tasks, and on the property's Work orders section) for any you no longer need. It asks first, and keeps any receipt or photos already in the job's folder.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
