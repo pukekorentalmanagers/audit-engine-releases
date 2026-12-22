@@ -1,6 +1,6 @@
 {
-  "version": "2.72",
-  "notes": "New snip tool for rental listings. Click \"snip\" beside the filing cabinet, or press Ctrl + ~ in any program (for example on Trade Me). The screen freezes, on every screen you have. Drag a box around a listing: if Audit Engine reads everything and it's new, it files it in Latest Listings by itself and says \"Filed\", and you carry on with the next one. If something is missing, or it looks like a listing you already have, the checking window opens (Reject and keep snipping, or File it). Press Esc to stop. Hover over snip to see the shortcut key; right-click it to change the key (Settings > Market rent). Snips never get mixed in with your other screenshots.",
+  "version": "2.73",
+  "notes": "Snip tool: after a listing is filed, the screen now unlocks a moment later, so you can go to the next listing and press Ctrl + ~ again. Want another listing that's on the same screen? Start dragging the next box while \"Filed\" is showing. The checking window no longer freezes the screen again after File it or Reject.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
