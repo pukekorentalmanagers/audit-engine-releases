@@ -56,8 +56,8 @@ input[type=text]{width:100%;font-size:16px;padding:10px;border:1px solid var(--l
 .adj .top{color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 14px 8px;font-size:15px;text-align:center}
 .adj .view{position:relative;flex:1;touch-action:none}
 .adj canvas{position:absolute;inset:0;width:100%;height:100%}
-.adj .ctl{display:flex;gap:10px;padding:12px 14px calc(env(safe-area-inset-bottom) + 14px)}
-.adj .ctl button{flex:1}
+.adj .ctl{display:flex;gap:8px;padding:12px 14px calc(env(safe-area-inset-bottom) + 14px)}
+.adj .ctl button{flex:1;padding:11px 6px;font-size:15px}
 .modal{position:fixed;inset:0;background:rgba(10,20,30,.5);z-index:40;display:flex;align-items:flex-end}
 .modal .box{background:#fff;width:100%;max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 16px)}
 .modal h2{margin:0 0 8px;font-size:19px;color:var(--navy)}
@@ -75,7 +75,7 @@ input[type=text]{width:100%;font-size:16px;padding:10px;border:1px solid var(--l
 // Scan Man (Audit Engine): scan receipts with the phone camera into a PDF and save it into the
 // Receipts folder in OneDrive (Share > Save to Files). Audit Engine on the computer reads it (OCR) and files it.
 // Works offline. Everything stays on the phone until you save it; nothing is sent anywhere else.
-const APPV = '1.0';
+const APPV = '1.1';
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let toastT;
@@ -314,7 +314,7 @@ function adjust(img, corners) {
   const ov = document.createElement('div'); ov.className = 'adj';
   ov.innerHTML = `<div class="top">${corners ? 'Check the corners. Drag a dot if it isn\u2019t on the corner.' : 'Drag the four dots onto the corners of the receipt.'}</div>
     <div class="view"><canvas></canvas></div>
-    <div class="ctl"><button class="btn" id="adR">Retake</button><button class="btn" id="adW">Whole picture</button><button class="btn primary" id="adK">Keep</button></div>`;
+    <div class="ctl"><button class="btn" id="adC">Cancel</button><button class="btn" id="adR">Retake</button><button class="btn" id="adW">Whole picture</button><button class="btn primary" id="adK">Keep</button></div>`;
   document.body.appendChild(ov);
   const cv = ov.querySelector('canvas'), cx = cv.getContext('2d');
   let s = 1, dx = 0, dy = 0, drag = -1, touch = null; const dpr = window.devicePixelRatio || 1;
@@ -340,6 +340,7 @@ function adjust(img, corners) {
   cv.onpointerup = cv.onpointercancel = () => { drag = -1; draw(); };
   window.addEventListener('resize', draw);
   const close = () => { window.removeEventListener('resize', draw); ov.remove(); };
+  $('adC').onclick = () => { close(); home(); }; // 1.1 (Liam): back without keeping this picture
   $('adR').onclick = () => { close(); camera(); };
   $('adW').onclick = () => { q = [[0, 0], [W, 0], [W, H], [0, H]]; draw(); };
   $('adK').onclick = async () => {
