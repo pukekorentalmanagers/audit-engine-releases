@@ -1,6 +1,6 @@
 {
- "version": "2.76",
- "notes": "New: a toolbar beside Help for the feature icons, with a new Inspections icon (the same bird as the phone inspection app), next to the filing cabinet and snip. A red number at the top shows how many inspections from your phone are waiting to be imported. A blue number at the bottom shows inspections booked or due soon, and a red line under the bird means one is overdue. Rest the mouse on it to see it in words. Click the bird for the new Inspections page (Import all, what's waiting, inspections coming up, and ones imported lately). Right-click it for a quick menu.",
+ "version": "2.77",
+ "notes": "New: Process inspections. Right-click the Inspections bird (beside Help) and choose Process inspections. For each inspection from your phone: Open document shows the report before anything is filed. Not right? Fix it in the phone app and send it again: the new copy replaces the old one. Happy with it? File it, then Email the owner: the email opens in Outlook and the folder the report was filed in opens beside it, so you can drag the report into the email. The red number on the bird now means inspections waiting to be processed.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
