@@ -1,16 +1,16 @@
 {
-  "version": "2.87",
-  "notes": "New Phone Apps icon (a mobile phone) at the end of the toolbar beside Help. Click it for the Phone Apps page: point your phone's camera at the square code to put the Inspections app on your phone (then Add to Home Screen), or email the link and set-up steps to a staff member. Scan Man, for scanning receipts, will join it soon.",
-  "exe": "Audit Engine.exe",
-  "mac": "Audit Engine Mac",
-  "revoked": [],
-  "coming": [
-    "3D Walkthrough, compatible with TradeMe",
-    "Property-specific blurbs for TradeMe listings",
-    "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
-    "An Owner's Portal",
-    "A Tenant's Portal (Request maintenance, etc)",
-    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
-    "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures"
-  ]
+ "version": "2.88",
+ "notes": "New: Scan Man, a phone app for your business receipts (iPhone and Android). Its icon is a man holding a magnifying glass. Click the mobile phone in the toolbar > Scan Man and point your phone's camera at its code, then Add to Home Screen. Hold the phone over a receipt: it finds the edges, straightens it and cleans it up like a scanner, and saves a PDF into your Receipts folder in OneDrive (Save to Files > OneDrive > your Receipts folder; the phone remembers it). The filing cabinet's top drawer turns blue and Audit Engine reads it (OCR) as usual. Long receipts can have several pages, and every page is now kept when a receipt is filed. Training: a two-page practice receipt from Scan Man.",
+ "exe": "Audit Engine.exe",
+ "mac": "Audit Engine Mac",
+ "revoked": [],
+ "coming": [
+  "3D Walkthrough, compatible with TradeMe",
+  "Property-specific blurbs for TradeMe listings",
+  "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
+  "An Owner's Portal",
+  "A Tenant's Portal (Request maintenance, etc)",
+  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
+  "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures"
+ ]
 }
