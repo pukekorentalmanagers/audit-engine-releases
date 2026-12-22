@@ -1,15 +1,15 @@
 {
- "version": "2.82",
- "notes": "New: business receipts for your accountant. Save receipt scans from Genius Scan into the new Receipts folder (Input \\ Receipts). The filing cabinet's top drawer turns blue with the number waiting. Right-click the cabinet > receipts ready to process: zoom and drag the picture, check what it was for (a business meal shows 50% claimable), the items, total including GST, the GST, date and store, then File it. It's renamed and filed in your accountant's folder for that month, with a spreadsheet. Every receipt is read by the text reader, and photos are filed as searchable PDFs. Choose the accountant's Dropbox or OneDrive folder in Settings > Contacts & work orders > Business receipts. Receipts for a property job go to the invoices inbox instead, and business receipts now go on Holly's month-end payments list. Also fixed: dropping files onto the filing cabinet works again.",
- "exe": "Audit Engine.exe",
- "mac": "Audit Engine Mac",
- "revoked": [],
- "coming": [
-  "3D Walkthrough, compatible with TradeMe",
-  "Property-specific blurbs for TradeMe listings",
-  "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
-  "An Owner's Portal",
-  "A Tenant's Portal (Request maintenance, etc)",
-  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps"
- ]
+  "version": "2.83",
+  "notes": "New: print Holly's month-end payments list straight from the filing cabinet. Right-click the cabinet > Print the month-end payments list. The little arrow beside it opens the settings for the list (Settings > Contacts & work orders > Month-end payments list), where you tick what goes in it: supplier invoices, work task receipts, other expenses, business receipts, bills the owner pays, the chase list, owner totals, instructions, tick boxes and the spreadsheet.",
+  "exe": "Audit Engine.exe",
+  "mac": "Audit Engine Mac",
+  "revoked": [],
+  "coming": [
+    "3D Walkthrough, compatible with TradeMe",
+    "Property-specific blurbs for TradeMe listings",
+    "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
+    "An Owner's Portal",
+    "A Tenant's Portal (Request maintenance, etc)",
+    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps"
+  ]
 }
