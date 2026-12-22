@@ -1,16 +1,16 @@
 {
-  "version": "2.84",
-  "notes": "A tidier Market rent page: the snip icon in the toolbar is how you add listings now, so the Snip button has gone. Add listing and New screenshots are folded away under the table (\"Other ways to add listings\"), and Tidy names & folders has moved to Settings > Market rent, where it's handy when you bring in old listings.",
-  "exe": "Audit Engine.exe",
-  "mac": "Audit Engine Mac",
-  "revoked": [],
-  "coming": [
-    "3D Walkthrough, compatible with TradeMe",
-    "Property-specific blurbs for TradeMe listings",
-    "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
-    "An Owner's Portal",
-    "A Tenant's Portal (Request maintenance, etc)",
-    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
-    "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures"
-  ]
+ "version": "2.85",
+ "notes": "The Inspections icon's numbers are now all on the right, like a phone app. Top right (red): inspections from your phone to process. Bottom right: red with a red line under the icon when inspections are overdue (how many), otherwise blue for inspections coming up. Hover over it to see all the counts. The toolbar icons also have a little more space, so their numbers never overlap. (Also includes 2.84: a tidier Market rent page.)",
+ "exe": "Audit Engine.exe",
+ "mac": "Audit Engine Mac",
+ "revoked": [],
+ "coming": [
+  "3D Walkthrough, compatible with TradeMe",
+  "Property-specific blurbs for TradeMe listings",
+  "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
+  "An Owner's Portal",
+  "A Tenant's Portal (Request maintenance, etc)",
+  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
+  "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures"
+ ]
 }
