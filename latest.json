@@ -1,6 +1,6 @@
 {
- "version": "2.85",
- "notes": "The Inspections icon's numbers are now all on the right, like a phone app. Top right (red): inspections from your phone to process. Bottom right: red with a red line under the icon when inspections are overdue (how many), otherwise blue for inspections coming up. Hover over it to see all the counts. The toolbar icons also have a little more space, so their numbers never overlap. (Also includes 2.84: a tidier Market rent page.)",
+ "version": "2.86",
+ "notes": "The filing cabinet's numbers now sit on its right, like the Inspections icon, each one level with its own drawer: blue at the top for receipts, red at the bottom for Output documents. There's a clear gap to the Inspections icon.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
