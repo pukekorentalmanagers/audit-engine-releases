@@ -1,15 +1,15 @@
 {
- "version": "2.78",
- "notes": "The Inspections icon is now the clipboard with green ticks, the same as the inspection app on your phone (it was the Pukeko bird by mistake). It now sits between the filing cabinet and snip. Right-click it for Process inspections: open each report, file it, and email the owner.",
- "exe": "Audit Engine.exe",
- "mac": "Audit Engine Mac",
- "revoked": [],
- "coming": [
-  "3D Walkthrough, compatible with TradeMe",
-  "Property-specific blurbs for TradeMe listings",
-  "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
-  "An Owner's Portal",
-  "A Tenant's Portal (Request maintenance, etc)",
-  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps"
- ]
+  "version": "2.79",
+  "notes": "Snip tool: a listing with no street address (like \"Kaiti Hill, 3 Bedrooms, Pool & Spa\") now uses its title as the address, so snipping it again is flagged as a duplicate. Copies already filed twice (the ones with \"(2)\" on the end) are moved into _Duplicates by Market rent > Tidy names & folders > Fix from the pictures. Nothing is deleted: check _Duplicates and delete it yourself.",
+  "exe": "Audit Engine.exe",
+  "mac": "Audit Engine Mac",
+  "revoked": [],
+  "coming": [
+    "3D Walkthrough, compatible with TradeMe",
+    "Property-specific blurbs for TradeMe listings",
+    "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
+    "An Owner's Portal",
+    "A Tenant's Portal (Request maintenance, etc)",
+    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps"
+  ]
 }
