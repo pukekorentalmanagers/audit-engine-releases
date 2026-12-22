@@ -1,6 +1,6 @@
 {
- "version": "2.69",
- "notes": "The filing cabinet now spots duplicates: if the same file is already in the property (or already filed, or waiting in the invoices inbox), or the same invoice or quote number is already recorded, it says where and suggests Reject. In a list of several, duplicates start unticked. The small cabinet has moved to the top left, beside the logo.",
+ "version": "2.70",
+ "notes": "The filing cabinet now lives in the menu bar beside Help on every page, about the size of the Pukeko logo (the big one on the Home page is gone). It still spots duplicates and suggests Reject, takes up to 20 files at once, and right-click has Find a document… and its help.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
