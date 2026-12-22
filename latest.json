@@ -1,16 +1,16 @@
 {
- "version": "2.89",
- "notes": "New: click the filing cabinet (beside Help) and two rolodexes open with all your folders. Left: your Audit Engine folders (Input, New Listings, Invoices and Receipts, Output, Compliance Reports and the rest). Right: your property folders, A to Z by street name, with each property's photo, owner and compliance result. Rest the mouse on one and turn the mouse wheel to flip through the cards; when it stops, the card facing you grows. Click a card to open that folder's Folder tree. You can also click a letter or type one to jump. Documents waiting in the cabinet still show first, and Ctrl + V still drops in a snip.",
- "exe": "Audit Engine.exe",
- "mac": "Audit Engine Mac",
- "revoked": [],
- "coming": [
-  "3D Walkthrough, compatible with TradeMe",
-  "Property-specific blurbs for TradeMe listings",
-  "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
-  "An Owner's Portal",
-  "A Tenant's Portal (Request maintenance, etc)",
-  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
-  "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures"
- ]
+  "version": "2.90",
+  "notes": "Small change: the number at the top right of the Inspections icon (inspections from your phone waiting to process) is now a black number in a white circle with a black border, like a © sign, so it can't be mistaken for overdue inspections. Overdue is still the red number with the red line at the bottom right; blue there means coming up soon.",
+  "exe": "Audit Engine.exe",
+  "mac": "Audit Engine Mac",
+  "revoked": [],
+  "coming": [
+    "3D Walkthrough, compatible with TradeMe",
+    "Property-specific blurbs for TradeMe listings",
+    "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
+    "An Owner's Portal",
+    "A Tenant's Portal (Request maintenance, etc)",
+    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
+    "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures"
+  ]
 }
