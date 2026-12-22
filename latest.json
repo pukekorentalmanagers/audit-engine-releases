@@ -1,6 +1,6 @@
 {
- "version": "2.80",
- "notes": "Tidier Home page: the Inspections from your phone and Inspections coming up sections are gone, because the Inspections icon beside Help does that job now. Red number = inspections from your phone to process, blue number = booked or due soon, red line = one is overdue. Click the icon for the Inspections page (with Inspections coming up and Book & email tenant), or right-click it for Process inspections.",
+ "version": "2.81",
+ "notes": "Tidier Home page: the inspections sections are gone, because the Inspections icon beside Help does that job. On the icon: red number at the top = inspections from your phone to process; blue number at the bottom right = coming up soon; red line with a red number at the bottom left = overdue. Right-click the icon for Process inspections, and now also Inspections settings (how far ahead to look).",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
