@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Scan Man">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Scan Man</title>
+<style>
+:root{--ink:#14202b;--muted:#5b6b78;--line:#dfe5ea;--bg:#f4f6f8;--navy:#0A2F41;--blue:#326197;--red:#EA1B2B;--ok:#1f8a4c;--green:#3ccf6e}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Arial,"Helvetica Neue",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:5;background:#fff;color:var(--navy);padding:calc(env(safe-area-inset-top) + 8px) 14px 8px;display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--red);box-shadow:0 1px 6px rgba(10,47,65,.08)}
+header .logo{height:36px;width:auto;display:block;flex:none}
+header h1{font-size:17px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header button.q{flex:none;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;border:0;font-weight:700;font-size:18px}
+main{padding:12px 12px calc(env(safe-area-inset-bottom) + 30px)}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.btn{display:inline-block;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:11px 14px;font-size:16px;text-decoration:none;margin:3px 0;cursor:pointer}
+.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}.btn.danger{color:#a3171f}.btn.full{display:block;width:100%;text-align:center}
+.btn.big{font-size:19px;padding:18px 14px;font-weight:700}
+.btn:disabled{opacity:.45}
+.muted{color:var(--muted)}.small{font-size:13px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grow{flex:1}
+input[type=text]{width:100%;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:8px}
+.seg{display:flex;border:1px solid var(--navy);border-radius:9px;overflow:hidden}
+.seg button{flex:1;border:0;background:#fff;color:var(--navy);padding:9px 4px;font-size:14px}
+.seg button.on{background:var(--navy);color:#fff}
+.pages{display:flex;gap:8px;overflow-x:auto;padding:4px 0}
+.pg{position:relative;flex:none;width:92px;height:128px;border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden}
+.pg img{width:100%;height:100%;object-fit:contain;background:#eef1f4}
+.pg span{position:absolute;left:4px;top:4px;background:var(--navy);color:#fff;border-radius:9px;font-size:12px;padding:1px 7px}
+.pg button{position:absolute;right:3px;top:3px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:15px}
+.saved div{padding:7px 0;border-top:1px solid var(--line);font-size:14px}.saved div:first-child{border-top:0}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%);background:#14202b;color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;z-index:50;max-width:92vw;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+/* camera */
+.cam{position:fixed;inset:0;background:#000;z-index:20;display:flex;flex-direction:column}
+.cam .top{color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 14px 8px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px}
+.cam .view{position:relative;flex:1;overflow:hidden}
+.cam video,.cam canvas.ov{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cam .ctl{display:flex;align-items:center;justify-content:space-between;padding:14px 18px calc(env(safe-area-inset-bottom) + 16px)}
+.cam .ctl button{background:none;border:0;color:#fff;font-size:16px;min-width:80px}
+.cam .shut{width:74px;height:74px;border-radius:50%;background:#fff !important;border:5px solid #888 !important;min-width:0 !important}
+.cam .shut.ready{border-color:var(--green) !important}
+.cam .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.cam .auto{border:1px solid #fff !important;border-radius:16px;padding:5px 10px;font-size:13px !important;min-width:0 !important}
+.cam .auto.on{background:var(--green) !important;border-color:var(--green) !important;color:#002a10 !important}
+.hint{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:rgba(0,0,0,.55);color:#fff;border-radius:16px;padding:6px 12px;font-size:14px;white-space:nowrap}
+/* corners */
+.adj{position:fixed;inset:0;background:#111;z-index:25;display:flex;flex-direction:column}
+.adj .top{color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 14px 8px;font-size:15px;text-align:center}
+.adj .view{position:relative;flex:1;touch-action:none}
+.adj canvas{position:absolute;inset:0;width:100%;height:100%}
+.adj .ctl{display:flex;gap:10px;padding:12px 14px calc(env(safe-area-inset-bottom) + 14px)}
+.adj .ctl button{flex:1}
+.modal{position:fixed;inset:0;background:rgba(10,20,30,.5);z-index:40;display:flex;align-items:flex-end}
+.modal .box{background:#fff;width:100%;max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 16px)}
+.modal h2{margin:0 0 8px;font-size:19px;color:var(--navy)}
+.modal ol{padding-left:20px}.modal li{margin:6px 0}
+.busy{position:fixed;inset:0;background:rgba(255,255,255,.75);z-index:45;display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--navy)}
+</style>
+</head>
+<body>
+<header><img class="logo" src="logo.png" alt=""><h1>Scan Man</h1><button class="q" id="helpBtn" aria-label="Help">?</button></header>
+<main id="main"></main>
+<div class="toast" id="toast"></div>
+<input type="file" id="pick" accept="image/*" hidden>
+<script>
+'use strict';
+// Scan Man (Audit Engine): scan receipts with the phone camera into a PDF and save it into the
+// Receipts folder in OneDrive (Share > Save to Files). Audit Engine on the computer reads it (OCR) and files it.
+// Works offline. Everything stays on the phone until you save it; nothing is sent anywhere else.
+const APPV = '1.0';
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let toastT;
+function toast(m, ms) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms || 2600); }
+function busy(m) { const d = document.createElement('div'); d.className = 'busy'; d.textContent = m; document.body.appendChild(d); return () => d.remove(); }
+const pause = () => new Promise(r => setTimeout(r, 30));
+
+// The folder in OneDrive to save into: Audit Engine's link passes it (?folder=Documents/PUKEKO/Audit Engine/Input/Receipts).
+(function () { const f = new URLSearchParams(location.search).get('folder'); if (f) { localStorage.setItem('sm.folder', f); history.replaceState(null, '', location.pathname); } })();
+const folder = () => localStorage.getItem('sm.folder') || 'Input/Receipts in your Audit Engine folder';
+const folderPath = () => 'OneDrive > ' + folder().split(/[\\/]+/).filter(Boolean).join(' > ');
+const opt = (k, d) => localStorage.getItem('sm.' + k) || d;
+const setOpt = (k, v) => localStorage.setItem('sm.' + k, v);
+
+// ---------- pages of the scan in progress (kept on the phone until saved) ----------
+let DB;
+function db() {
+  if (DB) return Promise.resolve(DB);
+  return new Promise((ok, no) => { const r = indexedDB.open('scanman', 1); r.onupgradeneeded = () => r.result.createObjectStore('pages', { keyPath: 'id' }); r.onsuccess = () => { DB = r.result; ok(DB); }; r.onerror = () => no(r.error); });
+}
+async function store(mode, fn) { const d = await db(); return new Promise((ok, no) => { const t = d.transaction('pages', mode); const q = fn(t.objectStore('pages')); t.oncomplete = () => ok(q && q.result); t.onerror = () => no(t.error); }); }
+const pagesAll = async () => ((await store('readonly', s => s.getAll())) || []).sort((a, b) => a.id - b.id);
+const pagePut = p => store('readwrite', s => s.put(p));
+const pageDel = id => store('readwrite', s => s.delete(id));
+const pagesClear = () => store('readwrite', s => s.clear());
+let PAGES = [], URLS = [];
+
+// ---------- home ----------
+async function home() {
+  try { PAGES = await pagesAll(); } catch (e) { PAGES = PAGES || []; }
+  URLS.forEach(u => URL.revokeObjectURL(u)); URLS = [];
+  const saved = JSON.parse(localStorage.getItem('sm.saved') || '[]');
+  const mode = opt('mode', 'clean');
+  let h = '';
+  if (!PAGES.length) {
+    h += `<div class="card"><button class="btn primary full big" id="scan">📷 Scan a receipt</button>
+      <p class="muted small" style="margin:8px 2px 0">Hold the phone over the receipt on a darker table. Scan Man finds the edges, straightens it and makes a PDF.</p></div>`;
+  } else {
+    h += `<div class="card"><b>This receipt: ${PAGES.length} page${PAGES.length > 1 ? 's' : ''}</b>
+      <div class="pages" id="pages">${PAGES.map((p, i) => { const u = URL.createObjectURL(p.blob); URLS.push(u); return `<div class="pg"><img src="${u}" alt=""><span>${i + 1}</span><button data-del="${p.id}" aria-label="Remove page">✕</button></div>`; }).join('')}</div>
+      <button class="btn full" id="scan">➕ Add another page (long receipt)</button>
+      <label class="small muted" style="display:block;margin:10px 2px 4px">Shop or what it was for (optional, goes in the file name)</label>
+      <input type="text" id="note" maxlength="60" placeholder="e.g. Fuel, or Mitre 10" value="${esc(opt('note', ''))}">
+      <button class="btn primary full big" id="save" style="margin-top:10px">💾 Save PDF to OneDrive</button>
+      <button class="btn danger full" id="discard">Throw this receipt away</button></div>`;
+  }
+  h += `<div class="card"><div class="small muted" style="margin-bottom:6px">Look of the scan</div>
+    <div class="seg" id="mode"><button data-m="clean" class="${mode === 'clean' ? 'on' : ''}">Clean (best)</button><button data-m="colour" class="${mode === 'colour' ? 'on' : ''}">Colour</button><button data-m="photo" class="${mode === 'photo' ? 'on' : ''}">As taken</button></div>
+    <p class="small muted" style="margin:8px 2px 0">Saves to: <b>${esc(folderPath())}</b></p>
+    <button class="btn full" id="usePhoto" style="margin-top:8px">🖼️ Use a photo you already took</button></div>`;
+  if (saved.length) h += `<div class="card saved"><b>Saved lately</b>${saved.slice(0, 8).map(s => `<div>✓ ${esc(s.name)}<br><span class="muted small">${esc(s.when)} · ${s.pages} page${s.pages > 1 ? 's' : ''}</span></div>`).join('')}</div>`;
+  h += `<p class="muted small" style="text-align:center">Scan Man ${APPV} · part of Audit Engine</p>`;
+  $('main').innerHTML = h;
+  $('scan').onclick = camera;
+  $('usePhoto').onclick = () => $('pick').click();
+  $('mode').onclick = e => { const m = e.target.dataset.m; if (m) { setOpt('mode', m); home(); } };
+  if ($('pages')) $('pages').onclick = async e => { const id = e.target.dataset.del; if (id && confirm('Remove this page?')) { await pageDel(+id); home(); } };
+  if ($('note')) $('note').oninput = e => setOpt('note', e.target.value);
+  if ($('save')) $('save').onclick = savePDF;
+  if ($('discard')) $('discard').onclick = async () => { if (confirm('Throw away this receipt (' + PAGES.length + ' page' + (PAGES.length > 1 ? 's' : '') + ')? It hasn\u2019t been saved.')) { await pagesClear(); setOpt('note', ''); home(); } };
+  if (!localStorage.getItem('sm.seenHelp')) { localStorage.setItem('sm.seenHelp', '1'); help(); }
+}
+$('pick').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  const done = busy('Opening the photo…');
+  try {
+    const bm = await createImageBitmap(f, { imageOrientation: 'from-image' }).catch(() => createImageBitmap(f));
+    const c = document.createElement('canvas'); const k = Math.min(1, 4000 / Math.max(bm.width, bm.height));
+    c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k); c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
+    done(); adjust(c, findPaper(c));
+  } catch (err) { done(); toast('Couldn\u2019t open that photo'); }
+};
+
+// ---------- finding the receipt in a picture ----------
+// Paper is bright and colourless. Make a mask of those pixels, keep the biggest patch, and fit the
+// four-cornered shape that covers most of it. Returns corners [tl,tr,br,bl] in the canvas's pixels, or null.
+const SMALL = 360;
+function findPaper(src, sw, sh) {
+  const W = sw || src.width, H = sh || src.height;
+  const k = SMALL / Math.max(W, H), w = Math.max(8, Math.round(W * k)), h = Math.max(8, Math.round(H * k));
+  const c = findPaper.c || (findPaper.c = document.createElement('canvas')); c.width = w; c.height = h;
+  const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(src, 0, 0, w, h);
+  const d = x.getImageData(0, 0, w, h).data, n = w * h;
+  const g = new Uint8Array(n), sat = new Uint8Array(n), hist = new Uint32Array(256);
+  for (let i = 0, j = 0; i < n; i++, j += 4) {
+    const r = d[j], gg = d[j + 1], b = d[j + 2];
+    const v = (r * 77 + gg * 150 + b * 29) >> 8; g[i] = v; hist[v]++;
+    sat[i] = Math.max(r, gg, b) - Math.min(r, gg, b);
+  }
+  // Otsu's threshold
+  let sum = 0; for (let i = 0; i < 256; i++) sum += i * hist[i];
+  let sB = 0, wB = 0, best = 0, T = 128;
+  for (let t = 0; t < 256; t++) { wB += hist[t]; if (!wB) continue; const wF = n - wB; if (!wF) break; sB += t * hist[t]; const mB = sB / wB, mF = (sum - sB) / wF, bv = wB * wF * (mB - mF) * (mB - mF); if (bv > best) { best = bv; T = t; } }
+  T = Math.max(T, 85);
+  let m = new Uint8Array(n);
+  for (let i = 0; i < n; i++) m[i] = g[i] > T && sat[i] < 70 ? 1 : 0;
+  m = morph(morph(morph(m, w, h, 0), w, h, 1), w, h, 1); // open the specks, close the print
+  m = morph(m, w, h, 0);
+  // biggest patch
+  const lab = new Int32Array(n), stack = new Int32Array(n); let bestN = 0, bestL = 0, L = 0;
+  for (let s = 0; s < n; s++) {
+    if (!m[s] || lab[s]) continue;
+    L++; let sp = 0, cnt = 0, edge = 0; stack[sp++] = s; lab[s] = L;
+    while (sp) {
+      const p = stack[--sp]; cnt++; const px = p % w, py = (p / w) | 0;
+      if (px === 0 || py === 0 || px === w - 1 || py === h - 1) edge++;
+      if (px > 0 && m[p - 1] && !lab[p - 1]) { lab[p - 1] = L; stack[sp++] = p - 1; }
+      if (px < w - 1 && m[p + 1] && !lab[p + 1]) { lab[p + 1] = L; stack[sp++] = p + 1; }
+      if (py > 0 && m[p - w] && !lab[p - w]) { lab[p - w] = L; stack[sp++] = p - w; }
+      if (py < h - 1 && m[p + w] && !lab[p + w]) { lab[p + w] = L; stack[sp++] = p + w; }
+    }
+    const score = cnt - edge * 6; // a patch running along the edges is usually the table, not the paper
+    if (score > bestN) { bestN = score; bestL = L; }
+  }
+  if (!bestL) return null;
+  const pts = []; let area = 0;
+  for (let y = 0; y < h; y++) {
+    let a = -1, b = -1;
+    for (let xx = 0; xx < w; xx++) if (lab[y * w + xx] === bestL) { if (a < 0) a = xx; b = xx; area++; }
+    if (a >= 0) { pts.push([a, y], [b + 1, y]); if (y === h - 1 || true) pts.push([a, y + 1], [b + 1, y + 1]); }
+  }
+  if (area < n * 0.04 || area > n * 0.97) return null;
+  const hull = convexHull(pts);
+  const q = bestQuad(hull);
+  if (!q) return null;
+  const qa = polyArea(q);
+  if (qa < area * 0.75 || qa > area * 1.3) return null; // not a four-cornered shape
+  return orderCorners(q.map(([px, py]) => [px / k, py / k]));
+}
+function morph(m, w, h, grow) { // 3x3 dilate (grow=1) or erode (grow=0)
+  const o = new Uint8Array(m.length);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    let v = grow ? 0 : 1;
+    for (let dy = -1; dy <= 1 && v === (grow ? 0 : 1); dy++) { const yy = y + dy; if (yy < 0 || yy >= h) { if (!grow) v = 0; continue; }
+      for (let dx = -1; dx <= 1; dx++) { const xx = x + dx; if (xx < 0 || xx >= w) { if (!grow) { v = 0; break; } continue; } const b = m[yy * w + xx]; if (grow && b) { v = 1; break; } if (!grow && !b) { v = 0; break; } } }
+    o[y * w + x] = v;
+  }
+  return o;
+}
+function convexHull(p) {
+  p = p.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lo = [], up = [];
+  for (const q of p) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+  for (let i = p.length - 1; i >= 0; i--) { const q = p[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+  return lo.slice(0, -1).concat(up.slice(0, -1));
+}
+function polyArea(q) { let a = 0; for (let i = 0; i < q.length; i++) { const [x1, y1] = q[i], [x2, y2] = q[(i + 1) % q.length]; a += x1 * y2 - x2 * y1; } return Math.abs(a) / 2; }
+function simplify(h, eps) { // drop hull points closer than eps to the line through their neighbours
+  let pts = h.slice(), changed = true;
+  while (changed && pts.length > 4) {
+    changed = false; let bi = -1, bd = Infinity;
+    for (let i = 0; i < pts.length; i++) { const a = pts[(i - 1 + pts.length) % pts.length], b = pts[i], c = pts[(i + 1) % pts.length]; const L = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1; const dd = Math.abs((c[0] - a[0]) * (a[1] - b[1]) - (a[0] - b[0]) * (c[1] - a[1])) / L; if (dd < bd) { bd = dd; bi = i; } }
+    if (bd < eps || pts.length > 16) { pts.splice(bi, 1); changed = true; }
+  }
+  return pts;
+}
+function bestQuad(hull) {
+  if (hull.length < 4) return null;
+  const p = simplify(hull, 1.5); if (p.length === 4) return p;
+  let best = null, ba = -1; const N = p.length;
+  for (let a = 0; a < N; a++) for (let b = a + 1; b < N; b++) for (let c = b + 1; c < N; c++) for (let d = c + 1; d < N; d++) { const q = [p[a], p[b], p[c], p[d]], ar = polyArea(q); if (ar > ba) { ba = ar; best = q; } }
+  return best;
+}
+function orderCorners(q) { // top-left, top-right, bottom-right, bottom-left
+  const cx = q.reduce((s, p) => s + p[0], 0) / 4, cy = q.reduce((s, p) => s + p[1], 0) / 4;
+  q = q.slice().sort((a, b) => Math.atan2(a[1] - cy, a[0] - cx) - Math.atan2(b[1] - cy, b[0] - cx)); // clockwise from left
+  let s = 0, bs = Infinity; q.forEach((p, i) => { if (p[0] + p[1] < bs) { bs = p[0] + p[1]; s = i; } });
+  return [0, 1, 2, 3].map(i => q[(s + i) % 4]);
+}
+function defaultCorners(w, h) { const mx = w * 0.08, my = h * 0.06; return [[mx, my], [w - mx, my], [w - mx, h - my], [mx, h - my]]; }
+
+// ---------- the camera ----------
+async function camera() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast('This phone\u2019s browser can\u2019t open the camera here: choose a photo instead'); $('pick').click(); return; }
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 3840 }, height: { ideal: 2160 } } }); }
+  catch (e) { toast('Camera not allowed. Choose a photo instead (or allow the camera for this page in your phone\u2019s settings)', 5000); $('pick').click(); return; }
+  const auto = opt('auto', '1') === '1';
+  const ov = document.createElement('div'); ov.className = 'cam';
+  ov.innerHTML = `<div class="top"><span>Page ${PAGES.length + 1}</span><button class="auto ${auto ? 'on' : ''}" id="camA">Auto ${auto ? 'on' : 'off'}</button></div>
+    <div class="view"><video playsinline autoplay muted></video><canvas class="ov"></canvas><div class="hint" id="camH">Looking for the receipt…</div><div class="flash"></div></div>
+    <div class="ctl"><button id="camX">Cancel</button><button class="shut" id="camS" aria-label="Take the scan"></button><button id="camP">Photos</button></div>`;
+  document.body.appendChild(ov);
+  const v = ov.querySelector('video'), oc = ov.querySelector('canvas.ov'), ox = oc.getContext('2d');
+  v.srcObject = stream;
+  let live = true, quad = null, still = 0, last = null, autoOn = auto, raf;
+  const close = () => { live = false; cancelAnimationFrame(raf); stream.getTracks().forEach(t => t.stop()); ov.remove(); };
+  const tick = () => {
+    if (!live) return;
+    if (v.videoWidth) {
+      const r = oc.getBoundingClientRect(); if (oc.width !== Math.round(r.width) || oc.height !== Math.round(r.height)) { oc.width = Math.round(r.width); oc.height = Math.round(r.height); }
+      let q = null; try { q = findPaper(v, v.videoWidth, v.videoHeight); } catch (e) { }
+      if (q) {
+        if (quad) q = q.map((p, i) => [quad[i][0] * 0.5 + p[0] * 0.5, quad[i][1] * 0.5 + p[1] * 0.5]);
+        const size = Math.max(v.videoWidth, v.videoHeight);
+        const move = last ? Math.max(...q.map((p, i) => Math.hypot(p[0] - last[i][0], p[1] - last[i][1]))) / size : 1;
+        still = move < 0.012 ? still + 1 : 0; last = q; quad = q;
+      } else { still = 0; quad = null; last = null; }
+      // draw: video is "contain"-fitted in the box
+      const s = Math.min(oc.width / v.videoWidth, oc.height / v.videoHeight), dx = (oc.width - v.videoWidth * s) / 2, dy = (oc.height - v.videoHeight * s) / 2;
+      ox.clearRect(0, 0, oc.width, oc.height);
+      if (quad) {
+        const ready = still >= 4;
+        ox.beginPath(); quad.forEach((p, i) => ox[i ? 'lineTo' : 'moveTo'](dx + p[0] * s, dy + p[1] * s)); ox.closePath();
+        ox.fillStyle = ready ? 'rgba(60,207,110,.22)' : 'rgba(50,97,151,.22)'; ox.fill();
+        ox.lineWidth = 4; ox.strokeStyle = ready ? '#3ccf6e' : '#5aa0e6'; ox.stroke();
+        $('camH').textContent = ready ? (autoOn ? 'Hold still…' : 'Got it: tap the button') : 'Found it: hold steady';
+        $('camS').classList.toggle('ready', ready);
+        if (autoOn && still >= 9) { shoot(); return; }
+      } else { $('camH').textContent = 'Looking for the receipt… (a darker table helps)'; $('camS').classList.remove('ready'); }
+    }
+    setTimeout(() => { raf = requestAnimationFrame(tick); }, 90);
+  };
+  const shoot = () => {
+    if (!v.videoWidth || !live) return;
+    const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight;
+    c.getContext('2d').drawImage(v, 0, 0);
+    const fl = ov.querySelector('.flash'); fl.style.transition = 'none'; fl.style.opacity = '.8'; requestAnimationFrame(() => { fl.style.transition = 'opacity .25s'; fl.style.opacity = '0'; });
+    if (navigator.vibrate) navigator.vibrate(30);
+    let q = null; try { q = findPaper(c); } catch (e) { }
+    const corners = q || quad;
+    setTimeout(() => { close(); adjust(c, corners); }, 180);
+  };
+  $('camS').onclick = shoot;
+  $('camX').onclick = close;
+  $('camP').onclick = () => { close(); $('pick').click(); };
+  $('camA').onclick = () => { autoOn = !autoOn; setOpt('auto', autoOn ? '1' : '0'); $('camA').classList.toggle('on', autoOn); $('camA').textContent = 'Auto ' + (autoOn ? 'on' : 'off'); };
+  v.onloadedmetadata = () => { v.play().catch(() => { }); tick(); };
+}
+
+// ---------- check the corners (drag them), then straighten ----------
+function adjust(img, corners) {
+  const W = img.width, H = img.height;
+  let q = (corners || defaultCorners(W, H)).map(p => [Math.min(W, Math.max(0, p[0])), Math.min(H, Math.max(0, p[1]))]);
+  const ov = document.createElement('div'); ov.className = 'adj';
+  ov.innerHTML = `<div class="top">${corners ? 'Check the corners. Drag a dot if it isn\u2019t on the corner.' : 'Drag the four dots onto the corners of the receipt.'}</div>
+    <div class="view"><canvas></canvas></div>
+    <div class="ctl"><button class="btn" id="adR">Retake</button><button class="btn" id="adW">Whole picture</button><button class="btn primary" id="adK">Keep</button></div>`;
+  document.body.appendChild(ov);
+  const cv = ov.querySelector('canvas'), cx = cv.getContext('2d');
+  let s = 1, dx = 0, dy = 0, drag = -1, touch = null; const dpr = window.devicePixelRatio || 1;
+  const draw = () => {
+    const r = cv.getBoundingClientRect(); cv.width = r.width * dpr; cv.height = r.height * dpr;
+    const pad = 24 * dpr; s = Math.min((cv.width - pad * 2) / W, (cv.height - pad * 2) / H); dx = (cv.width - W * s) / 2; dy = (cv.height - H * s) / 2;
+    cx.fillStyle = '#111'; cx.fillRect(0, 0, cv.width, cv.height);
+    cx.drawImage(img, dx, dy, W * s, H * s);
+    cx.beginPath(); q.forEach((p, i) => cx[i ? 'lineTo' : 'moveTo'](dx + p[0] * s, dy + p[1] * s)); cx.closePath();
+    cx.fillStyle = 'rgba(60,207,110,.15)'; cx.fill(); cx.lineWidth = 3 * dpr; cx.strokeStyle = '#3ccf6e'; cx.stroke();
+    q.forEach((p, i) => { cx.beginPath(); cx.arc(dx + p[0] * s, dy + p[1] * s, (drag === i ? 16 : 12) * dpr, 0, 7); cx.fillStyle = drag === i ? 'rgba(60,207,110,.6)' : 'rgba(255,255,255,.85)'; cx.fill(); cx.lineWidth = 3 * dpr; cx.strokeStyle = '#3ccf6e'; cx.stroke(); });
+    if (drag >= 0) { // magnifier so the corner can be placed exactly
+      const p = q[drag], R = 60 * dpr, Z = 2.5, mx = (p[0] * s + dx) < cv.width / 2 ? cv.width - R - 12 * dpr : R + 12 * dpr, my = R + 12 * dpr;
+      cx.save(); cx.beginPath(); cx.arc(mx, my, R, 0, 7); cx.clip(); cx.fillStyle = '#111'; cx.fillRect(mx - R, my - R, R * 2, R * 2);
+      const zs = s * Z; cx.drawImage(img, mx - p[0] * zs, my - p[1] * zs, W * zs, H * zs);
+      cx.strokeStyle = '#3ccf6e'; cx.lineWidth = 2 * dpr; cx.beginPath(); cx.moveTo(mx - 12 * dpr, my); cx.lineTo(mx + 12 * dpr, my); cx.moveTo(mx, my - 12 * dpr); cx.lineTo(mx, my + 12 * dpr); cx.stroke(); cx.restore();
+      cx.beginPath(); cx.arc(mx, my, R, 0, 7); cx.strokeStyle = '#fff'; cx.lineWidth = 3 * dpr; cx.stroke();
+    }
+  };
+  const at = e => { const r = cv.getBoundingClientRect(); return [((e.clientX - r.left) * dpr - dx) / s, ((e.clientY - r.top) * dpr - dy) / s]; };
+  cv.onpointerdown = e => { const [x, y] = at(e); let bi = -1, bd = 44 * dpr / s; q.forEach((p, i) => { const d = Math.hypot(p[0] - x, p[1] - y); if (d < bd) { bd = d; bi = i; } }); if (bi < 0) return; drag = bi; touch = [x - q[bi][0], y - q[bi][1]]; cv.setPointerCapture(e.pointerId); draw(); };
+  cv.onpointermove = e => { if (drag < 0) return; const [x, y] = at(e); q[drag] = [Math.min(W, Math.max(0, x - touch[0])), Math.min(H, Math.max(0, y - touch[1]))]; draw(); };
+  cv.onpointerup = cv.onpointercancel = () => { drag = -1; draw(); };
+  window.addEventListener('resize', draw);
+  const close = () => { window.removeEventListener('resize', draw); ov.remove(); };
+  $('adR').onclick = () => { close(); camera(); };
+  $('adW').onclick = () => { q = [[0, 0], [W, 0], [W, H], [0, H]]; draw(); };
+  $('adK').onclick = async () => {
+    const done = busy('Straightening…'); await pause();
+    try {
+      const out = enhance(warp(img, orderCorners(q)), opt('mode', 'clean'));
+      const blob = await new Promise(r => out.toBlob(r, 'image/jpeg', 0.82));
+      await pagePut({ id: Date.now(), blob, w: out.width, h: out.height });
+      done(); close(); toast('Page added'); home();
+    } catch (e) { done(); toast('Couldn\u2019t straighten it: ' + e.message, 5000); }
+  };
+  requestAnimationFrame(draw);
+}
+
+// The four corners -> a straight, flat rectangle (perspective correction).
+function homography(src, dst) { // maps dst points to src points: solve the 8 unknowns
+  const A = [], b = [];
+  for (let i = 0; i < 4; i++) {
+    const [x, y] = dst[i], [u, v] = src[i];
+    A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u);
+    A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v);
+  }
+  for (let c = 0; c < 8; c++) { // Gaussian elimination
+    let p = c; for (let r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
+    [A[c], A[p]] = [A[p], A[c]]; [b[c], b[p]] = [b[p], b[c]];
+    for (let r = 0; r < 8; r++) { if (r === c) continue; const f = A[r][c] / A[c][c]; for (let k = c; k < 8; k++) A[r][k] -= f * A[c][k]; b[r] -= f * b[c]; }
+  }
+  return b.map((v, i) => v / A[i][i]).concat(1);
+}
+function warp(img, q) {
+  const d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  let ow = Math.max(d(q[0], q[1]), d(q[3], q[2])), oh = Math.max(d(q[0], q[3]), d(q[1], q[2]));
+  const k = Math.min(1, 2400 / Math.max(ow, oh)); ow = Math.max(16, Math.round(ow * k)); oh = Math.max(16, Math.round(oh * k));
+  const W = img.width, H = img.height;
+  const sx = img.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, W, H).data;
+  const m = homography(q, [[0, 0], [ow, 0], [ow, oh], [0, oh]]);
+  const out = document.createElement('canvas'); out.width = ow; out.height = oh;
+  const ox = out.getContext('2d'), od = ox.createImageData(ow, oh), o = od.data;
+  for (let y = 0; y < oh; y++) for (let x = 0; x < ow; x++) {
+    const X = x + 0.5, Y = y + 0.5, z = m[6] * X + m[7] * Y + 1;
+    let u = (m[0] * X + m[1] * Y + m[2]) / z - 0.5, v = (m[3] * X + m[4] * Y + m[5]) / z - 0.5;
+    u = Math.min(W - 1.001, Math.max(0, u)); v = Math.min(H - 1.001, Math.max(0, v));
+    const x0 = u | 0, y0 = v | 0, fx = u - x0, fy = v - y0, i00 = (y0 * W + x0) * 4, i10 = i00 + 4, i01 = i00 + W * 4, i11 = i01 + 4, j = (y * ow + x) * 4;
+    for (let ch = 0; ch < 3; ch++) o[j + ch] = (sx[i00 + ch] * (1 - fx) + sx[i10 + ch] * fx) * (1 - fy) + (sx[i01 + ch] * (1 - fx) + sx[i11 + ch] * fx) * fy;
+    o[j + 3] = 255;
+  }
+  ox.putImageData(od, 0, 0);
+  return out;
+}
+// Clean: even out shadows (divide by the paper's own brightness), grey, crisp ink. Colour: same, in colour.
+function enhance(c, mode) {
+  if (mode === 'photo') return c;
+  const w = c.width, h = c.height, x = c.getContext('2d', { willReadFrequently: true }), id = x.getImageData(0, 0, w, h), d = id.data;
+  // the paper's brightness: the brightest nearby pixels, on a small grid, smoothed
+  const S = Math.max(8, Math.round(Math.max(w, h) / 48)), gw = Math.ceil(w / S), gh = Math.ceil(h / S);
+  const bg = new Float32Array(gw * gh);
+  for (let gy = 0; gy < gh; gy++) for (let gx = 0; gx < gw; gx++) {
+    const hs = new Uint16Array(64); let n = 0;
+    for (let y = gy * S; y < Math.min(h, gy * S + S); y += 2) for (let xx = gx * S; xx < Math.min(w, gx * S + S); xx += 2) { const j = (y * w + xx) * 4; hs[((d[j] * 77 + d[j + 1] * 150 + d[j + 2] * 29) >> 8) >> 2]++; n++; }
+    let acc = 0, t = n * 0.1, v = 255; for (let b = 63; b >= 0; b--) { acc += hs[b]; if (acc >= t) { v = b * 4 + 2; break; } }
+    bg[gy * gw + gx] = Math.max(v, 40);
+  }
+  const bg2 = new Float32Array(gw * gh); // 3x3 max then 3x3 mean, so print doesn't dent the paper level
+  for (let gy = 0; gy < gh; gy++) for (let gx = 0; gx < gw; gx++) { let mx = 0; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const yy = gy + a, xx = gx + b; if (yy >= 0 && yy < gh && xx >= 0 && xx < gw) mx = Math.max(mx, bg[yy * gw + xx]); } bg2[gy * gw + gx] = mx; }
+  for (let gy = 0; gy < gh; gy++) for (let gx = 0; gx < gw; gx++) { let s2 = 0, n = 0; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const yy = gy + a, xx = gx + b; if (yy >= 0 && yy < gh && xx >= 0 && xx < gw) { s2 += bg2[yy * gw + xx]; n++; } } bg[gy * gw + gx] = s2 / n; }
+  const lut = new Uint8Array(256); for (let i = 0; i < 256; i++) { const t = Math.min(1, Math.max(0, (i / 255 - 0.12) / 0.78)); lut[i] = Math.round(255 * Math.pow(t, 1.35)); }
+  for (let y = 0; y < h; y++) {
+    const fy = Math.min(gh - 1.001, Math.max(0, y / S - 0.5)), y0 = fy | 0, ty = fy - y0, y1 = Math.min(gh - 1, y0 + 1);
+    for (let xx = 0; xx < w; xx++) {
+      const fx = Math.min(gw - 1.001, Math.max(0, xx / S - 0.5)), x0 = fx | 0, tx = fx - x0, x1 = Math.min(gw - 1, x0 + 1);
+      const p = (bg[y0 * gw + x0] * (1 - tx) + bg[y0 * gw + x1] * tx) * (1 - ty) + (bg[y1 * gw + x0] * (1 - tx) + bg[y1 * gw + x1] * tx) * ty;
+      const j = (y * w + xx) * 4, f = 255 / p;
+      if (mode === 'clean') { const g = lut[Math.min(255, ((d[j] * 77 + d[j + 1] * 150 + d[j + 2] * 29) >> 8) * f) | 0]; d[j] = d[j + 1] = d[j + 2] = g; }
+      else { d[j] = Math.min(255, d[j] * f * 0.98); d[j + 1] = Math.min(255, d[j + 1] * f * 0.98); d[j + 2] = Math.min(255, d[j + 2] * f * 0.98); }
+    }
+  }
+  x.putImageData(id, 0, 0);
+  return c;
+}
+
+// ---------- the PDF (one picture per page) ----------
+async function makePDF(pages) {
+  const enc = new TextEncoder(), parts = [], offs = []; let len = 0;
+  const add = x => { const b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); len += b.length; };
+  const obj = (n, body) => { offs[n] = len; add(n + ' 0 obj\n'); body(); add('\nendobj\n'); };
+  const N = pages.length, kids = [];
+  for (let i = 0; i < N; i++) kids.push((3 + i * 3) + ' 0 R');
+  add('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  obj(1, () => add('<< /Type /Catalog /Pages 2 0 R >>'));
+  obj(2, () => add(`<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${N} >>`));
+  for (let i = 0; i < N; i++) {
+    const p = pages[i], jpg = new Uint8Array(await p.blob.arrayBuffer()), pn = 3 + i * 3;
+    // the long side is A4's long side (842 pt); a till receipt becomes a tall narrow page
+    let pw, ph; if (p.h >= p.w) { ph = 842; pw = Math.round(842 * p.w / p.h * 100) / 100; } else { pw = 842; ph = Math.round(842 * p.h / p.w * 100) / 100; }
+    const cs = `q ${pw} 0 0 ${ph} 0 0 cm /Im0 Do Q`;
+    obj(pn, () => add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 ${pn + 2} 0 R >> >> /Contents ${pn + 1} 0 R >>`));
+    obj(pn + 1, () => add(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`));
+    obj(pn + 2, () => { add(`<< /Type /XObject /Subtype /Image /Width ${p.w} /Height ${p.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`); add(jpg); add('\nendstream'); });
+  }
+  const info = 3 + N * 3, now = new Date(), pad = n => String(n).padStart(2, '0');
+  obj(info, () => add(`<< /Producer (Scan Man ${APPV}, Audit Engine) /Title (Receipt) /CreationDate (D:${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}) >>`));
+  const xref = len;
+  let x = `xref\n0 ${info + 1}\n0000000000 65535 f \n`;
+  for (let i = 1; i <= info; i++) x += String(offs[i]).padStart(10, '0') + ' 00000 n \n';
+  add(x + `trailer\n<< /Size ${info + 1} /Root 1 0 R /Info ${info} 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  return new Blob(parts, { type: 'application/pdf' });
+}
+
+async function savePDF() {
+  const pages = await pagesAll(); if (!pages.length) return;
+  const done = busy('Making the PDF…'); await pause();
+  const now = new Date(), pad = n => String(n).padStart(2, '0');
+  const note = (opt('note', '') || '').replace(/[\\/:*?"<>|#%]/g, ' ').replace(/\s+/g, ' ').trim();
+  // Liam's naming: what it is, then the date (dd.mm.yyyy); the time keeps two scans in one day apart
+  const fname = `Receipt scan${note ? ' - ' + note : ''} - ${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()} ${pad(now.getHours())}.${pad(now.getMinutes())}.pdf`;
+  let file;
+  try { file = new File([await makePDF(pages)], fname, { type: 'application/pdf' }); } catch (e) { done(); toast('Couldn\u2019t make the PDF: ' + e.message, 5000); return; }
+  done();
+  let ok = false;
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file] }); ok = true; } /* files only: with a title, iOS saves the title as a text file too */
+    catch (e) { if (e.name === 'AbortError') { toast('Not saved yet. Tap Save again when you\u2019re ready.'); return; } }
+  }
+  if (!ok) { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = fname; document.body.appendChild(a); a.click(); a.remove(); }
+  const saved = JSON.parse(localStorage.getItem('sm.saved') || '[]');
+  saved.unshift({ name: fname, pages: pages.length, when: now.toLocaleString('en-NZ', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) });
+  localStorage.setItem('sm.saved', JSON.stringify(saved.slice(0, 30)));
+  await pagesClear(); setOpt('note', '');
+  toast(ok ? 'Saved. If you chose Save to Files, check it went to ' + folderPath() : 'Downloaded: move it to ' + folderPath(), 5000);
+  home();
+}
+
+// ---------- help ----------
+function help() {
+  const m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = `<div class="box"><h2>Scan Man</h2>
+  <p>Scan your business receipts (meals, fuel, parking, stationery) into Audit Engine. Scan Man makes a PDF and you save it into the <b>Receipts</b> folder in OneDrive. Audit Engine on your computer reads it and the filing cabinet's top drawer turns blue.</p>
+  <h2>Set up once</h2>
+  <ol><li>Put Scan Man on your home screen. iPhone (Safari): <b>Share</b> (the square with the arrow) &gt; <b>Add to Home Screen</b>. Android (Chrome): <b>⋮</b> &gt; <b>Add to Home screen</b>.</li>
+  <li>Install the <b>OneDrive</b> app and sign in with your work account. iPhone: in the <b>Files</b> app tap <b>Browse</b> &gt; <b>…</b> &gt; <b>Edit</b> and turn on <b>OneDrive</b>.</li>
+  <li>The first time you save: on an <b>iPhone</b> choose <b>Save to Files</b> &gt; <b>OneDrive</b> &gt; <b>${esc(folder().split(/[\\/]+/).filter(Boolean).join(' > '))}</b> and tap <b>Save</b> (it remembers the folder next time). On <b>Android</b> choose <b>OneDrive</b> in the share list, then that same folder.</li></ol>
+  <h2>Scanning</h2>
+  <ol><li>Tap <b>Scan a receipt</b>. Put the receipt on a darker table and hold the phone above it.</li>
+  <li>When the outline turns <b>green</b>, hold still: with <b>Auto on</b> it takes the scan for you, or tap the white button.</li>
+  <li>Check the four corner dots (drag any that are off) and tap <b>Keep</b>.</li>
+  <li>For a long receipt, tap <b>Add another page</b>. Type the shop if you like, then <b>Save PDF to OneDrive</b>.</li></ol>
+  <p class="muted small">The receipt stays on this phone until you save it. Nothing is sent anywhere except where you save it. The words are read (OCR) by Audit Engine on your computer.</p>
+  <button class="btn primary full" id="hOk">OK</button></div>`;
+  document.body.appendChild(m);
+  m.querySelector('#hOk').onclick = () => m.remove();
+  m.onclick = e => { if (e.target === m) m.remove(); };
+}
+$('helpBtn').onclick = help;
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });
+home();
+</script>
+</body>
+</html>
