@@ -1,6 +1,6 @@
 {
-  "version": "2.74",
-  "notes": "Snip tool: snipping a listing you've already filed is now flagged as a duplicate even when the address is read a little differently (for example \"Street\" instead of \"St\"). Audit Engine matches the street number, the street name, the rent and the bedrooms within 60 days. And when a snip is filed, you'll see it drop into the filing cabinet's middle drawer.",
+  "version": "2.75",
+  "notes": "New: a first-time set-up. Like any new program, Audit Engine now walks a new user through setting up, step by step, before they can use it: their details, one Audit Engine folder (Portfolio, Input with New Listings and Invoices and Receipts, Output), copying their old property folders and listing screenshots in (the originals are never changed), tidying the listings before any new snips go in, and the Palace imports. Steps that can be done later have a Skip button, and the best choice says Recommended. Already set up? Settings > This computer > Folder set-up takes you through it (you can cancel before the last step and everything goes back as it was); after that, snips go to the new New Listings folder by themselves. In training mode, Practise the first-time set-up shows exactly what a new user sees.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
