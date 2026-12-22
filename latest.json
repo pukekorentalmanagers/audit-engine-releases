@@ -1,16 +1,16 @@
 {
- "version": "2.86",
- "notes": "The filing cabinet's numbers now sit on its right, like the Inspections icon, each one level with its own drawer: blue at the top for receipts, red at the bottom for Output documents. There's a clear gap to the Inspections icon.",
- "exe": "Audit Engine.exe",
- "mac": "Audit Engine Mac",
- "revoked": [],
- "coming": [
-  "3D Walkthrough, compatible with TradeMe",
-  "Property-specific blurbs for TradeMe listings",
-  "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
-  "An Owner's Portal",
-  "A Tenant's Portal (Request maintenance, etc)",
-  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
-  "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures"
- ]
+  "version": "2.87",
+  "notes": "New Phone Apps icon (a mobile phone) at the end of the toolbar beside Help. Click it for the Phone Apps page: point your phone's camera at the square code to put the Inspections app on your phone (then Add to Home Screen), or email the link and set-up steps to a staff member. Scan Man, for scanning receipts, will join it soon.",
+  "exe": "Audit Engine.exe",
+  "mac": "Audit Engine Mac",
+  "revoked": [],
+  "coming": [
+    "3D Walkthrough, compatible with TradeMe",
+    "Property-specific blurbs for TradeMe listings",
+    "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
+    "An Owner's Portal",
+    "A Tenant's Portal (Request maintenance, etc)",
+    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
+    "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures"
+  ]
 }
