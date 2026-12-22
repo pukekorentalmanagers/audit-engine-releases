@@ -1,6 +1,6 @@
 {
- "version": "2.67",
- "notes": "New on the Home page: a filing cabinet. Drag a document from your Downloads folder onto it (the top drawer opens) and let go. Audit Engine tells you what it thinks it is (invoice, quote, receipt, Healthy Homes report, meth test, insurance, agreement, inspection report or photo), which property, where it goes, its proper name and what happens next. Yes files it; Reject leaves your file where it was. Photos are matched to the property by where they were taken, and you're asked if it's a before or after photo of a job. Double-click the cabinet to open where the last one went; right-click for the list, with Put it back.",
+ "version": "2.68",
+ "notes": "Filing cabinet, round two. Drop up to 20 documents at once: they're read one at a time and listed, the ones Audit Engine is sure about are ticked, and Accept all ticked files them in one go (Check… any to change it first). A small cabinet now sits beside Help on every page and works the same way; on a property's page, that property is guessed first. Right-click the cabinet for Find a document…: type what you're after, and if none of the results is right, narrow it down by property, type and dates, or look inside the documents.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
