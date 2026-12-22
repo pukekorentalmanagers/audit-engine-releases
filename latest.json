@@ -1,6 +1,6 @@
 {
-  "version": "2.64",
-  "notes": "New Settings > Reports page. Choose what goes in each property's end of month report and its new end of financial year report (31 March), and save your own custom reports (for example an owner update for the last 3 months). Both are saved by themselves into each property's Owner\\Reports folder: month reports at the start of each month, year reports once the year ends, with a spreadsheet of jobs and costs. New things you can put in a report: a job log of work orders and work tasks with costs and totals, other expenses with totals, invoices, emails to suppliers, follow-ups underway and follow-ups complete. The activity diary is left out unless you tick it. Every report now has the Pukeko branding, including the activity report. Make one any time from a property's Reports… button.",
+  "version": "2.65",
+  "notes": "Reports can now include Quotes: the quotes received in the month (or year), and quotes on jobs still waiting, with the supplier, amount and a total. Each says whether it needs the owner's OK (over the property's spending limit), the owner said yes, or how the invoice compared with the quote. Tick Quotes in Settings > Reports for the end of month report, the end of financial year report or your custom reports.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
