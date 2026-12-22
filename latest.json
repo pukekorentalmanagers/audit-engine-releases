@@ -1,15 +1,15 @@
 {
-  "version": "2.66",
-  "notes": "Work orders are now complete, end to end. Compliance jobs: a job for smoke alarms, Healthy Homes, a meth test or a scheduled maintenance job (like gutters) gets a blue label. When the work is done, it shows under Compliance jobs to sign off on the Home page. Click Sign off…: you see the evidence in the job's folder (invoice, photos, report) and can add more, fill in what changed (the new smoke alarm's expiry date, or the test result and date), and the check is updated for you. The report is filed with its result and date, and a sign-off record (PDF) with the evidence and photos is saved in the job folder. Help, the manual and Training mode (two practice jobs to sign off) are updated.",
-  "exe": "Audit Engine.exe",
-  "mac": "Audit Engine Mac",
-  "revoked": [],
-  "coming": [
-    "3D Walkthrough, compatible with TradeMe",
-    "Property-specific blurbs for TradeMe listings",
-    "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
-    "An Owner's Portal",
-    "A Tenant's Portal (Request maintenance, etc)",
-    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps"
-  ]
+ "version": "2.67",
+ "notes": "New on the Home page: a filing cabinet. Drag a document from your Downloads folder onto it (the top drawer opens) and let go. Audit Engine tells you what it thinks it is (invoice, quote, receipt, Healthy Homes report, meth test, insurance, agreement, inspection report or photo), which property, where it goes, its proper name and what happens next. Yes files it; Reject leaves your file where it was. Photos are matched to the property by where they were taken, and you're asked if it's a before or after photo of a job. Double-click the cabinet to open where the last one went; right-click for the list, with Put it back.",
+ "exe": "Audit Engine.exe",
+ "mac": "Audit Engine Mac",
+ "revoked": [],
+ "coming": [
+  "3D Walkthrough, compatible with TradeMe",
+  "Property-specific blurbs for TradeMe listings",
+  "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
+  "An Owner's Portal",
+  "A Tenant's Portal (Request maintenance, etc)",
+  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps"
+ ]
 }
