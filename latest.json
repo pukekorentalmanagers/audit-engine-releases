@@ -1,11 +1,10 @@
 {
- "version": "2.63",
- "notes": "Work tasks now have a Delete button (Home > Your work tasks, and on the property's Work orders section) for any you no longer need. It asks first, and keeps any receipt or photos already in the job's folder.",
- "exe": "Audit Engine.exe",
- "mac": "Audit Engine Mac",
- "revoked": [],
- "coming": [
-  "Work orders step 4: a job log per property with totals, the spreadsheet with totals, and the monthly report for the Palace diary.",
-  "Work orders step 5: compliance jobs (e.g. a new smoke alarm) update the compliance checks and gather the evidence for sign-off."
- ]
+  "version": "2.64",
+  "notes": "New Settings > Reports page. Choose what goes in each property's end of month report and its new end of financial year report (31 March), and save your own custom reports (for example an owner update for the last 3 months). Both are saved by themselves into each property's Owner\\Reports folder: month reports at the start of each month, year reports once the year ends, with a spreadsheet of jobs and costs. New things you can put in a report: a job log of work orders and work tasks with costs and totals, other expenses with totals, invoices, emails to suppliers, follow-ups underway and follow-ups complete. The activity diary is left out unless you tick it. Every report now has the Pukeko branding, including the activity report. Make one any time from a property's Reports… button.",
+  "exe": "Audit Engine.exe",
+  "mac": "Audit Engine Mac",
+  "revoked": [],
+  "coming": [
+    "Work orders step 5: compliance jobs (e.g. a new smoke alarm) update the compliance checks and gather the evidence for sign-off."
+  ]
 }
