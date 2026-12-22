@@ -1,15 +1,15 @@
 {
- "version": "2.70",
- "notes": "The filing cabinet now lives in the menu bar beside Help on every page, about the size of the Pukeko logo (the big one on the Home page is gone). It still spots duplicates and suggests Reject, takes up to 20 files at once, and right-click has Find a document… and its help.",
- "exe": "Audit Engine.exe",
- "mac": "Audit Engine Mac",
- "revoked": [],
- "coming": [
-  "3D Walkthrough, compatible with TradeMe",
-  "Property-specific blurbs for TradeMe listings",
-  "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
-  "An Owner's Portal",
-  "A Tenant's Portal (Request maintenance, etc)",
-  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps"
- ]
+  "version": "2.71",
+  "notes": "The filing cabinet's window now says it plainly: the file name, where it was dragged from, and what Audit Engine thinks it is (or \"Don't know\"), with suggestions for the property, owner, document type and date. Choose a folder… lets you click the folder it goes in (it asks first). New Input and Output folders: Output documents (like the payments list for Palace) sit in the cabinet's bottom drawer with a red number. The cabinet grows when you point at it or drag a file, and you can click it and press Ctrl+V to drop in a snip, such as a Trade Me listing.",
+  "exe": "Audit Engine.exe",
+  "mac": "Audit Engine Mac",
+  "revoked": [],
+  "coming": [
+    "3D Walkthrough, compatible with TradeMe",
+    "Property-specific blurbs for TradeMe listings",
+    "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
+    "An Owner's Portal",
+    "A Tenant's Portal (Request maintenance, etc)",
+    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps"
+  ]
 }
