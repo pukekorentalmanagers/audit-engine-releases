@@ -1,6 +1,6 @@
 {
- "version": "2.91",
- "notes": "The folder pages (for example Screenshots, and each property's folders) now have the familiar refresh button, a circle with an arrow, instead of a \"Refresh\" button.",
+ "version": "2.92",
+ "notes": "Meth test level: in Settings > Audit checks > Meth Test > Edit you can now pick the level a meth test must not go above: 15 µg/100cm² (the 2026 meth rules, the law since 16 April 2026), 1.5 µg (the older, stricter NZS 8510 level) or your own. Your current level is kept, and it is shown under Meth Test in the list. A reading exactly at the level now passes, and anything above 30 µg (uninhabitable under the 2026 rules) is called out. Training has a practice meth report to try both levels on.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
