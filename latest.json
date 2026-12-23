@@ -1,6 +1,6 @@
 {
-  "version": "3.18",
-  "notes": "Occupants and vehicles. Each tenancy now records who lives there besides the tenants (a partner, flatmate or child: for a child, just Child is enough) and each vehicle kept there (rego, make, colour, whose, where it's parked), with the most people and most vehicles allowed. Find it in the property's Tenancy section > Occupants and vehicles…: it shows blue when there are more than allowed. The tenancy agreement now uses these numbers, lists the other people living there (children are counted, not named) and has a new Vehicles clause. Help, the manual and Training Mode are updated.",
+  "version": "3.19",
+  "notes": "Tenancy application form. Home > To let > Applications… on a vacancy gives you a link to your own application form: put it in the Trade Me ad or your reply to an enquiry, or show the QR code. Applicants fill it in on their phone and email it to you; drag the file onto the filing cabinet and it's kept on the vacancy, with anything missing shown in red and Ask for what's missing… to email them the list. Paper applications can be typed into the same form, and you can print a blank one. Change the questions any time (Application form > Change the form…): each one is checked against the Privacy Commissioner's guidance, and anything landlords shouldn't ask turns red and stays off the form. Help, the manual and Training Mode are updated.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],

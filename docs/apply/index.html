@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<title>Tenancy application</title>
+<!-- Audit Engine 3.19: the tenancy application form. The office's questions travel in the link (after #f=), so
+     nothing is stored online: the answers stay on this phone until the applicant sends them to the office. -->
+<style>
+:root{--ink:#14202b;--muted:#5b6b78;--line:#dfe5ea;--bg:#f4f6f8;--navy:#0A2F41;--blue:#326197;--red:#EA1B2B;--ok:#1f8a4c;--bad:#a3171f}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Arial,"Helvetica Neue",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:5;background:#fff;color:var(--navy);padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;border-bottom:3px solid var(--red);box-shadow:0 1px 6px rgba(10,47,65,.08)}
+header h1{font-size:18px;margin:0}header .sub{font-size:13px;color:var(--muted)}
+main{max-width:760px;margin:0 auto;padding:12px 12px calc(env(safe-area-inset-bottom) + 100px)}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+h2{color:var(--navy);font-size:17px;margin:0 0 8px}h2::after{content:"";display:block;width:26px;height:3px;background:var(--red);margin-top:5px;border-radius:2px}
+h3{font-size:15px;margin:14px 0 4px;color:var(--navy)}
+label{display:block;font-size:14px;margin:12px 0 4px;font-weight:bold}
+label .help{display:block;font-weight:normal;color:var(--muted);font-size:13px;margin-top:2px}
+.star{color:var(--red)}
+input,select,textarea{width:100%;font:inherit;padding:10px;border:1px solid #c8d1d8;border-radius:8px;background:#fff}
+textarea{min-height:70px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:520px){.two{grid-template-columns:1fr}}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.yn{display:flex;gap:8px}.yn label{flex:1;margin:0;font-weight:normal;border:1px solid #c8d1d8;border-radius:8px;padding:10px;text-align:center;cursor:pointer}
+.yn input{display:none}.yn label.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tick{display:flex;gap:10px;align-items:flex-start;font-weight:normal;margin:10px 0}.tick input{width:22px;height:22px;flex:none;margin-top:1px}
+.btn{display:inline-block;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:12px 14px;font-size:16px;text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}.btn.sm{padding:7px 10px;font-size:14px}.btn.full{display:block;width:100%;text-align:center;margin:6px 0}
+.muted{color:var(--muted)}.small{font-size:13px}
+.notice{white-space:pre-wrap;font-size:14px;background:#f8fafb;border:1px solid var(--line);border-radius:8px;padding:10px;max-height:320px;overflow:auto}
+.rep{border:1px dashed #c8d1d8;border-radius:10px;padding:8px 10px;margin:8px 0}
+.rep .x{float:right;border:0;background:none;color:var(--bad);font-size:14px;cursor:pointer}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(env(safe-area-inset-bottom) + 10px);display:flex;gap:8px;z-index:5;justify-content:center}
+.bar .btn{flex:1;max-width:380px;text-align:center}
+.banner{border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px}.banner.bad{background:#fde8e9;color:var(--bad)}.banner.ok{background:#e3f3ea;color:var(--ok)}.banner.info{background:#eaf1fa;color:var(--navy)}
+.miss li{margin:3px 0}
+.train{background:#fff3cd;color:#7a5b00;text-align:center;font-weight:bold;padding:6px;font-size:13px}
+.err{border-color:var(--red)!important;background:#fff7f7}
+/* the blank form for printing */
+body.print{background:#fff}body.print header{position:static;box-shadow:none}body.print .bar,body.print .noprint{display:none!important}
+body.print .card{border:0;padding:4px 0;page-break-inside:avoid}body.print input,body.print select,body.print textarea{border:0;border-bottom:1px solid #777;border-radius:0;background:none}
+body.print textarea{min-height:60px}body.print .yn label{border:1px solid #777}body.print .notice{max-height:none;background:none}
+@media print{.bar,.noprint{display:none!important}header{position:static;box-shadow:none}main{padding:0}.card{border:0;page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><h1 id="ttl">Tenancy application</h1><div class="sub" id="sub"></div></header>
+<div id="trainbar"></div>
+<main id="main"><p class="muted">Loading the form…</p></main>
+<div class="bar" id="bar" style="display:none"></div>
+<script>
+// Audit Engine's standard questions and wording (filled in by Audit Engine when the page is made)
+const STD = [{"id":"p_name","on":true,"must":true,"label":"Full name","type":"text","section":"person","locked":true},{"id":"p_phone","on":true,"must":true,"label":"Mobile phone","type":"phone","section":"person","locked":true},{"id":"p_email","on":true,"must":true,"label":"Email address","type":"email","section":"person"},{"id":"p_id","on":true,"must":true,"label":"Photo ID: what kind, and its number","help":"A driver licence, passport or 18+ card. Just the number: please don't send a photo of it. We'll look at the ID itself if we offer you a viewing.","type":"id","section":"person"},{"id":"p_over18","on":true,"must":true,"label":"Are you 18 or over?","type":"yesno","section":"person"},{"id":"p_address","on":true,"must":true,"label":"Where you live now, and since when","type":"address","section":"person"},{"id":"p_landlord","on":true,"must":true,"label":"Your landlord or property manager there (name and phone)","help":"If you don't rent now (for example you live with family or own your home), say so.","type":"landlord","section":"person"},{"id":"p_prev","on":true,"label":"If you've lived there less than 2 years: where you lived before, and that landlord or property manager","type":"prev","section":"person"},{"id":"p_employer","on":false,"label":"Where you work now, and a phone number for them (if you work)","help":"Optional.","type":"employer","section":"person"},{"id":"h_movein","on":true,"must":true,"label":"When would you like to move in?","type":"date","section":"household"},{"id":"h_term","on":true,"label":"How long would you like the tenancy for?","type":"choice","choices":["Fixed term, 12 months","Fixed term, 6 months","Periodic (no end date)","Not sure"],"section":"household"},{"id":"h_people","on":true,"must":true,"label":"How many people will live there in total, including you?","type":"number","section":"household"},{"id":"h_occupants","on":true,"must":true,"label":"The names of everyone else who will live there","help":"Names only. Leave out the people filling in this form. For a child, \"Child\" is enough.","type":"people","section":"household"},{"id":"h_pets","on":true,"must":true,"label":"Pets: tell us about each one","help":"What kind, how many, breed and name, and whether it lives inside. Every pet is considered on its own.","type":"pets","section":"household"},{"id":"h_smoke","on":true,"label":"Will anyone smoke or vape at the property?","help":"The home is smoke-free inside.","type":"yesno","section":"household"},{"id":"h_vehicles","on":true,"label":"How many vehicles will be kept at the property (cars, motorbikes, boats, trailers)?","type":"number","section":"household"},{"id":"h_vehdetails","on":false,"label":"Each vehicle: kind, rego, make and colour","type":"vehicles","section":"household"},{"id":"h_rightnz","on":false,"label":"If you'd like a fixed term: can everyone signing stay in New Zealand for the whole fixed term?","type":"yesno","section":"household"},{"id":"h_refs","on":true,"must":true,"label":"Referees: people we can ask about you as a tenant","help":"At least {refs}. A landlord or property manager you've rented from is best. Name, phone and how they know you.","type":"referees","section":"household"},{"id":"h_notes","on":true,"label":"Anything else you'd like us to know?","type":"long","section":"household"},{"id":"d_privacy","on":true,"must":true,"label":"I have read the privacy statement.","type":"tick","section":"declare","locked":true},{"id":"d_refs","on":true,"must":true,"label":"I agree that {office} may contact the referees, landlords and property managers I've named about my tenancy history, to help decide on this application.","type":"tick","section":"declare"},{"id":"d_credit","on":true,"must":true,"label":"I agree that {office} may check my credit history with {checks}, to help decide on this application.","type":"tick","section":"declare"},{"id":"d_criminal","on":false,"label":"I agree that {office} may ask the Ministry of Justice for my criminal record, to help decide on this application.","type":"tick","section":"declare"},{"id":"d_true","on":true,"must":true,"label":"The information I've given is true and complete.","type":"tick","section":"declare","locked":true},{"id":"d_sign","on":true,"must":true,"label":"Type your full name(s) as your signature","type":"sign","section":"declare","locked":true}];
+const WORDS = {"intro":"Please read this first. Fill in every part marked with a star (*), for every adult who will sign the tenancy agreement, and give at least {refs} referees. Complete applications are looked at first: we can't consider an application with parts missing. Don't send a photo of your ID: just tell us its number. When you've finished, tap Send my application. If you're short-listed we'll contact you to arrange a viewing.","notice":"Privacy statement\n\n{office} collects the information on this form to decide whether you are likely to be a suitable tenant for {address}, and, if you are offered the tenancy, to prepare the tenancy agreement and manage the tenancy.\n\nWho sees it: our staff, and the owner of the property (who makes the final decision). With your agreement below we will contact the referees and landlords or property managers you name, and check your credit history with {checks}. We may also search the Tenancy Tribunal's public orders. We will tell you if we want to do any other check, and ask you first.\n\nQuestions marked with a star (*) must be answered: if they aren't, we may not be able to consider your application. The other questions are optional.\n\nHow long we keep it: if your application doesn't go ahead, we keep it for {months} months in case our decision is questioned, then destroy it. If you become our tenant, it is kept with the tenancy records.\n\nYour rights: you can ask to see the information we hold about you and ask us to correct it. Contact {office}{contact}."};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const P = new URLSearchParams(location.hash.slice(1));
+const OFFICE = P.get('o') === '1', PRINT = P.get('print') === '1', TOKEN = P.get('t') || '', EDIT = P.get('app') || '', PID = P.get('pid') || '';
+let L = null, QS = [], A = null, KEY = '';
+const dmy = iso => { if (!iso || iso.length < 10) return iso || ''; const [y, m, d] = iso.slice(0, 10).split('-'); return `${d}.${m}.${y}`; };
+const todayISO = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`; };
+
+// ---------- the link ----------
+function b64uToBytes(s) { s = s.replace(/[\s>]/g, '').replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; const b = atob(s); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+function bytesToB64u(u) { let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+async function inflate(u) { const ds = new DecompressionStream('deflate-raw'); const out = new Response(new Blob([u]).stream().pipeThrough(ds)); return new TextDecoder().decode(await out.arrayBuffer()); }
+async function deflate(str) { const cs = new CompressionStream('deflate-raw'); const out = new Response(new Blob([new TextEncoder().encode(str)]).stream().pipeThrough(cs)); return new Uint8Array(await out.arrayBuffer()); }
+
+function fill(s) {
+  return String(s || '').replace(/\{office\}/g, L.o || 'our office').replace(/\{address\}/g, L.a || 'the property').replace(/\{checks\}/g, L.c || 'a credit reporting company')
+    .replace(/\{refs\}/g, String(L.m || 2)).replace(/\{months\}/g, String(L.k || 3)).replace(/\{contact\}/g, [L.e, L.ph].filter(Boolean).length ? ' (' + [L.e, L.ph].filter(Boolean).join(', ') + ')' : '');
+}
+function buildQuestions() {
+  const out = [];
+  for (const x of (L.q || [])) {
+    const d = STD.find(s => s.id === x.i);
+    if (d) {
+      const q = Object.assign({}, d);
+      if (x.m === 1) q.must = true; else if (x.m === 2) q.must = false;
+      if (x.l) q.label = x.l;
+      if (x.h) q.help = x.h === '-' ? '' : x.h;
+      out.push(q);
+    } else if (x.l && /^q_/.test(x.i)) out.push({ id: x.i, label: x.l, help: x.h || '', type: x.t || 'text', choices: x.c || [], must: x.m === 1, section: 'household', own: true });
+  }
+  out.forEach(q => { q.label = fill(q.label); q.help = fill(q.help); });
+  return out;
+}
+const has = id => QS.find(q => q.id === id);
+const must = id => { const q = has(id); return !!(q && q.must); };
+const st = id => must(id) ? ' <span class="star">*</span>' : '';
+const lab = (id, forId) => { const q = has(id); return q ? `<label for="${forId || ''}">${esc(q.label)}${st(id)}${q.help ? `<span class="help">${esc(q.help)}</span>` : ''}</label>` : ''; };
+
+// ---------- the answers ----------
+function blank() {
+  return { people: [{}], answers: {}, occupants: [], pets: [], vehicles: [], referees: Array.from({ length: Math.max(L.m || 2, 1) }, () => ({})), ticks: {}, signed: '', signedOn: todayISO() };
+}
+function save() { if (KEY && !OFFICE && !PRINT) try { localStorage.setItem(KEY, JSON.stringify(A)); } catch (e) {} }
+function bind() {
+  document.querySelectorAll('input[data-k],select[data-k],textarea[data-k]').forEach(el => {
+    if (el.type === 'radio') return;
+    const ev = el.type === 'checkbox' || el.tagName === 'SELECT' || el.type === 'date' ? 'change' : 'input';
+    el.addEventListener(ev, () => { setVal(el.dataset.k, el.type === 'checkbox' ? el.checked : el.value); el.classList.remove('err'); save(); if (el.dataset.redraw) draw(); });
+  });
+  document.querySelectorAll('.yn').forEach(g => g.querySelectorAll('input').forEach(r => r.addEventListener('change', () => { setVal(g.dataset.k, r.value); save(); draw(); })));
+}
+function getVal(k) { return k.split('.').reduce((o, p) => (o == null ? undefined : o[p]), A); }
+function setVal(k, v) { const ps = k.split('.'); let o = A; for (let i = 0; i < ps.length - 1; i++) { if (o[ps[i]] == null) o[ps[i]] = /^\d+$/.test(ps[i + 1]) ? [] : {}; o = o[ps[i]]; } o[ps[ps.length - 1]] = v; }
+const inp = (k, type, ph, extra) => `<input type="${type || 'text'}" data-k="${k}" value="${esc(getVal(k) ?? '')}" ${ph ? `placeholder="${esc(ph)}"` : ''} ${extra || ''}>`;
+const yn = (k, opts) => `<div class="yn" data-k="${k}">${(opts || [['yes', 'Yes'], ['no', 'No']]).map(([v, l]) => `<label class="${getVal(k) === v ? 'on' : ''}"><input type="radio" name="${k}" value="${v}" ${getVal(k) === v ? 'checked' : ''}>${esc(l)}</label>`).join('')}</div>`;
+
+function personHtml(i) {
+  const k = 'people.' + i, p = A.people[i] || {};
+  let h = `<div class="card"><h2>${i === 0 ? 'About you' : 'Applicant ' + (i + 1)}${A.people.length > 1 && !PRINT ? ` <button class="btn sm noprint" style="float:right" onclick="delPerson(${i})">Remove</button>` : ''}</h2>
+    ${i === 0 ? '<p class="small muted" style="margin:0">Every adult who will sign the tenancy agreement fills in a part like this.</p>' : ''}`;
+  if (has('p_name')) h += lab('p_name') + inp(k + '.name', 'text', '', 'autocomplete="name"');
+  h += `<div class="two">${has('p_phone') ? `<div>${lab('p_phone')}${inp(k + '.phone', 'tel', '', 'autocomplete="tel"')}</div>` : ''}${has('p_email') ? `<div>${lab('p_email')}${inp(k + '.email', 'email', '', 'autocomplete="email"')}</div>` : ''}</div>`;
+  if (has('p_id')) h += lab('p_id') + `<div class="two"><select data-k="${k}.idKind">${['', 'Driver licence', 'Passport', '18+ card', 'Other photo ID'].map(o => `<option ${p.idKind === o ? 'selected' : ''} value="${esc(o)}">${o ? esc(o) : 'Choose…'}</option>`).join('')}</select>${inp(k + '.idNum', 'text', 'The number on it')}</div>`;
+  if (has('p_over18')) h += lab('p_over18') + yn(k + '.over18');
+  if (has('p_address')) h += lab('p_address') + `<div class="two">${inp(k + '.address', 'text', 'Address', 'autocomplete="street-address"')}${inp(k + '.since', 'text', 'Since (month and year)')}</div>`;
+  if (has('p_landlord')) {
+    h += lab('p_landlord') + `<div class="two">${inp(k + '.llName', 'text', 'Name or company')}${inp(k + '.llPhone', 'tel', 'Phone')}</div>${inp(k + '.llEmail', 'email', 'Email (optional)')}
+      <label class="tick" style="font-weight:normal"><input type="checkbox" ${p.llNone ? 'checked' : ''} onchange="noLL(${i},this.checked)"> <span>I don't rent now</span></label>
+      ${p.llNone !== undefined && p.llNone !== '' || PRINT ? `<input type="text" data-k="${k}.llNone" value="${esc(p.llNone && p.llNone !== ' ' ? p.llNone : '')}" placeholder="For example: I live with family, I own my home">` : ''}`;
+  }
+  if (has('p_prev')) h += lab('p_prev') + inp(k + '.prevAddr', 'text', 'Address before') + `<div class="two" style="margin-top:6px">${inp(k + '.prevLL', 'text', 'Landlord or manager there')}${inp(k + '.prevPhone', 'tel', 'Their phone')}</div>`;
+  if (has('p_employer')) h += lab('p_employer') + `<div class="two">${inp(k + '.employer', 'text', 'Where you work')}${inp(k + '.empPhone', 'tel', 'Their phone')}</div>`;
+  return h + '</div>';
+}
+function noLL(i, on) { A.people[i].llNone = on ? (A.people[i].llNone && A.people[i].llNone.trim() ? A.people[i].llNone : ' ') : ''; save(); draw(); }
+function delPerson(i) { if (confirm('Remove applicant ' + (i + 1) + '?')) { A.people.splice(i, 1); save(); draw(); } }
+
+function listRows(key, n, fields, addLabel) {
+  const rows = getVal(key) || [];
+  const show = PRINT ? Math.max(n, rows.length) : rows.length;
+  let h = '';
+  for (let i = 0; i < show; i++) h += `<div class="rep">${!PRINT ? `<button class="x noprint" onclick="delRow('${key}',${i})">Remove</button>` : ''}${fields(key + '.' + i, i)}</div>`;
+  if (!PRINT) h += `<button class="btn sm noprint" onclick="addRow('${key}')">${esc(addLabel)}</button>`;
+  return h;
+}
+function addRow(key) { const r = getVal(key) || []; r.push(key === 'occupants' ? '' : {}); setVal(key, r); save(); draw(); }
+function delRow(key, i) { const r = getVal(key) || []; r.splice(i, 1); save(); draw(); }
+
+function householdHtml() {
+  let h = '<div class="card"><h2>The tenancy and the household</h2>';
+  if (has('h_movein')) h += lab('h_movein') + inp('answers.h_movein', PRINT ? 'text' : 'date');
+  if (has('h_term')) h += lab('h_term') + `<select data-k="answers.h_term"><option value="">Choose…</option>${(has('h_term').choices || []).map(c => `<option ${A.answers.h_term === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>`;
+  if (has('h_people')) h += lab('h_people') + inp('answers.h_people', 'number', '', 'min="1" inputmode="numeric" data-redraw="1"');
+  if (has('h_occupants')) {
+    const others = Math.max((parseInt(A.answers.h_people) || 0) - A.people.length, 0);
+    if (others > 0 || PRINT || (A.occupants || []).length) {
+      h += lab('h_occupants') + (others > 0 && !PRINT ? `<p class="small muted" style="margin:0">You said ${others} other ${others === 1 ? 'person' : 'people'}.</p>` : '');
+      if (!PRINT) while ((A.occupants || []).length < others) A.occupants.push('');
+      h += listRows('occupants', 4, k => `<input type="text" data-k="${k}" value="${esc(getVal(k) || '')}" placeholder="Name (or Child)">`, '+ Another name');
+    }
+  }
+  if (has('h_pets')) {
+    h += lab('h_pets') + yn('answers.h_pets', [['no', 'No pets'], ['yes', 'Yes, pets']]);
+    if (A.answers.h_pets === 'yes' || PRINT) {
+      if (!PRINT && !(A.pets || []).length) A.pets = [{ count: 1 }];
+      h += listRows('pets', 2, k => `<div class="two">${inp(k + '.animal', 'text', 'What kind (dog, cat…)')}${inp(k + '.count', 'number', 'How many', 'min="1"')}${inp(k + '.breed', 'text', 'Breed')}${inp(k + '.name', 'text', 'Name')}</div>
+        <select data-k="${k}.inside" style="margin-top:6px">${[['', 'Inside or outside?'], ['inside', 'Lives inside'], ['outside', 'Lives outside'], ['both', 'Inside and outside']].map(([v, l]) => `<option value="${v}" ${getVal(k + '.inside') === v ? 'selected' : ''}>${l}</option>`).join('')}</select>${inp(k + '.notes', 'text', 'Anything else about this pet (optional)', 'style="margin-top:6px"')}`, '+ Another pet');
+    }
+  }
+  if (has('h_smoke')) h += lab('h_smoke') + yn('answers.h_smoke');
+  if (has('h_vehicles')) h += lab('h_vehicles') + inp('answers.h_vehicles', 'number', '', 'min="0" inputmode="numeric"');
+  if (has('h_vehdetails')) h += lab('h_vehdetails') + listRows('vehicles', 2, k => `<div class="two">${inp(k + '.kind', 'text', 'Car, ute, motorbike, boat…')}${inp(k + '.rego', 'text', 'Rego')}${inp(k + '.make', 'text', 'Make and model')}${inp(k + '.colour', 'text', 'Colour')}</div>`, '+ A vehicle');
+  if (has('h_rightnz')) h += lab('h_rightnz') + yn('answers.h_rightnz', [['yes', 'Yes'], ['no', 'No'], ['n/a', "Not asking for a fixed term"]]);
+  for (const q of QS.filter(q => q.own)) h += ownHtml(q);
+  if (has('h_notes')) h += lab('h_notes') + `<textarea data-k="answers.h_notes">${esc(A.answers.h_notes || '')}</textarea>`;
+  h += '</div>';
+  if (has('h_refs')) {
+    const n = L.m || 2;
+    if (!PRINT) while ((A.referees || []).length < n) A.referees.push({});
+    h += `<div class="card"><h2>Referees${st('h_refs')}</h2>${has('h_refs').help ? `<p class="small muted" style="margin:0">${esc(has('h_refs').help)}</p>` : ''}
+      ${listRows('referees', n, (k, i) => `<b class="small">Referee ${i + 1}</b><div class="two">${inp(k + '.name', 'text', 'Name')}${inp(k + '.phone', 'tel', 'Phone')}${inp(k + '.email', 'email', 'Email (optional)')}${inp(k + '.how', 'text', 'How they know you (e.g. my landlord 2021-2024)')}</div>${A.people.length > 1 ? inp(k + '.for', 'text', 'For which applicant', 'style="margin-top:6px"') : ''}`, '+ Another referee')}</div>`;
+  }
+  return h;
+}
+function ownHtml(q) {
+  const k = 'answers.' + q.id;
+  let f;
+  switch (q.type) {
+    case 'long': f = `<textarea data-k="${k}">${esc(getVal(k) || '')}</textarea>`; break;
+    case 'yesno': f = yn(k); break;
+    case 'number': f = inp(k, 'number', '', 'inputmode="numeric"'); break;
+    case 'date': f = inp(k, PRINT ? 'text' : 'date'); break;
+    case 'choice': f = `<select data-k="${k}"><option value="">Choose…</option>${(q.choices || []).map(c => `<option ${getVal(k) === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>`; break;
+    default: f = inp(k, 'text');
+  }
+  return `<label>${esc(q.label)}${q.must ? ' <span class="star">*</span>' : ''}${q.help ? `<span class="help">${esc(q.help)}</span>` : ''}</label>${f}`;
+}
+function declareHtml() {
+  let h = `<div class="card"><h2>Privacy and your agreement</h2><div class="notice">${esc(fill(L.n || WORDS.notice))}</div>`;
+  for (const q of QS.filter(q => q.section === 'declare' && q.type === 'tick')) h += `<label class="tick"><input type="checkbox" data-k="ticks.${q.id}" ${A.ticks[q.id] ? 'checked' : ''}> <span>${esc(q.label)}${q.must ? ' <span class="star">*</span>' : ''}</span></label>`;
+  if (has('d_sign')) h += lab('d_sign') + `<div class="two">${inp('signed', 'text', 'Full name(s)')}${inp('signedOn', PRINT ? 'text' : 'date')}</div>${PRINT ? '<label>Signature(s)</label><div style="border-bottom:1px solid #777;height:40px"></div>' : ''}`;
+  return h + '</div>';
+}
+
+// ---------- what's missing (the office sees the same list in Audit Engine) ----------
+function missing() {
+  const out = [], bad = [];
+  const need = (ok, sel, words) => { if (!ok) { out.push(words); if (sel) bad.push(sel); } };
+  A.people.forEach((p, i) => {
+    const who = (p.name || '').trim() || 'Applicant ' + (i + 1), k = `people.${i}.`;
+    need((p.name || '').trim(), k + 'name', who + ': name');
+    if (must('p_phone')) need((p.phone || '').trim(), k + 'phone', who + ': mobile phone');
+    if (must('p_email')) need((p.email || '').includes('@'), k + 'email', who + ': email address');
+    if (must('p_id')) need(p.idKind && (p.idNum || '').trim(), k + 'idNum', who + ': photo ID kind and number');
+    if (must('p_over18')) need(p.over18, '', who + ': whether you are 18 or over');
+    if (must('p_address')) need((p.address || '').trim() && (p.since || '').trim(), k + 'address', who + ': where you live now and since when');
+    if (must('p_landlord')) need((p.llNone || '').trim() || ((p.llName || '').trim() && ((p.llPhone || '').trim() || (p.llEmail || '').trim())), k + 'llName', who + ': your landlord or property manager (or tick I don\'t rent now and say why)');
+    if (must('p_prev')) need((p.prevAddr || '').trim(), k + 'prevAddr', who + ': where you lived before');
+    if (must('p_employer')) need((p.employer || '').trim(), k + 'employer', who + ': where you work');
+  });
+  for (const id of ['h_movein', 'h_term', 'h_smoke', 'h_vehicles', 'h_rightnz', 'h_notes']) if (must(id)) need((A.answers[id] || '').trim(), 'answers.' + id, has(id).label);
+  const people = parseInt(A.answers.h_people) || 0;
+  if (must('h_people')) need(people > 0, 'answers.h_people', 'How many people will live there');
+  if (has('h_occupants') && people > A.people.length) {
+    const named = (A.occupants || []).filter(x => (x || '').trim()).length, n = people - A.people.length;
+    need(named >= n, '', `The names of the ${n} other ${n === 1 ? 'person' : 'people'} who will live there`);
+  }
+  if (must('h_pets')) { need(A.answers.h_pets, '', 'Whether you have pets'); if (A.answers.h_pets === 'yes') need((A.pets || []).some(p => (p.animal || '').trim()), '', 'What kind of pet each one is'); }
+  if (must('h_vehdetails')) need((A.vehicles || []).some(v => (v.rego || v.make || '').trim()), '', 'The details of each vehicle');
+  if (must('h_refs')) { const good = (A.referees || []).filter(r => (r.name || '').trim() && ((r.phone || '').trim() || (r.email || '').trim())).length; need(good >= (L.m || 2), '', `At least ${L.m || 2} referees, each with a name and phone (${good} given)`); }
+  for (const q of QS.filter(q => q.own && q.must)) need((A.answers[q.id] || '').trim(), 'answers.' + q.id, q.label);
+  for (const q of QS.filter(q => q.section === 'declare' && q.type === 'tick' && q.must)) need(A.ticks[q.id], 'ticks.' + q.id, 'Tick: ' + q.label.slice(0, 70) + (q.label.length > 70 ? '…' : ''));
+  if (must('d_sign')) need((A.signed || '').trim(), 'signed', 'Your signature (type your full name)');
+  return { out, bad };
+}
+
+// ---------- sending ----------
+function filled() {
+  const f = JSON.parse(JSON.stringify(A));
+  f.people.forEach(p => { if (p.llNone === ' ') p.llNone = ''; });
+  f.pets = (f.pets || []).map(p => Object.assign({}, p, { count: parseInt(p.count) || 1 }));
+  if (f.answers.h_pets !== 'yes') f.pets = [];
+  f.occupants = (f.occupants || []).filter(x => (x || '').trim());
+  return Object.assign(f, { v: 1, p: L.p || PID || '', va: L.va || '', a: L.a || '', o: L.o || '', fv: L.fv || 0, m: L.m || 2, t: !!L.t,
+    asked: QS.map(q => ({ id: q.id, label: q.label, must: !!q.must, type: q.type })), notice: fill(L.n || WORDS.notice), sent: new Date().toLocaleString('en-NZ') });
+}
+function readable(f) {
+  const L2 = [], w = s => L2.push(s);
+  w('TENANCY APPLICATION'); if (f.a) w('For: ' + f.a); if (f.o) w('To: ' + f.o); w('Sent: ' + f.sent); w('');
+  f.people.forEach((p, i) => {
+    w(`APPLICANT ${i + 1}: ${p.name || '(no name)'}`);
+    const l = (k, v) => { if (v && String(v).trim()) w(`  ${k}: ${v}`); };
+    l('Mobile', p.phone); l('Email', p.email); l('Photo ID', [p.idKind, p.idNum].filter(Boolean).join(' ')); l('18 or over', p.over18);
+    l('Lives at', [p.address, p.since ? '(since ' + p.since + ')' : ''].filter(Boolean).join(' '));
+    l('Landlord or manager', p.llNone ? "doesn't rent now: " + p.llNone : [p.llName, p.llPhone, p.llEmail].filter(Boolean).join(', '));
+    l('Lived before at', p.prevAddr); l('Landlord there', [p.prevLL, p.prevPhone].filter(Boolean).join(', ')); l('Works at', [p.employer, p.empPhone].filter(Boolean).join(', ')); w('');
+  });
+  w('THE HOUSEHOLD');
+  for (const q of f.asked) if (f.answers[q.id]) w(`  ${q.label}: ${f.answers[q.id]}`);
+  if (f.occupants.length) w('  Others living there: ' + f.occupants.join(', '));
+  for (const p of f.pets) w('  Pet: ' + [p.count + ' x ' + (p.animal || ''), p.breed, p.name, p.inside, p.notes].filter(Boolean).join(', '));
+  for (const v of (f.vehicles || [])) w('  Vehicle: ' + [v.kind, v.rego, v.make, v.colour].filter(Boolean).join(', '));
+  w('');
+  if ((f.referees || []).length) { w('REFEREES'); for (const r of f.referees) if (r.name || r.phone) w('  ' + [r.name, r.phone, r.email, r.how, r.for ? 'for ' + r.for : ''].filter(Boolean).join(', ')); w(''); }
+  w('DECLARATIONS'); for (const q of f.asked.filter(q => /^d_/.test(q.id) && q.id !== 'd_sign')) w(`  [${f.ticks[q.id] ? 'x' : ' '}] ${q.label}`);
+  w(`  Signed: ${f.signed || '(not signed)'} ${dmy(f.signedOn)}`); w('');
+  return L2;
+}
+async function fileText(f) {
+  const code = 'AEAPP1:' + bytesToB64u(await deflate(JSON.stringify(f))) + ':AEAPP-END';
+  const lines = readable(f);
+  lines.push("----- Audit Engine application code: please don't change anything below this line -----");
+  for (let i = 0; i < code.length; i += 76) lines.push(code.slice(i, i + 76));
+  return lines.join('\r\n');
+}
+function fileName(f) { return ('Tenancy Application - ' + (f.people.map(p => p.name).filter(Boolean).join(' and ') || 'applicant') + (f.a ? ' - ' + f.a : '')).replace(/[\\/:*?"<>|]/g, '-').slice(0, 90) + '.txt'; }
+
+async function send() {
+  const m = missing();
+  document.querySelectorAll('.err').forEach(e => e.classList.remove('err'));
+  m.bad.forEach(k => { const el = document.querySelector(`[data-k="${k}"]`); if (el) el.classList.add('err'); });
+  if (m.out.length) {
+    showPanel(`<div class="banner bad"><b>${m.out.length} part${m.out.length === 1 ? ' is' : 's are'} missing.</b> Applications with parts missing can't be considered. Please fill them in:</div><ul class="miss">${m.out.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <button class="btn primary full" onclick="hidePanel()">Go back and fill them in</button>${OFFICE ? '<button class="btn full" onclick="hidePanel();finish()">Save it with parts missing</button>' : '<button class="btn full" onclick="hidePanel();finish()">Send it as it is</button>'}`);
+    return;
+  }
+  finish();
+}
+async function finish() {
+  const f = filled();
+  if (OFFICE) {
+    try {
+      const r = await fetch('/api/apply', { method: 'POST', headers: { 'X-Token': TOKEN, 'Content-Type': 'application/json' }, body: JSON.stringify({ step: 'add', id: L.p || PID, app: EDIT, via: EDIT ? '' : 'paper', filled: f }) });
+      const j = await r.json(); if (!r.ok) throw new Error(j.error || 'Error ' + r.status);
+      try { new BroadcastChannel('ae-apply').postMessage({ saved: j.app, property: j.property }); } catch (e) {}
+      showPanel(`<div class="banner ok"><b>Saved in Audit Engine</b> as ${esc(j.names)}'s application${j.updated ? ' (changed)' : ''}.</div><p>You can close this tab.</p><button class="btn primary full" onclick="window.close()">Close this tab</button>`);
+    } catch (e) { showPanel(`<div class="banner bad">Couldn't save it: ${esc(e.message)}</div><button class="btn full" onclick="hidePanel()">Back</button>`); }
+    return;
+  }
+  const txt = await fileText(f), name = fileName(f);
+  const file = new File([txt], name, { type: 'text/plain' });
+  const subject = 'Tenancy application' + (f.a ? ' - ' + f.a : '') + ' - ' + (f.people.map(p => p.name).filter(Boolean).join(' and '));
+  window._out = { txt, name, file, subject };
+  const canShare = navigator.canShare && navigator.canShare({ files: [file] });
+  showPanel(`<h2>Send your application</h2><p>Your application is ready. Send it to <b>${esc(L.o || 'the office')}</b>${L.e ? ` at <b>${esc(L.e)}</b>` : ''}.</p>
+    ${canShare ? `<button class="btn primary full" onclick="shareIt()">Send it (choose your email app)</button><p class="small muted">Choose Mail (or Outlook or Gmail), put <b>${esc(L.e || 'the office\'s email')}</b> in To, and send. The application is attached.</p>` : ''}
+    ${L.e ? `<button class="btn ${canShare ? '' : 'primary'} full" onclick="mailIt()">Send it in an email instead</button>` : ''}
+    ${L.e ? '' : `<div class="banner info">The office's email address isn't in this link${L.ph ? `: phone them on <b>${esc(L.ph)}</b> to ask for it` : ''}. Save the application as a file and email it to them.</div>`}
+    <button class="btn full" onclick="downloadIt()">Save it as a file (to attach to an email yourself)</button>
+    <p class="small muted">Your answers stay on this phone until you clear them, so you can send it again if something goes wrong.</p>
+    <button class="btn full" onclick="hidePanel()">Back to the form</button><button class="btn full" onclick="clearIt()">Clear my answers from this phone</button>`);
+}
+async function shareIt() { const o = window._out; try { await navigator.share({ files: [o.file], title: o.subject, text: o.subject }); toast('Sent? If your email app didn\'t open, try Send it in an email instead.'); } catch (e) { if (e.name !== 'AbortError') toast('Couldn\'t share it: try Send it in an email instead'); } }
+function mailIt() { const o = window._out; location.href = 'mailto:' + encodeURIComponent(L.e) + '?subject=' + encodeURIComponent(o.subject) + '&body=' + encodeURIComponent(o.txt); }
+function downloadIt() { const o = window._out; const a = document.createElement('a'); a.href = URL.createObjectURL(o.file); a.download = o.name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); }
+function clearIt() { if (confirm('Clear all your answers from this phone?')) { try { localStorage.removeItem(KEY); } catch (e) {} A = blank(); hidePanel(); draw(); window.scrollTo(0, 0); } }
+function showPanel(h) { $('main').dataset.y = window.scrollY; $('main').style.display = 'none'; let p = $('panel'); if (!p) { p = document.createElement('main'); p.id = 'panel'; document.body.insertBefore(p, $('bar')); } p.innerHTML = `<div class="card">${h}</div>`; p.style.display = ''; $('bar').style.display = 'none'; window.scrollTo(0, 0); }
+function hidePanel() { const p = $('panel'); if (p) p.style.display = 'none'; $('main').style.display = ''; $('bar').style.display = PRINT ? 'none' : ''; window.scrollTo(0, +$('main').dataset.y || 0); }
+function toast(t) { const d = document.createElement('div'); d.className = 'banner info'; d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:90px;z-index:30'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 5000); }
+
+// ---------- drawing ----------
+function draw() {
+  const intro = fill(L.i || WORDS.intro);
+  let h = '';
+  if (OFFICE && !PRINT) h += `<div class="banner info"><b>${EDIT ? 'Changing an application' : 'Typing in a paper application'}</b> in Audit Engine. Click Save at the bottom: it's saved straight onto the property's applications.</div>`;
+  h += `<div class="card"><h2>${esc(L.a ? 'Application for ' + L.a : 'Tenancy application')}</h2>
+    ${L.r ? `<p style="margin:0">Rent: <b>$${esc(L.r)} per week</b>${L.f ? ` · available from <b>${esc(dmy(L.f))}</b>` : ''}</p>` : ''}
+    <p style="margin:8px 0 0">${esc(intro)}</p><p class="small muted" style="margin:6px 0 0">Parts marked <span class="star">*</span> must be filled in.</p></div>`;
+  A.people.forEach((_, i) => { h += personHtml(i); });
+  if (!PRINT) h += `<p><button class="btn sm" onclick="A.people.push({});save();draw()">+ Another adult who will sign the tenancy</button></p>`;
+  h += householdHtml() + declareHtml();
+  $('main').innerHTML = h;
+  bind();
+}
+
+(async function start() {
+  try {
+    const f = P.get('f');
+    if (!f) throw new Error('This link is missing the form. Please use the link from the listing or the email you were sent.');
+    L = JSON.parse(await inflate(b64uToBytes(f)));
+  } catch (e) {
+    $('main').innerHTML = `<div class="card"><div class="banner bad">${esc(e.message && /missing the form/.test(e.message) ? e.message : 'This link can\'t be opened (it may have been cut short). Please copy the whole link again, or ask the office for it.')}</div></div>`;
+    return;
+  }
+  QS = buildQuestions();
+  document.title = 'Tenancy application' + (L.o ? ' - ' + L.o : '');
+  $('ttl').textContent = (L.o || 'Tenancy application');
+  $('sub').textContent = 'Tenancy application' + (L.a ? ' · ' + L.a : '');
+  if (L.t) $('trainbar').innerHTML = '<div class="train">PRACTICE FORM (Audit Engine training mode): don\'t type real details</div>';
+  KEY = 'aeapp:' + (L.p || '') + ':' + (L.va || '');
+  A = blank();
+  if (PRINT) { A.people = [{}, {}]; document.body.classList.add('print'); }
+  else if (OFFICE && EDIT) {
+    try {
+      const r = await fetch('/api/apply', { method: 'POST', headers: { 'X-Token': TOKEN, 'Content-Type': 'application/json' }, body: JSON.stringify({ step: 'get', id: L.p || PID, app: EDIT }) });
+      const j = await r.json(); if (!r.ok) throw new Error(j.error || 'Error');
+      const fd = j.row.filled; A = Object.assign(blank(), fd, { answers: fd.answers || {}, ticks: fd.ticks || {}, occupants: fd.occupants || [], pets: fd.pets || [], vehicles: fd.vehicles || [], referees: fd.referees || [] });
+      if (!A.people || !A.people.length) A.people = [{}];
+      A.people.forEach(p => { if (p.llNone === undefined) p.llNone = ''; });
+      if ((fd.pets || []).length && !A.answers.h_pets) A.answers.h_pets = 'yes';
+    } catch (e) { $('main').innerHTML = `<div class="card"><div class="banner bad">Couldn't open the application: ${esc(e.message)}</div></div>`; return; }
+  } else if (!OFFICE) { try { const s = localStorage.getItem(KEY); if (s) A = Object.assign(blank(), JSON.parse(s)); } catch (e) {} }
+  if (OFFICE && !EDIT) A.signedOn = todayISO();
+  draw();
+  if (PRINT) { setTimeout(() => window.print(), 400); return; }
+  $('bar').style.display = '';
+  $('bar').innerHTML = `<button class="btn primary" onclick="send()">${OFFICE ? 'Save in Audit Engine' : 'Send my application'}</button>`;
+})();
+</script>
+</body>
+</html>
