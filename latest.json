@@ -1,6 +1,6 @@
 {
- "version": "2.96",
- "notes": "Owner records: each owner is now kept once and linked to all their properties. Change an owner's email or phone once (Owners page > open the owner > Edit owner…, or in any of their properties' Owner sections) and all their properties get it. Your existing owners were made into owner records by themselves; nothing you typed was overwritten. The Owners page lists owners who might be the same person (same email, phone or bank account, or a similar name) for you to join or mark Not the same, and any details that differ between two properties for you to choose. Property sold? Owner section > This property has a new owner…. Help, the manual and Training Mode have it too.",
+ "version": "2.97",
+ "notes": "Tenant records: each tenant is now kept as a person with their own phone, email, address for service and emergency contact, and several tenants can share one tenancy. Each property keeps a tenancy history (who lived there, when, rent, bond, how it ended) instead of new tenants being typed over old ones. Property page > Tenancy: Tenants and contact details…, New tenancy…, End this tenancy…. A former tenant who still owes money (for example damage repaid weekly) stays open, at the top of the Tenants page, until you click Paid off. Your existing tenants were made into records by themselves; nothing you typed was changed. Help, the manual and Training Mode have it too.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
