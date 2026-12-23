@@ -1,6 +1,6 @@
 {
- "version": "3.05",
- "notes": "Tenant debts: money a tenant or former tenant owes on top of the rent (invoiced to tenant in Palace), such as a Tribunal order paid off at $30 a week. Click Money owed… in a property's Tenancy section, type the amount and the instalment plan, and record each payment as it comes in. Audit Engine shows what's left, whether they're behind, and when it will be paid off, and marks it paid off by itself. Home > Tenant debts lists them all, and Record payments… ticks off several at once. Statement makes a PDF for the tenant. A new Tenant debts check goes red when payments are a month behind. Keep entering payments in Palace too.",
+ "version": "3.06",
+ "notes": "New: Rent received (Home). Each morning, download yesterday's trust account transactions from internet banking (CSV, Excel or OFX, any NZ bank) and choose it on the Rent received page, or drag it onto the filing cabinet. Every payment in is matched to its tenancy, or to a tenant debt, by the tenant's name, the address, the reference, the amount and what you chose before. Check the blue and red ones, save, then enter them in Palace as usual. It shows part payments, payments nobody could be matched to, and tenancies with no rent seen. Each property's Tenancy section shows the rent seen in the bank. Payments for a tenant debt can be recorded on the debt too. Palace is still where the money is receipted: this is show-only. Help, the manual and Training Mode (a practice bank statement in Downloads) are updated.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
