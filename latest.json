@@ -1,6 +1,6 @@
 {
-  "version": "3.17",
-  "notes": "Fees for inherited tenants. Each tenancy now says who placed the tenants: we placed them, or inherited from a previous manager (Tenancy section > Who placed them…). For inherited tenants only, Audit Engine works out our commission on tenant debts recovered and our fee for representing the owner at the Tenancy Tribunal (Tribunal… > + Tribunal hearing…). Type the two amounts in Home > Tenant debts > Our fees…: until then it says the fee can't be worked out yet. Fees to charge… lists each month's fees to charge the owners in Palace and tick off. Older tenancies show \"not recorded\" until you choose. Help, the manual and Training Mode are updated.",
+  "version": "3.18",
+  "notes": "Occupants and vehicles. Each tenancy now records who lives there besides the tenants (a partner, flatmate or child: for a child, just Child is enough) and each vehicle kept there (rego, make, colour, whose, where it's parked), with the most people and most vehicles allowed. Find it in the property's Tenancy section > Occupants and vehicles…: it shows blue when there are more than allowed. The tenancy agreement now uses these numbers, lists the other people living there (children are counted, not named) and has a new Vehicles clause. Help, the manual and Training Mode are updated.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
