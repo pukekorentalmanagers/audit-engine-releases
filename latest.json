@@ -1,6 +1,6 @@
 {
-  "version": "3.16",
-  "notes": "Bond top-ups with rent increases. When you make a rent increase letter, Ask for a bond top-up is now ticked by itself whenever the bond is less than 4 weeks of the new rent, so long-term tenants' bonds catch up. Untick it if a tenancy shouldn't have one, and tick Don't suggest a top-up for this tenancy again to remember that (with a reason if you like). The letter asks the tenant to pay the top-up into your trust account, the same account as the rent, with their rent reference and the word BOND.",
+  "version": "3.17",
+  "notes": "Fees for inherited tenants. Each tenancy now says who placed the tenants: we placed them, or inherited from a previous manager (Tenancy section > Who placed them…). For inherited tenants only, Audit Engine works out our commission on tenant debts recovered and our fee for representing the owner at the Tenancy Tribunal (Tribunal… > + Tribunal hearing…). Type the two amounts in Home > Tenant debts > Our fees…: until then it says the fee can't be worked out yet. Fees to charge… lists each month's fees to charge the owners in Palace and tick off. Older tenancies show \"not recorded\" until you choose. Help, the manual and Training Mode are updated.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
