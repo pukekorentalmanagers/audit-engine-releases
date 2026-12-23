@@ -1,16 +1,16 @@
 {
-  "version": "2.98",
-  "notes": "New Diary (top menu, or Home > Diary): everything with a date by day, week or month. Follow-ups, inspections, work orders and Work Tasks, fixed terms ending and rent reviews fill themselves in from your properties. Add your own appointments, viewings, meetings, phone calls and reminders, once or repeating. Two office jobs are in it from the start: enter yesterday's rent into Palace each working day, and month end. Tick them off when done and the diary shows who did it. Public holidays are skipped. Add to Outlook puts any entry in your calendar with a reminder.",
-  "exe": "Audit Engine.exe",
-  "mac": "Audit Engine Mac",
-  "revoked": [],
-  "coming": [
-    "3D Walkthrough, compatible with TradeMe",
-    "Property-specific blurbs for TradeMe listings",
-    "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
-    "An Owner's Portal",
-    "A Tenant's Portal (Request maintenance, etc)",
-    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
-    "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures"
-  ]
+ "version": "2.99",
+ "notes": "Notes and search. After a phone call, email, text, meeting or visit, click + Note or call… on the property (also on the Owners and Tenants pages): choose who it was with, write what was said, and tick Add a follow-up for a reminder. Each property's Activity section is now its timeline: your notes, everything Audit Engine did, diary entries and tenancies, newest first. Owners and tenancies have a Timeline… button too. Tick Important on a note and it shows at the top of the property's page. New search box at the top of every page (Ctrl+K): type part of a name, address, phone number, WO number or words from a note to find properties, owners, tenants (past ones too), suppliers, notes, work orders, follow-ups and diary entries. All your notes are on the new Notes and calls page (Home). Training mode has practice notes.",
+ "exe": "Audit Engine.exe",
+ "mac": "Audit Engine Mac",
+ "revoked": [],
+ "coming": [
+  "3D Walkthrough, compatible with TradeMe",
+  "Property-specific blurbs for TradeMe listings",
+  "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
+  "An Owner's Portal",
+  "A Tenant's Portal (Request maintenance, etc)",
+  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
+  "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures"
+ ]
 }
