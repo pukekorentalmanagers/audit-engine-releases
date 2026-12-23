@@ -1,6 +1,6 @@
 {
- "version": "3.23",
- "notes": "Fixes after testing the new letting, bond and late-rent features together. Tenant names typed the old way are now split properly: \"Smith, John & Jane\" becomes John Smith and Jane Smith, \"Mr J & Mrs K Brown\" keeps the surname, \"Te Rangi\" stays whole, and \"& kids\" is no longer made into a tenant. Records split wrongly before are tidied by themselves (the property's Activity says what changed). Please still glance at the names on the Tenants page before making a notice letter. A bond typed as \"4 weeks\" is now worked out from the rent (it was read as $4). Make them the tenants… now takes the start day, fixed term, rent, bond and pet bond from the tenancy agreement you made, and the bonds show as Not paid yet until you record the day the money came in. End this tenancy… now fills in any rent recorded as not paid as money they still owe, so it isn't lost. Your checks… has a Use Centrix and Equifax button.",
+ "version": "3.24",
+ "notes": "Three small changes to letting and late rent. Let the others know… now waits until the signed tenancy agreement is saved (Agreement… > Save the signed copy…), even if you've already made them the tenants, so nobody hears they missed out before it's signed. Short-listing a fourth applicant, or putting four to the owner, now asks you first (the most is three; change it in To let > Tenant checks > Your checks…). When rent from the bank statement covers a day recorded as late, Rent received asks whether to mark that late rent paid. Nothing is marked until you tick it.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
