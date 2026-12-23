@@ -1,6 +1,6 @@
 {
-  "version": "3.13",
-  "notes": "Transfer of tenancy. When tenants want to hand their whole tenancy over to new tenants (for example to leave a fixed term early), click Renew or change… > Transfer the tenancy to new tenants… in the property's Tenancy section. Choose the day the new tenants take over, tick who is leaving, add the new tenants, choose how the bond is handled, and add any conditions or costs (letting fees are refused). It makes a short transfer document for the landlord, the tenants leaving and the new tenants to sign, with the healthy homes statement. When you save the signed copy (Agreement… > Save the signed copy…) it is kept beside the original tenancy agreement, the new tenants go into the Tenancy section, and a Bond Hub change-of-tenant job starts. The rent, terms and end date stay the same. Help, the manual and Training Mode have it too.",
+  "version": "3.14",
+  "notes": "Each pet approved on its own. One pet request can now list several pets, each with its own details, and you answer Yes or No for each one. For example a dog allowed and a cow declined: one letter gives consent for the dog with its conditions and gives the reason for declining the cow. Like occupants, you can also set the most pets allowed on a tenancy (Pets… in the Tenancy section); it goes into the letter and the tenancy agreement, and the Pet requests check turns blue if more are allowed. Older pet records carry on as before. Help, the manual and Training mode (a dog and a cow to answer) are updated.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
