@@ -1,6 +1,6 @@
 {
- "version": "2.92",
- "notes": "Meth test level: in Settings > Audit checks > Meth Test > Edit you can now pick the level a meth test must not go above: 15 µg/100cm² (the 2026 meth rules, the law since 16 April 2026), 1.5 µg (the older, stricter NZS 8510 level) or your own. Your current level is kept, and it is shown under Meth Test in the list. A reading exactly at the level now passes, and anything above 30 µg (uninhabitable under the 2026 rules) is called out. Training has a practice meth report to try both levels on.",
+ "version": "2.93",
+ "notes": "Meth test level: new copies of Audit Engine now start on 15 µg/100cm², the legal limit under the 2026 meth rules. Your own copy keeps the level it has now. Any office can still choose a stricter level as its own standard (for example 1.5 µg, to advertise homes as meth free) in Settings > Audit checks > Meth Test > Edit.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
