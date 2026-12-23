@@ -1,16 +1,15 @@
 {
- "version": "3.11",
- "notes": "Bond Hub helpers. In a property's Tenancy section, Bonds… now has a Bond Hub helper for each tenancy: lodge a new bond, top up a bond, change of tenant, change of landlord or property manager, and the bond refund. It shows what to type into Bond Hub in Bond Hub's own order, with a Copy button beside each detail. Click I've submitted it in Bond Hub, then Record the result… when Bond Hub confirms it, and the bond records fill in by themselves. The refund has a worksheet (claims such as rent owing, cleaning and damage, what goes to the owner and to each tenant) saved as a PDF to email to the owner. Receipt… makes the tenants' receipt for a bond paid to the office. Rent increase top-ups, signed tenant changes and the change of manager notice start the job by themselves. See what's waiting on the Bonds page (Show: Bond Hub jobs). Practise it in Training Mode.",
- "exe": "Audit Engine.exe",
- "mac": "Audit Engine Mac",
- "revoked": [],
- "coming": [
-  "3D Walkthrough, compatible with TradeMe",
-  "Property-specific blurbs for TradeMe listings",
-  "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
-  "An Owner's Portal",
-  "A Tenant's Portal (Request maintenance, etc)",
-  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
-  "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures"
- ]
+  "version": "3.12",
+  "notes": "To let and the ad writer. Home > To let lists every property that is vacant or coming free (from the property's status, notices given or received, tenants moving out, and fixed terms ending in the next 90 days), with how many days it has been empty. Click Start the letting… to record the day it's available and the rent to ask, then Ad writer… writes the Trade Me listing from the property's records: the rent (always), available date, bond, bedrooms, features, heating, Healthy Homes and Meth free only when the checks allow it. It warns you about words the law doesn't allow, such as \"offers over\" or \"no kids\". Add a special offer (such as a week's free rent) if a listing isn't moving. Photos… copies the photos you pick, numbered in order, into the Marketing folder. + Listed on… records where and when it's listed and the cost, which goes on the owner's bills. It's marked let when the new tenancy starts. Nothing is posted to Trade Me for you: you copy the ad in. Practise it in Training Mode.",
+  "exe": "Audit Engine.exe",
+  "mac": "Audit Engine Mac",
+  "revoked": [],
+  "coming": [
+    "3D Walkthrough, compatible with TradeMe",
+    "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
+    "An Owner's Portal",
+    "A Tenant's Portal (Request maintenance, etc)",
+    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
+    "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures"
+  ]
 }
