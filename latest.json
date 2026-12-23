@@ -1,16 +1,16 @@
 {
-  "version": "2.95",
-  "notes": "Safe on two computers: if you and Holly (or the office PC and the MacBook) save the same property at the same time, both sets of changes are now kept instead of one being lost, and the property's Activity says so. Your settings (checks, emails, suppliers, checklists, report wording) are now shared between your computers through OneDrive. The first time the second computer opens this version, anything set differently there is listed in Settings > This computer > Two computers so you can choose which to keep: nothing is thrown away. Put both your names in Settings > Your details > Who uses Audit Engine, then the 👤 button at the top says who's working and every change is marked with their name. Also: one main computer makes the monthly summaries, a job number given out twice is fixed by itself, and the receipts list and filing cabinet history are the same on both computers. Help, the manual and Training Mode cover it.",
-  "exe": "Audit Engine.exe",
-  "mac": "Audit Engine Mac",
-  "revoked": [],
-  "coming": [
-    "3D Walkthrough, compatible with TradeMe",
-    "Property-specific blurbs for TradeMe listings",
-    "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
-    "An Owner's Portal",
-    "A Tenant's Portal (Request maintenance, etc)",
-    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
-    "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures"
-  ]
+ "version": "2.96",
+ "notes": "Owner records: each owner is now kept once and linked to all their properties. Change an owner's email or phone once (Owners page > open the owner > Edit owner…, or in any of their properties' Owner sections) and all their properties get it. Your existing owners were made into owner records by themselves; nothing you typed was overwritten. The Owners page lists owners who might be the same person (same email, phone or bank account, or a similar name) for you to join or mark Not the same, and any details that differ between two properties for you to choose. Property sold? Owner section > This property has a new owner…. Help, the manual and Training Mode have it too.",
+ "exe": "Audit Engine.exe",
+ "mac": "Audit Engine Mac",
+ "revoked": [],
+ "coming": [
+  "3D Walkthrough, compatible with TradeMe",
+  "Property-specific blurbs for TradeMe listings",
+  "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
+  "An Owner's Portal",
+  "A Tenant's Portal (Request maintenance, etc)",
+  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
+  "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures"
+ ]
 }
