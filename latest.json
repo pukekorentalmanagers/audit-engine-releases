@@ -1,15 +1,15 @@
 {
-  "version": "3.14",
-  "notes": "Each pet approved on its own. One pet request can now list several pets, each with its own details, and you answer Yes or No for each one. For example a dog allowed and a cow declined: one letter gives consent for the dog with its conditions and gives the reason for declining the cow. Like occupants, you can also set the most pets allowed on a tenancy (Pets… in the Tenancy section); it goes into the letter and the tenancy agreement, and the Pet requests check turns blue if more are allowed. Older pet records carry on as before. Help, the manual and Training mode (a dog and a cow to answer) are updated.",
-  "exe": "Audit Engine.exe",
-  "mac": "Audit Engine Mac",
-  "revoked": [],
-  "coming": [
-    "3D Walkthrough, compatible with TradeMe",
-    "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
-    "An Owner's Portal",
-    "A Tenant's Portal (Request maintenance, etc)",
-    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
-    "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures"
-  ]
+ "version": "3.15",
+ "notes": "Late rent from day one. When the rent hasn't come in, open the property's Overdue rent or breach… (Tenancy section) and click + Rent not paid… (or Rent not paid… on the Rent received page). A Late rent card on Home then shows the step to do each day, as the law allows: the next day contact the tenant and give a 14-day notice to remedy, after 5 working days a notice of overdue rent (counts toward 3 in 90 days), and at 21 days behind the Tribunal. Make the notice… fills in the rent day and amount, and each letter ticks its step off. Tick Trusted tenancy to give a tenancy 2 days' grace first (you can change the number). A 90-day notice letter now warns when the tenancy has late rent: it's allowed, but the money is still owed and the Tribunal can end the tenancy sooner. Try it in Training Mode: Home shows two late rents.",
+ "exe": "Audit Engine.exe",
+ "mac": "Audit Engine Mac",
+ "revoked": [],
+ "coming": [
+  "3D Walkthrough, compatible with TradeMe",
+  "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
+  "An Owner's Portal",
+  "A Tenant's Portal (Request maintenance, etc)",
+  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
+  "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures"
+ ]
 }
