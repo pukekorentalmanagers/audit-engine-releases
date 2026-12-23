@@ -1,6 +1,6 @@
 {
- "version": "3.04",
- "notes": "Bond records and the bond check. Each tenancy's bond and pet bond is now a record: who paid (the tenants, Work and Income, someone else), how (straight to Tenancy Services, or to the office), the day it was received, the receipt, the day it was lodged and the bond number, top-ups, and later the refund. Your bonds were filled in from each property's Bond and Bond number boxes, which stay in step. In a property's Tenancy section click Bonds…, or open Bonds from Home to see every bond with what needs doing first. A new Bond records check goes red for a tenanted property with no bond, a bond over 4 weeks' rent, a pet bond over 2 weeks' rent (or two pet bonds), or a bond received and not lodged within 23 working days; blue when the deadline is close, a number is missing or a refund is waiting. Import a bond list… on the Bonds page fills in bond numbers and lodged dates from a Bond Hub or Palace list. Help, the manual and Training mode have bonds to practise on.",
+ "version": "3.05",
+ "notes": "Tenant debts: money a tenant or former tenant owes on top of the rent (invoiced to tenant in Palace), such as a Tribunal order paid off at $30 a week. Click Money owed… in a property's Tenancy section, type the amount and the instalment plan, and record each payment as it comes in. Audit Engine shows what's left, whether they're behind, and when it will be paid off, and marks it paid off by itself. Home > Tenant debts lists them all, and Record payments… ticks off several at once. Statement makes a PDF for the tenant. A new Tenant debts check goes red when payments are a month behind. Keep entering payments in Palace too.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
