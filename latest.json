@@ -1,11 +1,10 @@
 {
- "version": "3.28",
- "notes": "New: the Money book (Home > Money book), a trial beside Palace. Keep doing everything in Palace as now: this records the same money so the two can be compared. Start it once by typing in Palace's balances for the day before you start: the trust account's bank balance, each tenancy's paid-to date, what's held for each owner, bonds not yet lodged, suppliers and fees. Each day, after reading the bank statement on Rent received, click Record in the Money book and every tenancy's paid-to date moves on. Each tenancy has a rent ledger you can print for the tenant. Nothing is ever changed or deleted: a mistake is put right with Reverse…. Settings… holds the 10.5% commission and which owners are paid twice a month. Keep back… keeps money back from an owner's payments for bills, only when the owner has agreed. Audit Engine never logs in to the bank and never moves money. Practise it in Training mode.",
+ "version": "3.29",
+ "notes": "New: sign tenancy agreements online with BoldSign's free plan (no monthly fee). In Make a tenancy agreement… choose How will it be signed? > Online with BoldSign. The agreement gets hidden marks that show BoldSign where each tenant signs, dates and initials, and where you sign for the landlord last. Then click Send with BoldSign…: it lists the people signing in order with Copy buttons and walks you through BoldSign step by step (each tenant gets an email code, because BoldSign's text codes don't reach NZ). When everyone has signed, download the signed agreement and the audit trail from BoldSign and click Back from BoldSign…: both are filed in 01 Tenant > Tenancy Agreement, and how it was signed and each tenant's copy are recorded. You need your own free BoldSign account first (sign up with the office email, choose Australia). Not yet tried with a real BoldSign account, so check the boxes in BoldSign before sending the first one. Printing and signing by hand works as before. Try it in Training mode: one practice agreement is out for signing.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [
-  "Sign tenancy agreements online with BoldSign (free plan, instead of TPS)",
   "3D Walkthrough, compatible with TradeMe",
   "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
   "An Owner's Portal",
