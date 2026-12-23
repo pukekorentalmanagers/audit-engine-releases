@@ -1,16 +1,16 @@
 {
- "version": "2.93",
- "notes": "Meth test level: new copies of Audit Engine now start on 15 µg/100cm², the legal limit under the 2026 meth rules. Your own copy keeps the level it has now. Any office can still choose a stricter level as its own standard (for example 1.5 µg, to advertise homes as meth free) in Settings > Audit checks > Meth Test > Edit.",
- "exe": "Audit Engine.exe",
- "mac": "Audit Engine Mac",
- "revoked": [],
- "coming": [
-  "3D Walkthrough, compatible with TradeMe",
-  "Property-specific blurbs for TradeMe listings",
-  "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
-  "An Owner's Portal",
-  "A Tenant's Portal (Request maintenance, etc)",
-  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
-  "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures"
- ]
+  "version": "2.94",
+  "notes": "Meth free result: under Meth Test, each property now also shows whether it is meth free by your office's own standard, separate from the legal pass or fail. Green ✓ Meth free means you can advertise it that way; click \"Meth free wording for listing…\" for words to paste into the listing (they say what your standard is and that the test result is available on request). Set your standard in Settings > Audit checks > Meth Test > Edit > Meth free standard: none detected by the lab (the starting point), a level of your own, or off.",
+  "exe": "Audit Engine.exe",
+  "mac": "Audit Engine Mac",
+  "revoked": [],
+  "coming": [
+    "3D Walkthrough, compatible with TradeMe",
+    "Property-specific blurbs for TradeMe listings",
+    "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
+    "An Owner's Portal",
+    "A Tenant's Portal (Request maintenance, etc)",
+    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
+    "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures"
+  ]
 }
