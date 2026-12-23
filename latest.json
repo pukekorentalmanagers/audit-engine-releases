@@ -1,16 +1,16 @@
 {
- "version": "2.99",
- "notes": "Notes and search. After a phone call, email, text, meeting or visit, click + Note or call… on the property (also on the Owners and Tenants pages): choose who it was with, write what was said, and tick Add a follow-up for a reminder. Each property's Activity section is now its timeline: your notes, everything Audit Engine did, diary entries and tenancies, newest first. Owners and tenancies have a Timeline… button too. Tick Important on a note and it shows at the top of the property's page. New search box at the top of every page (Ctrl+K): type part of a name, address, phone number, WO number or words from a note to find properties, owners, tenants (past ones too), suppliers, notes, work orders, follow-ups and diary entries. All your notes are on the new Notes and calls page (Home). Training mode has practice notes.",
- "exe": "Audit Engine.exe",
- "mac": "Audit Engine Mac",
- "revoked": [],
- "coming": [
-  "3D Walkthrough, compatible with TradeMe",
-  "Property-specific blurbs for TradeMe listings",
-  "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
-  "An Owner's Portal",
-  "A Tenant's Portal (Request maintenance, etc)",
-  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
-  "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures"
- ]
+  "version": "3.00",
+  "notes": "Notice dates. A new Notice dates page (Home, or Notices… in a property's Tenancy section) works out the dates for any tenancy notice the way the law counts them: only the Residential Tenancies Act's working days (not weekends, the Christmas break 24 December to 3 January, Easter, public holidays or your region's anniversary day), and from the day the notice counts as received (handed over that day, letterbox 2 working days later, posted 4 working days later, email before 5 pm that day). Choose the notice and how it is served, and it shows the earliest date it can end or take effect, each step of the counting, and the law and Tenancy Services page it comes from (checked 23.12.2026). Record notices you give or get on the property; inspection and rent increase emails are recorded by themselves. Coming up shows fixed terms where it's time to give notice (90 to 21 days before the end), and the Diary shows those dates. The rent review and inspection booking now warn about posting times, emails after 5 pm, inspections more than 14 days ahead or within 4 weeks. Choose your region on the Notice dates page.",
+  "exe": "Audit Engine.exe",
+  "mac": "Audit Engine Mac",
+  "revoked": [],
+  "coming": [
+    "3D Walkthrough, compatible with TradeMe",
+    "Property-specific blurbs for TradeMe listings",
+    "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
+    "An Owner's Portal",
+    "A Tenant's Portal (Request maintenance, etc)",
+    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
+    "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures"
+  ]
 }
