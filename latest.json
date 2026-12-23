@@ -1,6 +1,6 @@
 {
-  "version": "2.94",
-  "notes": "Meth free result: under Meth Test, each property now also shows whether it is meth free by your office's own standard, separate from the legal pass or fail. Green ✓ Meth free means you can advertise it that way; click \"Meth free wording for listing…\" for words to paste into the listing (they say what your standard is and that the test result is available on request). Set your standard in Settings > Audit checks > Meth Test > Edit > Meth free standard: none detected by the lab (the starting point), a level of your own, or off.",
+  "version": "2.95",
+  "notes": "Safe on two computers: if you and Holly (or the office PC and the MacBook) save the same property at the same time, both sets of changes are now kept instead of one being lost, and the property's Activity says so. Your settings (checks, emails, suppliers, checklists, report wording) are now shared between your computers through OneDrive. The first time the second computer opens this version, anything set differently there is listed in Settings > This computer > Two computers so you can choose which to keep: nothing is thrown away. Put both your names in Settings > Your details > Who uses Audit Engine, then the 👤 button at the top says who's working and every change is marked with their name. Also: one main computer makes the monthly summaries, a job number given out twice is fixed by itself, and the receipts list and filing cabinet history are the same on both computers. Help, the manual and Training Mode cover it.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
