@@ -1,10 +1,11 @@
 {
- "version": "3.26",
- "notes": "The tenancy agreement now covers everything the office's own agreement asks, in our own wording: the agent's contact person, mobile and email; each tenant's emergency contact and ID (licence, passport or 18+ card); rent in advance, the next rent day and the total to pay before moving in; whether the rent can be reviewed during a fixed term; a Living there part (people, vehicles, who pays the power with the meter number and reading, who keeps the lawns, smoking, pets); a Smoke alarms part from the property details; and an initials line on every page. 21 new standard clauses (32 in all), checked against the law in December 2026, including the new meth levels (15 and 30 micrograms), ending a fixed term early, entry rules and privacy. If your office saved its own clauses, the new ones are added unticked under Standard clauses…: keep, change or delete them, then Save.",
+ "version": "3.27",
+ "notes": "Every tenancy agreement, renewal, change or transfer now records how it was signed (printed and signed by hand, online with a signing service such as TPS, or in the office) and the day each tenant got their copy. After you save the signed copy, Audit Engine asks you. The law says every tenant must have a copy before the tenancy starts, so a new check, Tenant's copy, turns red once the start day comes and a tenant has no copy recorded (blue before then). It only looks at agreements saved signed from today, so older tenancies won't go red. Email the signed copy… sends the tenants their copy and records it for you. Each tenant's yes or no to signing online and getting papers by email is kept with them: the application form asks (an optional tick), the agreement has Yes / No boxes under each tenant, and you can change it in Tenants and contact details…. Practise it in Training mode: one practice agreement is missing a tenant's copy. Next: signing online with BoldSign's free plan.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [
+  "Sign tenancy agreements online with BoldSign (free plan, instead of TPS)",
   "3D Walkthrough, compatible with TradeMe",
   "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
   "An Owner's Portal",
