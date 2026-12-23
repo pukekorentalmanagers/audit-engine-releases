@@ -1,16 +1,16 @@
 {
-  "version": "3.02",
-  "notes": "Rent increase letter. On a property, click Rent review…, email the owner the appraisal, and once they agree click Make the rent increase letter…. Audit Engine fills in the new rent, works out the earliest day it can start (60 days' notice, and 12 months since the last increase), attaches the appraisal and can ask for a bond top-up (never more than 4 weeks' rent). You read the letter and tick it before it's saved in 01 Tenant > Notices; then email it with the appraisal, or print it. Nothing is sent by itself. Also under Rent increase… in the Tenancy section and on Notice dates. Help, the manual and Training mode have it too.",
-  "exe": "Audit Engine.exe",
-  "mac": "Audit Engine Mac",
-  "revoked": [],
-  "coming": [
-    "3D Walkthrough, compatible with TradeMe",
-    "Property-specific blurbs for TradeMe listings",
-    "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
-    "An Owner's Portal",
-    "A Tenant's Portal (Request maintenance, etc)",
-    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
-    "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures"
-  ]
+ "version": "3.03",
+ "notes": "Overdue rent and notices to remedy. In a property's Tenancy section (or on Notice dates) click Overdue rent or breach…. It shows how many notices of overdue rent the tenants have had in the last 90 days. Make a notice of overdue rent (only once rent is 5 working days late, one for each rent day): after the third in 90 days, Audit Engine gives you the last day to apply to the Tenancy Tribunal (28 days), puts it in the Diary and adds a follow-up to talk to the owner. Or make a 14-day notice to remedy, for rent arrears or another breach (rubbish, damage, a pet without consent, too many people…), with the put-right-by date worked out. You read each letter before it's saved in 01 Tenant > Notices, then print or email it yourself. Try it in Training Mode: one practice property already has two notices of overdue rent.",
+ "exe": "Audit Engine.exe",
+ "mac": "Audit Engine Mac",
+ "revoked": [],
+ "coming": [
+  "3D Walkthrough, compatible with TradeMe",
+  "Property-specific blurbs for TradeMe listings",
+  "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
+  "An Owner's Portal",
+  "A Tenant's Portal (Request maintenance, etc)",
+  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
+  "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures"
+ ]
 }
