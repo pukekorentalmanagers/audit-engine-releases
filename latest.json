@@ -1,15 +1,15 @@
 {
-  "version": "3.25",
-  "notes": "Fees now follow your management agreement. The commission is charged only on prior arrears, meaning rent arrears from before we took over the property. Each debt has Change… > Prior arrears? Yes or No, and it suggests Yes when the debt is older than the day we took over. Tribunal hearings and mediations are free only when we placed the tenants, the owner has met their obligations and the Healthy Homes check is green. Otherwise your rate is charged, per hour (type the hours on each hearing) or per hearing. Type your amounts in Home > Tenant debts > Our fees…. Help, the manual and Training Mode are updated.",
-  "exe": "Audit Engine.exe",
-  "mac": "Audit Engine Mac",
-  "revoked": [],
-  "coming": [
-    "3D Walkthrough, compatible with TradeMe",
-    "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
-    "An Owner's Portal",
-    "A Tenant's Portal (Request maintenance, etc)",
-    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
-    "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures"
-  ]
+ "version": "3.26",
+ "notes": "The tenancy agreement now covers everything the office's own agreement asks, in our own wording: the agent's contact person, mobile and email; each tenant's emergency contact and ID (licence, passport or 18+ card); rent in advance, the next rent day and the total to pay before moving in; whether the rent can be reviewed during a fixed term; a Living there part (people, vehicles, who pays the power with the meter number and reading, who keeps the lawns, smoking, pets); a Smoke alarms part from the property details; and an initials line on every page. 21 new standard clauses (32 in all), checked against the law in December 2026, including the new meth levels (15 and 30 micrograms), ending a fixed term early, entry rules and privacy. If your office saved its own clauses, the new ones are added unticked under Standard clauses…: keep, change or delete them, then Save.",
+ "exe": "Audit Engine.exe",
+ "mac": "Audit Engine Mac",
+ "revoked": [],
+ "coming": [
+  "3D Walkthrough, compatible with TradeMe",
+  "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
+  "An Owner's Portal",
+  "A Tenant's Portal (Request maintenance, etc)",
+  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
+  "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures"
+ ]
 }
