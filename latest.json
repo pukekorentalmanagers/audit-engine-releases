@@ -1,15 +1,15 @@
 {
- "version": "3.24",
- "notes": "Three small changes to letting and late rent. Let the others know… now waits until the signed tenancy agreement is saved (Agreement… > Save the signed copy…), even if you've already made them the tenants, so nobody hears they missed out before it's signed. Short-listing a fourth applicant, or putting four to the owner, now asks you first (the most is three; change it in To let > Tenant checks > Your checks…). When rent from the bank statement covers a day recorded as late, Rent received asks whether to mark that late rent paid. Nothing is marked until you tick it.",
- "exe": "Audit Engine.exe",
- "mac": "Audit Engine Mac",
- "revoked": [],
- "coming": [
-  "3D Walkthrough, compatible with TradeMe",
-  "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
-  "An Owner's Portal",
-  "A Tenant's Portal (Request maintenance, etc)",
-  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
-  "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures"
- ]
+  "version": "3.25",
+  "notes": "Fees now follow your management agreement. The commission is charged only on prior arrears, meaning rent arrears from before we took over the property. Each debt has Change… > Prior arrears? Yes or No, and it suggests Yes when the debt is older than the day we took over. Tribunal hearings and mediations are free only when we placed the tenants, the owner has met their obligations and the Healthy Homes check is green. Otherwise your rate is charged, per hour (type the hours on each hearing) or per hearing. Type your amounts in Home > Tenant debts > Our fees…. Help, the manual and Training Mode are updated.",
+  "exe": "Audit Engine.exe",
+  "mac": "Audit Engine Mac",
+  "revoked": [],
+  "coming": [
+    "3D Walkthrough, compatible with TradeMe",
+    "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
+    "An Owner's Portal",
+    "A Tenant's Portal (Request maintenance, etc)",
+    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
+    "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures"
+  ]
 }
