@@ -1,6 +1,6 @@
 {
-  "version": "3.19",
-  "notes": "Tenancy application form. Home > To let > Applications… on a vacancy gives you a link to your own application form: put it in the Trade Me ad or your reply to an enquiry, or show the QR code. Applicants fill it in on their phone and email it to you; drag the file onto the filing cabinet and it's kept on the vacancy, with anything missing shown in red and Ask for what's missing… to email them the list. Paper applications can be typed into the same form, and you can print a blank one. Change the questions any time (Application form > Change the form…): each one is checked against the Privacy Commissioner's guidance, and anything landlords shouldn't ask turns red and stays off the form. Help, the manual and Training Mode are updated.",
+  "version": "3.20",
+  "notes": "Short list and viewings. On Home > To let > Applications…, click ★ Short-list… on a complete application you're happy with (type what's been checked if you like). Then Book a viewing… for your short-listed applicants: it goes in the Diary, the invitation email is drafted for you, and afterwards How did it go… records who came and who's still interested. Viewings… on each vacancy lists them. In a very quiet market, tick Early viewings for this listing so people who have only applied or enquired can view it. If the home is still tenanted, Ask the tenants… gets their permission for each viewing (the law says giving notice isn't enough). Help, the manual and Training Mode are updated.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
