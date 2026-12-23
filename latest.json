@@ -1,6 +1,6 @@
 {
- "version": "3.09",
- "notes": "Renewals and changes to a tenancy. In the Tenancy section, Renew or change… makes a renewal of the fixed term, or a change to the agreement (a tenant joining or leaving, paying the rent fortnightly or monthly, pets, anything else), ready to sign with the healthy homes statement. When the signed copy is saved back, the new end date or the new tenants go into the Tenancy section by themselves. There's also a change of property manager notice for the tenants, with a reminder to update Bond Hub. The wording is ours, not the official Tenancy Services forms.",
+ "version": "3.10",
+ "notes": "Tenancy agreements now use the official Tenancy Services wording for the insurance statement and the healthy homes statement. The healthy homes page has two signatures, as the official form asks: one for the statement that you comply (or will comply) with the healthy homes standards, and one for the compliance details. It also has the official four choices, including the two kinds of exemption. Your standard clauses are still our wording until Pukeko's arrive. Also in this update (3.09): Renewals and changes to a tenancy. In the Tenancy section, Renew or change… makes a renewal of the fixed term, or a change to the agreement (a tenant joining or leaving, paying the rent fortnightly or monthly, pets, anything else), ready to sign with the healthy homes statement. When the signed copy is saved back, the new end date or the new tenants go into the Tenancy section by themselves. There's also a change of property manager notice for the tenants, with a reminder to update Bond Hub. The wording is ours, not the official Tenancy Services forms.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
