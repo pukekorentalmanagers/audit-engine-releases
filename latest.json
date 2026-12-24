@@ -1,6 +1,6 @@
 {
-  "version": "4.07",
-  "notes": "Scanned tenancy agreements are read properly. Fill in from the agreement now matches each answer to its heading on two-column forms like TPS, so a tenant's typed phone, email, bond, other residents and pets come through from a scan. The whole agreement is read (not just the first pages), with the page number shown while it reads. Handwriting is never guessed: you see that strip of the page beside an empty box to type it in. When the agreement differs from your record and yours is right, choose Keep ours, checked and it won't ask again. Two nearly identical emails or phones are flagged as a probable typo (Replace or Keep ours, not Add).",
+  "version": "4.08",
+  "notes": "Audit Engine now keeps your place. When you close a window (with Save, Cancel or any other button), or the page you're on is redrawn (for example Check again, or after a save), the page stays exactly where you were, with the same sections open. Going to another page still starts at the top, and Take me there and the way back bar still go to their own spot.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
