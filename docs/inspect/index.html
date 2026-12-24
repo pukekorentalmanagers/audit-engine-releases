@@ -78,9 +78,10 @@ h3{color:var(--navy);font-size:16px;margin:18px 2px 8px}h3::after{content:"";dis
 <input type="file" id="camera" accept="image/*" capture="environment" style="display:none">
 <input type="file" id="library" accept="image/*" multiple style="display:none">
 <script src="../app/swipe.js"></script>
+<script src="wo.js"></script>
 <script>
 'use strict';
-const APPVER = '1.15';
+const APPVER = '1.16';
 // 1.15 (Liam): an optional photo of each item in a room (📷 beside it), sent with the item's name; renamed items and rooms send the name they had (was)
 // 1.13 (Liam): the full OneDrive path of the Phone Inspections folder, from Audit Engine's link or the property list
 const PKF = () => 'OneDrive > ' + (localStorage.getItem('ae.packFolder') || '… > Audit Engine > Input > Phone App').split(/[\\/]+/).filter(Boolean).join(' > ');
@@ -152,6 +153,7 @@ async function home() {
   let h = `<div class="card">${PACK ? `<div><b>${esc(PACK.business || 'Properties')}</b></div><div class="small muted">${PACK.properties.length} properties · pack made ${new Date(PACK.made).toLocaleString('en-NZ', { dateStyle: 'medium', timeStyle: 'short' })}</div>` : `<p>Start by loading your properties: on the computer, Audit Engine keeps a file called <b>Inspection pack.json</b> in <b>${esc(PKF())}</b>.</p>`}
     ${INAPP ? '<button class="btn full" id="toHome">Update properties on Home</button>' : `<button class="btn full" id="load">${PACK ? 'Load a newer property list' : 'Load properties'}</button>`}</div>`;
   if (PACK) h += `<button class="btn primary full" id="new">New inspection</button>`;
+  if (window.WO) h += WO.homeCard(list); // 1.16: parked and sent work orders (wo.js)
   if (open.length) h += `<h3>In progress</h3><div class="card">${open.map(i => `<div class="item" data-id="${i.id}"><div><b>${esc(i.address)}</b><div class="small muted">${esc(i.type)} · ${dmy(i.date)}</div></div><span class="badge">${progress(i)}</span></div>`).join('')}</div>`;
   if (done.length) h += `<h3>Saved</h3><div class="card">${done.map(i => `<div class="item" data-id="${i.id}"><div><b>${esc(i.address)}</b><div class="small muted">${esc(i.type)} · ${dmy(i.date)} · saved ${new Date(i.savedAt).toLocaleDateString('en-NZ')}</div></div><span class="badge done">Saved</span></div>`).join('')}<p class="small muted">Once Audit Engine has imported a saved inspection you can delete it here: swipe it to the left and tap Delete (or open it, then Delete).</p></div>`;
   h += `<p class="small muted" style="margin:4px 2px 10px">Property list and finished inspections: <b>${esc(PKF())}</b></p><p class="tag">Proud to be the best, not the biggest</p><p class="web">www.pukekorentalmanagers.co.nz</p><p class="small muted" style="text-align:center">Audit Engine Inspections ${APPVER}</p>`;
@@ -159,6 +161,7 @@ async function home() {
   if ($('load')) $('load').onclick = () => $('packFile').click();
   if ($('toHome')) $('toHome').onclick = () => parent.postMessage({ ae: 'go', app: 'home' }, location.origin);
   if ($('new')) $('new').onclick = newInsp;
+  if (window.WO) WO.bindHome();
   document.querySelectorAll('.item[data-id]').forEach(el => {
     el.onclick = async () => { CUR = await inspGet(el.dataset.id); overview(); };
     if (window.AESwipe) AESwipe.add(el, { onDelete: async () => delInsp(await inspGet(el.dataset.id)) }); // 1.11: swipe left to delete, as on an iPhone
@@ -341,7 +344,7 @@ async function room(ri) {
       <div class="chips">${sts.map(s => `<button class="chip ${it.status === s ? 'on ' + sev(s) : ''}" data-s="${esc(s)}" data-k="${k}">${esc(short(s))}</button>`).join('')}</div>
       <textarea data-c="${k}" rows="1" placeholder="Comment">${esc(it.comment)}</textarea>
       ${it.wo ? `<div class="wobox"><label>Work order: message for the supplier</label><textarea data-wm="${k}" rows="2" placeholder="e.g. Please fix the hoist mechanism on the clothesline at the rear of the property.">${esc(it.woMessage || '')}</textarea>
-        <input data-ws="${k}" list="suplist" placeholder="Supplier (optional)" value="${esc(it.woSupplier || '')}">${lim ? `<div class="small muted" style="margin-top:4px">The owner's limit is ${lim} without asking. If it could cost more, tap AO too.</div>` : ''}</div>` : ''}
+        <input data-ws="${k}" list="suplist" placeholder="Supplier (optional)" value="${esc(it.woSupplier || '')}">${lim ? `<div class="small muted" style="margin-top:4px">The owner's limit is ${lim} without asking. If it could cost more, tap AO too.</div>` : ''}${window.WO ? WO.box(r, it, k) : ''}</div>` : ''}
       ${it.ao ? `<div class="aobox"><label>Ask owner: your question for the owner</label><textarea data-an="${k}" rows="2" placeholder="e.g. The fence is old. Would you like a quote to replace it?">${esc(it.aoNote || '')}</textarea></div>` : ''}
       ${it.wt ? `<div class="wobox"><label>Work task: what you'll do yourself</label><textarea data-tn="${k}" rows="2" placeholder="e.g. Replace the hallway light bulb.">${esc(it.wtNote || '')}</textarea></div>` : ''}</div>`;
   $('main').innerHTML = `<div class="card"><div class="row"><button class="btn" id="cam" style="flex:1">📷 Take photos</button><button class="btn" id="lib">Add from photos</button></div><div class="small muted" style="margin-top:6px">Photos of the room. For one item (e.g. the clothesline), tap 📷 beside it.</div><div class="thumbs" id="thumbs"></div></div>
@@ -359,6 +362,7 @@ async function room(ri) {
   document.querySelectorAll('[data-wm]').forEach(t => { t.onchange = async () => { r.items[+t.dataset.wm].woMessage = t.value; await save(); }; });
   document.querySelectorAll('[data-ws]').forEach(t => { t.onchange = async () => { r.items[+t.dataset.ws].woSupplier = t.value; await save(); }; });
   document.querySelectorAll('[data-c]').forEach(t => { t.onchange = async () => { r.items[+t.dataset.c].comment = t.value; await save(); }; });
+  if (window.WO) WO.bind(r, ri); // 1.16: Send it now / Park it (wo.js)
   $('notes').onchange = async () => { r.notes = $('notes').value; await save(); };
   $('asLast').onclick = async () => { let n = 0; r.items.forEach(it => { if (!it.status && it.lastStatus) { it.status = it.lastStatus; n++; } }); await save(); toast(n + ' set'); room(ri); };
   // 1.11: ✕ or swipe left removes a feature, with Undo (no question first)
@@ -542,6 +546,7 @@ function leaveFirst() {
 }
 async function finish(pastLeave) {
   if (pastLeave !== true && (CUR.checks || []).some(c => !c.done) && !$('lvGo')) return leaveFirst();
+  if (window.WO && WO.stop()) return; // 1.16: every WO sent now or parked first (wo.js)
   const left = CUR.rooms.reduce((a, r) => a + r.items.filter(x => !x.status).length, 0);
   if (left && !confirm(`${left} feature(s) have no condition yet. Save anyway?`)) return;
   if (!CUR.finished || !CUR.savedAt) CUR.finished = new Date().toISOString();
@@ -559,6 +564,7 @@ async function finish(pastLeave) {
       out.rooms[ri].photos[k] = Object.assign({ file: name, time: CUR.rooms[ri].photos[k].time, lat: CUR.rooms[ri].photos[k].lat, lon: CUR.rooms[ri].photos[k].lon }, itm ? { feature: itm.feature } : {}); // 1.15: a photo of one item
     }
   }
+  if (window.WO) WO.toZip(CUR, out); // 1.16: work orders sent from the phone or parked
   out.checks = (CUR.checks || []).map(c => Object.assign({ id: c.id, kind: c.kind, text: c.text, more: c.more || '', done: !!c.done, note: c.note || '' }, c.added ? { added: true } : {})); // 1.14: private, kept out of the report
   delete out.updated; delete out.savedAt;
   files.unshift({ name: 'inspection.json', data: new TextEncoder().encode(JSON.stringify(out, null, 1)) });
