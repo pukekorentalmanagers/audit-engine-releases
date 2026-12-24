@@ -1,17 +1,17 @@
 {
- "version": "3.54",
- "notes": "3.54: fill in the tenants' details from the tenancy agreement. Open the Tenancy section on a property: at the top are Open the agreement and Fill in from the agreement. Audit Engine reads the agreement (scans too, with Windows reading) and shows what it found beside what you have, so nothing you typed is changed unless you tick it. Anything filled in this way has a blue 'to check' mark: click it to confirm, or Confirm all once you've checked the agreement. Letters warn you while details are still to check. Address for service now shows in the Tenancy section with the property address suggested, the Name after 'Hi' is suggested from the tenants' first names, and pets allowed in the agreement go into Pets… to check. Training mode: the practice agreements have tenant details and a pet to try it on.",
- "exe": "Audit Engine.exe",
- "mac": "Audit Engine Mac",
- "revoked": [],
- "coming": [
-  "3D Walkthrough, compatible with TradeMe",
-  "Phone app: work orders on the spot (with photos, their own number sequence) and the calendar (mark done or move), in the one Audit Engine phone app",
-  "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
-  "An Owner's Portal",
-  "A Tenant's Portal (Request maintenance, etc)",
-  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
-  "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
-  "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)"
- ]
+  "version": "3.55",
+  "notes": "3.55: the small window icon is now on every page. In 3.45 the property page buttons lost their \"…\" (which looked like words cut off) and got a small square instead. Now every button, window, menu and right-click menu in Audit Engine does the same: a small square means the button opens a window, and › means it goes to another page. The help, tips and manual show the same square after a button's name, so the words match what you see. While Audit Engine is busy (\"Filing…\", \"Reading…\") the dots stay, because there they mean please wait. Help > Buttons: the small window icon explains it.",
+  "exe": "Audit Engine.exe",
+  "mac": "Audit Engine Mac",
+  "revoked": [],
+  "coming": [
+    "3D Walkthrough, compatible with TradeMe",
+    "Phone app: work orders on the spot (with photos, their own number sequence) and the calendar (mark done or move), in the one Audit Engine phone app",
+    "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
+    "An Owner's Portal",
+    "A Tenant's Portal (Request maintenance, etc)",
+    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
+    "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
+    "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)"
+  ]
 }
