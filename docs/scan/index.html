@@ -75,7 +75,7 @@ input[type=text]{width:100%;font-size:16px;padding:10px;border:1px solid var(--l
 // Scan Man (Audit Engine): scan receipts with the phone camera into a PDF and save it into the
 // Receipts folder in OneDrive (Share > Save to Files). Audit Engine on the computer reads it (OCR) and files it.
 // Works offline. Everything stays on the phone until you save it; nothing is sent anywhere else.
-const APPV = '1.3';
+const APPV = '1.4';
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let toastT;
@@ -86,7 +86,7 @@ const pause = () => new Promise(r => setTimeout(r, 30));
 // The folder in OneDrive to save into: Audit Engine's link passes it (?folder=Documents/PUKEKO/Audit Engine/Input/Receipts).
 (function () { const f = new URLSearchParams(location.search).get('folder'); if (f) { localStorage.setItem('sm.folder', f); history.replaceState(null, '', location.pathname); } })();
 const folder = () => localStorage.getItem('sm.folder') || '';
-const folderPath = () => folder() ? 'OneDrive > ' + folder().split(/[\\/]+/).filter(Boolean).join(' > ') : 'OneDrive > … > Input > Receipts (in the same folder as your PORTFOLIO folder)'; // 1.3: the real folder comes from Audit Engine's link or the property list
+const folderPath = () => folder() ? 'OneDrive > ' + folder().split(/[\\/]+/).filter(Boolean).join(' > ') : 'OneDrive > … > Audit Engine > Input > Phone App (or your Receipts folder)'; // 1.3: the real folder comes from Audit Engine's link or the property list
 const opt = (k, d) => localStorage.getItem('sm.' + k) || d;
 const setOpt = (k, v) => localStorage.setItem('sm.' + k, v);
 
@@ -125,7 +125,7 @@ async function home() {
   }
   h += `<div class="card"><div class="small muted" style="margin-bottom:6px">Look of the scan</div>
     <div class="seg" id="mode"><button data-m="clean" class="${mode === 'clean' ? 'on' : ''}">Clean (best)</button><button data-m="colour" class="${mode === 'colour' ? 'on' : ''}">Colour</button><button data-m="photo" class="${mode === 'photo' ? 'on' : ''}">As taken</button></div>
-    <p class="small muted" style="margin:8px 2px 0">Saves to: <b>${esc(folderPath())}</b></p>
+    <p class="small muted" style="margin:8px 2px 0">Save receipts in: <b>${esc(folderPath())}</b></p>
     <button class="btn full" id="usePhoto" style="margin-top:8px">🖼️ Use a photo you already took</button></div>`;
   if (saved.length) h += `<div class="card saved"><b>Saved lately</b>${saved.slice(0, 8).map(s => `<div>✓ ${esc(s.name)}<br><span class="muted small">${esc(s.when)} · ${s.pages} page${s.pages > 1 ? 's' : ''}</span></div>`).join('')}</div>`;
   h += `<p class="muted small" style="text-align:center">Scan Man ${APPV} · part of Audit Engine</p>`;

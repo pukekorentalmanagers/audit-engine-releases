@@ -74,7 +74,7 @@ h3{color:var(--navy);font-size:16px;margin:18px 2px 8px}h3::after{content:"";dis
 'use strict';
 const APPVER = '1.13';
 // 1.13 (Liam): the full OneDrive path of the Phone Inspections folder, from Audit Engine's link or the property list
-const PKF = () => 'OneDrive > ' + (localStorage.getItem('ae.packFolder') || 'Phone Inspections (in the same folder as Audit Engine)').split(/[\\/]+/).filter(Boolean).join(' > ');
+const PKF = () => 'OneDrive > ' + (localStorage.getItem('ae.packFolder') || '… > Audit Engine > Input > Phone App').split(/[\\/]+/).filter(Boolean).join(' > ');
 // 1.13: inside the one phone app the property list is updated once, on its Home page, for every app
 const INAPP = (() => { try { return parent !== window && parent.location.pathname.includes('/app/'); } catch (e) { return false; } })();
 window.addEventListener('message', async e => { if (e.origin === location.origin && e.data && e.data.ae === 'pack') { PACK = await kvGet('pack'); if (!CUR) home(); } });

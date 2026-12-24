@@ -37,7 +37,8 @@ h3{color:var(--navy);font-size:16px;margin:18px 2px 8px;display:flex;align-items
 .item img{width:46px;height:46px;object-fit:cover;border-radius:8px;flex:none}
 .item .t{flex:1;min-width:0}.item .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
 .st{font-size:12px;border-radius:10px;padding:2px 8px;white-space:nowrap;flex:none}
-.st.wait{background:#fff6e5;color:var(--warn)}.st.sent{background:#eaf1fa;color:var(--blue)}.st.got{background:#e3f3ea;color:var(--ok)}
+.st.wait{background:#fff6e5;color:var(--warn)}.st.sent{background:#eaf1fa;color:var(--blue)}.st.got{background:#e3f3ea;color:var(--ok)}.st.miss{background:#fdecea;color:var(--bad);font-weight:600}
+.miss-box{background:#fdecea;border:1px solid #f3b8b3;border-radius:10px;padding:10px;font-size:14px;margin:8px 0}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 24px);background:#222;color:#fff;padding:10px 14px;border-radius:10px;z-index:60;max-width:92vw;font-size:14px;text-align:center}
 .modal{position:fixed;inset:0;background:rgba(10,20,30,.5);z-index:40;display:flex;align-items:flex-end}
 .modal .box{background:#fff;width:100%;max-height:90vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 16px)}
@@ -69,7 +70,7 @@ h3{color:var(--navy);font-size:16px;margin:18px 2px 8px;display:flex;align-items
 // (followup.json + photos) into the Follow-ups folder in OneDrive (Share > Save to Files). Audit Engine on the
 // computer checks that folder by itself while it's open and adds each one to your follow-ups.
 // Works offline. Everything stays on this phone until you send it; nothing is sent anywhere else.
-const APPV = '1.3';
+const APPV = '1.4';
 // 1.3: inside the one phone app the property list is updated once, on its Home page, for every app
 const INAPP = (() => { try { return parent !== window && parent.location.pathname.includes('/app/'); } catch (e) { return false; } })();
 const goHome = () => parent.postMessage({ ae: 'go', app: 'home' }, location.origin);
@@ -87,7 +88,7 @@ const whenTxt = iso => { const d = new Date(iso); return d.toLocaleDateString('e
 (function () { const f = new URLSearchParams(location.search).get('folder'); if (f) { localStorage.setItem('fu.folder', f); history.replaceState(null, '', location.pathname); } })();
 const folder = () => localStorage.getItem('fu.folder') || '';
 // 1.2: the real folder comes from Audit Engine's link or from the property list (pack.phoneFolders)
-const folderPath = () => folder() ? 'OneDrive > ' + folder().split(/[\\/]+/).filter(Boolean).join(' > ') : 'OneDrive > … > Input > Follow-ups (in the same folder as your PORTFOLIO folder)';
+const folderPath = () => folder() ? 'OneDrive > ' + folder().split(/[\\/]+/).filter(Boolean).join(' > ') : 'OneDrive > … > Audit Engine > Input > Phone App';
 
 // ---------- storage (IndexedDB) ----------
 function openDB(name, up) { return new Promise((res, rej) => { const r = indexedDB.open(name, 1); r.onupgradeneeded = () => up(r.result); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
@@ -115,7 +116,12 @@ function newDraft() { return { id: uid(), draft: true, text: '', photos: [], pro
 function dueOf(when, from) { const d = new Date(from); if (when === 'none') return ''; if (/^date:\d{4}-\d\d-\d\d$/.test(when)) return when.slice(5); /* 1.3: a day picked from the calendar */ if (when === 'tomorrow') d.setDate(d.getDate() + 1); if (when === 'week') d.setDate(d.getDate() + 7); return isoDay(d); }
 const WHEN = [['today', 'Today'], ['tomorrow', 'Tomorrow'], ['week', 'Next week'], ['none', 'No date']];
 const received = () => new Set((PACK && PACK.followupsReceived) || []);
-function status(f, got) { return got.has(f.id) ? ['got', 'Audit Engine has it ✓'] : f.sentAt ? ['sent', 'Saved ' + whenTxt(f.sentAt)] : ['wait', 'Waiting to send']; }
+// 1.4 (Liam: "what if I've selected the wrong folder, how would I know?"): the phone can't see which folder was chosen,
+// so a follow-up is only confirmed once Audit Engine's property list says it came in. If a list made well after it was
+// sent (15 minutes: Audit Engine checks every minute and remakes the list a minute or two later) still doesn't have it,
+// it says Not received yet.
+const missing = f => !!(f.sentAt && PACK && Array.isArray(PACK.followupsReceived) && PACK.made && Date.parse(PACK.made) > Date.parse(f.sentAt) + 15 * 6e4);
+function status(f, got) { return got.has(f.id) ? ['got', 'Audit Engine has it ✓'] : missing(f) ? ['miss', 'Not received yet'] : f.sentAt ? ['sent', 'Sent · not confirmed yet'] : ['wait', 'Waiting to send']; }
 function tell(n) { try { if (parent !== window) parent.postMessage({ ae: 'badge', app: 'followups', n }, location.origin); } catch (e) {} }
 
 // ---------- home: jot one down, then the lists ----------
@@ -139,13 +145,14 @@ async function home() {
     <button class="prop" id="prop"><span>${DRAFT.address ? '🏠 ' + esc(DRAFT.address) : '<span class="muted">No property</span>'}</span>${DRAFT.address ? '<b class="x" id="propX" aria-label="No property">✕</b>' : '<b class="x">›</b>'}</button>
     <label>When to do it</label>
     <div class="chips" id="when">${WHEN.map(([k, l]) => `<button class="chip ${DRAFT.when === k ? 'on' : ''}" data-w="${k}">${l}</button>`).join('')}<label class="chip pick ${DRAFT.when.startsWith('date:') ? 'on' : ''}" id="pickLbl">📅 ${DRAFT.when.startsWith('date:') ? esc(new Date(DRAFT.when.slice(5) + 'T12:00').toLocaleDateString('en-NZ', { weekday: 'short', day: 'numeric', month: 'short' })) : 'Pick a date'}<input type="date" id="pickDate" aria-label="Pick a date" min="${isoDay(new Date())}" value="${DRAFT.when.startsWith('date:') ? DRAFT.when.slice(5) : ''}"></label></div>
-    <button class="btn primary full big" id="send" style="margin-top:14px">Send to Audit Engine</button>
+    <p class="small" style="margin:14px 2px 4px">When you tap Send, choose <b>Save to Files</b>, then save it in: <b>${esc(folderPath())}</b></p>
+    <button class="btn primary full big" id="send">Send to Audit Engine</button>
     <div style="text-align:center"><button class="btn link" id="later">Keep it on the phone and send later</button></div></div>`;
   if (waiting.length) h += `<h3><span>Waiting to send (${waiting.length})</span></h3><div class="card">${(await rows(waiting, got)).join('')}<button class="btn primary full" id="sendAll" style="margin-top:8px">Send ${waiting.length === 1 ? 'it' : 'all ' + waiting.length} now</button></div>`;
   if (sent.length) h += `<h3><span>Sent lately</span></h3><div class="card">${(await rows(sent.slice(0, 25), got)).join('')}
-    <p class="small muted" style="margin:8px 2px 0"><b>Saved</b> means the phone handed it over to be saved, so check you chose <b>${esc(folderPath())}</b>. <b>Audit Engine has it ✓</b> shows once you load a newer property list (it lists what came in).</p></div>`;
-  h += `<p class="small muted" style="margin:8px 2px">Saves to: <b>${esc(folderPath())}</b></p>
-    <div class="card"><div class="small muted">${PACK ? `Property list: ${PACK.properties.length} properties, made ${new Date(PACK.made).toLocaleDateString('en-NZ')}` : 'No property list yet. Load it to choose a property: Inspection pack.json in <b>' + esc('OneDrive > ' + (localStorage.getItem('ae.packFolder') || 'Phone Inspections (in the same folder as Audit Engine)').split(/[\\/]+/).filter(Boolean).join(' > ')) + '</b>.'}</div>
+    <p class="small muted" style="margin:8px 2px 0">The phone can't see which folder you picked, so a follow-up isn't confirmed until it shows <b>Audit Engine has it ✓</b>. That shows after you <b>Update properties</b> (Audit Engine's list says what came in). If it says <b>Not received yet</b>, tap it to see what to check.</p></div>`;
+  h += `<p class="small muted" style="margin:8px 2px">Save follow-ups in: <b>${esc(folderPath())}</b></p>
+    <div class="card"><div class="small muted">${PACK ? `Property list: ${PACK.properties.length} properties, made ${new Date(PACK.made).toLocaleDateString('en-NZ')}` : 'No property list yet. Load it to choose a property: Inspection pack.json in <b>' + esc('OneDrive > ' + (localStorage.getItem('ae.packFolder') || '… > Audit Engine > Input > Phone App').split(/[\\/]+/).filter(Boolean).join(' > ')) + '</b>.'}</div>
     ${INAPP ? '<button class="btn full" id="toHome">Update properties on Home</button>' : `<button class="btn full" id="load">${PACK ? 'Load a newer property list' : 'Load properties'}</button>`}</div>
     <p class="small muted" style="text-align:center">Follow-ups ${APPV} · part of Audit Engine</p>`;
   $('main').innerHTML = h;
@@ -210,7 +217,7 @@ async function keep(andSend) {
 
 // ---------- choose a property (optional) ----------
 function pickProperty() {
-  if (!PACK) { if (confirm(INAPP ? 'Your property list isn\u2019t loaded yet. Go to Home to update it?' : 'Load your property list first? (Inspection pack.json in OneDrive > ' + (localStorage.getItem('ae.packFolder') || 'Phone Inspections').split(/[\\/]+/).filter(Boolean).join(' > ') + ')')) { if (INAPP) goHome(); else $('packFile').click(); } return; }
+  if (!PACK) { if (confirm(INAPP ? 'Your property list isn\u2019t loaded yet. Go to Home to update it?' : 'Load your property list first? (Inspection pack.json in OneDrive > ' + (localStorage.getItem('ae.packFolder') || '… > Audit Engine > Input > Phone App').split(/[\\/]+/).filter(Boolean).join(' > ') + ')')) { if (INAPP) goHome(); else $('packFile').click(); } return; }
   const recent = JSON.parse(localStorage.getItem('fu.recent') || '[]');
   const props = PACK.properties.slice().sort((a, b) => { const ra = recent.indexOf(a.id), rb = recent.indexOf(b.id); return (ra < 0 ? 99 : ra) - (rb < 0 ? 99 : rb) || a.address.localeCompare(b.address); });
   const m = document.createElement('div'); m.className = 'modal';
@@ -240,6 +247,7 @@ async function openOne(f) {
     <div class="small muted">${f.address ? '🏠 ' + esc(f.address) + '<br>' : ''}Written ${whenTxt(f.created)} · ${f.due ? 'due ' + dmy(f.due) : 'no date'}</div>
     ${ph ? `<div class="thumbs">${ph}</div>` : ''}
     <p><span class="st ${c}">${w}</span></p>
+    ${c === 'miss' ? `<div class="miss-box"><b>Audit Engine's latest list (made ${esc(whenTxt(PACK.made))}) doesn't have it.</b> It was probably saved in the wrong folder, or OneDrive hasn't uploaded it yet. Check:<ol style="margin:6px 0 0;padding-left:20px"><li>Open the <b>Files</b> app &gt; <b>OneDrive</b> and look in <b>${esc(folderPath().replace(/^OneDrive > /, ''))}</b>.</li><li>Not there? Tap <b>Send it again</b> below and save it in that folder (not On My iPhone).</li><li>Is Audit Engine open on the computer? It only takes them in while it's open.</li></ol></div>` : c === 'sent' ? '<p class="small muted">Not confirmed yet: the phone can\u2019t see which folder you picked. Once Audit Engine has taken it in, <b>Update properties</b> and it shows <b>Audit Engine has it ✓</b>.</p>' : ''}
     ${c === 'got' ? '' : `<button class="btn primary full" id="o_send">${f.sentAt ? 'Send it again' : 'Send now'}</button>`}
     <button class="btn danger full" id="o_del">Delete from this phone</button><button class="btn full" id="o_close">Close</button></div>`;
   document.body.appendChild(m);

@@ -1,6 +1,6 @@
 {
- "version": "3.49",
- "notes": "3.49: the phone app's Home page has one Update properties box for every app (it shows how old the list is, and turns orange after 12 hours). Audit Engine now rewrites the properties file by itself about a minute after anything changes, so on the phone it's one tap and the file from Recents. Every place on the phone where you choose a folder shows the full OneDrive path. Follow-ups: 📅 Pick a date for any day from the phone's calendar.",
+ "version": "3.50",
+ "notes": "3.50: one folder for the phone app. The property list and everything the phone sends (inspections, follow-ups, Scan Man receipts) now go in Audit Engine > Input > Phone App, and Audit Engine sends each thing on to its place. Input and Output now live inside the Audit Engine folder; anything in the old Input folder, and anything still saved to the old Phone Inspections folder, is moved across safely (nothing is overwritten or deleted). On the phone, every place you save says exactly which folder to save in, and a follow-up that hasn't arrived says Not received yet, with what to check.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],

@@ -119,7 +119,7 @@ const OLD_H = 12; // older than this: say so, and open on Home
 function folders(p) { const f = p && p.phoneFolders; if (!f) return; if (f.fu) localStorage.setItem('fu.folder', f.fu); if (f.scan) localStorage.setItem('sm.folder', f.scan); if (f.inspect) localStorage.setItem('ae.packFolder', f.inspect); }
 function ago(h) { if (h < 1) return 'less than an hour ago'; if (h < 24) return Math.round(h) + ' hour' + (Math.round(h) === 1 ? '' : 's') + ' ago'; const d = Math.floor(h / 24); return d + ' day' + (d === 1 ? '' : 's') + ' ago'; }
 function propsCard() {
-  const where = 'OneDrive > ' + (localStorage.getItem('ae.packFolder') || 'Phone Inspections (in the same folder as Audit Engine)').split(/[\\/]+/).filter(Boolean).join(' > ');
+  const where = 'OneDrive > ' + (localStorage.getItem('ae.packFolder') || '… > Audit Engine > Input > Phone App').split(/[\\/]+/).filter(Boolean).join(' > ');
   const h = packHours(), old = h > OLD_H;
   return `<div class="card props${PACK && !old ? '' : ' old'}"><h3>Your properties</h3>
     <div>${PACK ? `<b>${PACK.properties.length} properties</b> · list made ${new Date(PACK.made).toLocaleString('en-NZ', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })} (${ago(h)})` : '<b>Not loaded yet.</b> Inspections and Follow-ups need it to choose a property.'}</div>
@@ -147,7 +147,7 @@ function drawHome() {
     <h2>Coming next</h2><div class="tiles">${SOON.map(([n, i, w]) => `<div class="tile soon"><img src="${i}" alt=""><span><b>${esc(n)}</b><span class="s">${esc(w)}</span></span></div>`).join('')}</div>
     <div class="card tip"><b>Switch any time.</b> Tap an app along the top to go to it. The others stay just as you left them, half-done inspections included.</div>
     <div class="card"><b>Deleting.</b> Swipe a follow-up, an inspection, a room or a feature to the left and tap the red button, like deleting on an iPhone. It only comes off this phone: anything already in OneDrive or Audit Engine stays. Tap <b>Undo</b> straight after if you didn't mean it.</div>
-    <div class="card"><b>Where things go.</b> Each app saves its work into OneDrive with <b>Save to Files</b> (iPhone) or <b>OneDrive</b> (Android), and Audit Engine on your computer takes it from there.${fu ? `<br>Follow-ups: <b>${esc(path(fu))}</b>` : ''}${sc ? `<br>Receipts: <b>${esc(path(sc))}</b>` : ''}<br>Inspections: <b>${esc(path(localStorage.getItem('ae.packFolder') || 'Phone Inspections (in the same folder as Audit Engine)'))}</b></div>
+    <div class="card"><b>Where things go.</b> Everything the apps send, and the property list, go in one folder: <b>${esc(path(localStorage.getItem('ae.packFolder') || fu || '… > Audit Engine > Input > Phone App'))}</b>. Save there with <b>Save to Files</b> (iPhone) or <b>OneDrive</b> (Android), and Audit Engine on your computer sends each thing on to its place.</div>
     <div class="card"><b>Moving over from the separate apps?</b> On an iPhone each app on the Home Screen keeps its own work, so this app can't see inspections or scans you started in the separate <b>Inspections</b> or <b>Scan Man</b> app. Finish and save anything in progress there first, then you can take those icons off your Home Screen (press and hold, Remove App). On the phone they still work as before.</div>
     <p class="small muted" style="text-align:center">Audit Engine phone app ${APPV} · Inspections, Scan Man and Follow-ups in one</p>`;
   $('home').querySelectorAll('.tile[data-a]').forEach(t => t.onclick = () => show(t.dataset.a));

@@ -1,5 +1,5 @@
 // Scan Man: works offline. Bump the version to update phones.
-const V = 'aescan-1.3';
+const V = 'aescan-1.4';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './logo.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('aescan-') && k !== V).map(k => caches.delete(k))))); self.clients.claim(); });
