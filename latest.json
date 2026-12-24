@@ -1,20 +1,20 @@
 {
-  "version": "3.90",
-  "notes": "Scan Man is now the only scanner app you need. Everywhere Audit Engine used to mention Genius Scan (the Receipts page, the invoices inbox, Settings, the help and the manual) now points to Scan Man on your phone. Receipts go to the Receipts page as before, and invoices and quotes go straight into the invoices inbox when you pick Tax invoice or Quote after the scan. Nothing else changes: a PDF saved into those folders by any other app still works.",
-  "exe": "Audit Engine.exe",
-  "mac": "Audit Engine Mac",
-  "revoked": [],
-  "coming": [
-    "3D Walkthrough, compatible with TradeMe",
-    "Phone app: the calendar (mark things done or move them on the phone), in the one Audit Engine phone app",
-    "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
-    "An Owner's Portal",
-    "A Tenant's Portal (Request maintenance, etc)",
-    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
-    "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
-    "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)",
-    "Workflow rules throughout Audit Engine: follow-ups grouped by property",
-    "An optional Send to Xero button: email a receipt or bill straight to the office's Xero inbox, for offices that run Xero themselves"
-  ],
-  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
+ "version": "3.91",
+ "notes": "Tidier: Unfinished and Housekeeping are now one page with two tabs at the top. Click a tab to swap; each tab keeps its own number, and the broom and the Today menu open the right tab. Also has everything in 3.90: Scan Man is now the only scanner app you need. Everywhere Audit Engine used to mention Genius Scan (the Receipts page, the invoices inbox, Settings, the help and the manual) now points to Scan Man on your phone. Receipts go to the Receipts page as before, and invoices and quotes go straight into the invoices inbox when you pick Tax invoice or Quote after the scan. Nothing else changes: a PDF saved into those folders by any other app still works.",
+ "exe": "Audit Engine.exe",
+ "mac": "Audit Engine Mac",
+ "revoked": [],
+ "coming": [
+  "3D Walkthrough, compatible with TradeMe",
+  "Phone app: the calendar (mark things done or move them on the phone), in the one Audit Engine phone app",
+  "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
+  "An Owner's Portal",
+  "A Tenant's Portal (Request maintenance, etc)",
+  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
+  "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
+  "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)",
+  "Workflow rules throughout Audit Engine: follow-ups grouped by property",
+  "An optional Send to Xero button: email a receipt or bill straight to the office's Xero inbox, for offices that run Xero themselves"
+ ],
+ "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
 }
