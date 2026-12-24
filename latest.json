@@ -1,6 +1,6 @@
 {
- "version": "4.10",
- "notes": "Undo. Ticked something by mistake? Click the curved arrow at the start of the toolbar, or press Ctrl+Z when you aren't typing in a box. Rest the mouse on it to see what it will undo, and right-click it to pick one of the last few. The message that pops up straight after a tick also has an Undo button. It covers ticks on lists and checklists, Looked over, Mark as checked, Not needed, Close off, Put off on an inspection, Mark done and +7 days on follow-ups, Diary ticks and Paid at month end. It only undoes what you did today on your own computer, and never if it has been changed since. Emails already sent can't be undone. The bar at the top of a page now says clearly what its button does: \"Whole job finished: tick it off\" ticks off the whole job on My to-do list, and \"Back to My to-do list, not finished yet\" leaves it as it is.",
+ "version": "4.11",
+ "notes": "Bonds: when a bond is saved as Paid: I'll find the day later, the deadline to lodge it is now estimated from the earliest day the money could have come in (the tenancy start, or the pet consent for a pet bond), so it is never later than the real deadline. The Bond records check says it's an estimate and could be sooner until you record the day.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
