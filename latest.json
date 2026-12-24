@@ -1,6 +1,6 @@
 {
- "version": "3.35",
- "notes": "3.35: Bank payment file (a trial beside Palace). Money book > Bank payment file… turns the month-end payments (bills to suppliers, each owner's payment, our fees) into one file to upload in Westpac One Business, instead of typing each payment. Every account number is checked for mistakes; a new or changed account must be checked by phone and ticked; a payment already in a file can't go in the next one; and you tick that Palace isn't paying the same things. Audit Engine never logs in to the bank: you upload, check and approve the file in Westpac. Another bank? Settings… on the page makes a list to type from. Help, manual and training updated.",
+ "version": "3.36",
+ "notes": "3.36: Bank reconciliation (trial beside Palace). Money book > Bank reconciliation… checks that the bank balance, the money book and the money held for everyone agree, and says in plain words what doesn't match and where to look (money still on its way, something in the bank not in the book, a bill recorded but not paid). Save it as a signed PDF each month end. Also: month-end sums leave out bills dated after pay day, record bills on the day they were paid, and can record our fees going to the business account; bank statement balances are read day by day. Practice in Training Mode.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
