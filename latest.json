@@ -1,6 +1,6 @@
 {
- "version": "3.84",
- "notes": "One list of your properties instead of two. The separate Properties page was the same list as Your portfolio on Home, so it has joined it: in Your portfolio click ☰ List for one line per property (status, owner, tenant and follow-ups) or ▦ Cards for the photos, and type in Find a property… to narrow it down. Your choice is remembered. Properties > All properties now opens Your portfolio.",
+ "version": "3.85",
+ "notes": "My to-do list (your own copy only) can now hold jobs that come back by themselves. Once ticked, a job marked with ↻ comes back unticked after an update that changes the help, for example refreshing the help file in your shared AI notebook. It says when you last did it. Also in this update (3.84): the Properties page is now the List view of Your portfolio. (3.83): the built-in help says how to use Audit Engine, without the inner workings.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
