@@ -1,6 +1,6 @@
 {
-  "version": "4.05",
-  "notes": "You can now see which tenants' details have been checked. On the Tenants page each household shows ✓ Checked with the date, Complete, not checked yet, or how many things are still to fix. Open a household to see what is missing, then click ✓ Mark as checked once you've read the details. Choose Show: Not checked yet to work down the ones left. The property's Tenancy section shows the same mark at the top. It is the same tick as Housekeeping, so you only tick it once. Only one button is dark blue at a time, on the next step: in the Tenancy section that is Fill in from the agreement first, then Check and confirm, then Tenants and contact details, then Mark as checked. After filling in, the page shows what is still missing.",
+  "version": "4.06",
+  "notes": "Adding a pet is quicker. In Pets, the Add a pet row asks only for the date each choice needs: none for a pet allowed in the tenancy agreement (Audit Engine takes it from the tenancy start or reads it from the agreement; if it can't, it asks for Agreement signed on with an Open the agreement button) and none for an assist dog. The button is now Save this pet, and Close warns you if a pet is filled in but not saved. The pet bond now shows in the Pets window (Pet bond line, with + Pet bond… or Change…) and on the tenancy's Pets line, and a pet that's already allowed has a Pet bond paid box, filled in when the agreement states one.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
