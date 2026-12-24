@@ -1,6 +1,6 @@
 {
-  "version": "3.97",
-  "notes": "One help box at a time. When you rest the mouse on a ? button, heading or icon, Windows' small grey tip no longer sits on top of Audit Engine's help box and hides its heading. Only the help box shows.",
+  "version": "3.98",
+  "notes": "Tidier Follow-ups page. When nothing is waiting from your phone, From your phone is one closed line at the bottom of the page. When something is waiting, a slim blue line at the top says how many, with Go to them, and the follow-ups sit below today's work so they don't push it down. Each property's group now has one Open property button instead of one on every follow-up.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
