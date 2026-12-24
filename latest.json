@@ -1,6 +1,6 @@
 {
- "version": "3.77",
- "notes": "New: a follow-up day whenever you ask someone for something. When you click Yes, I sent it after asking the owner about a pet, asking for what's missing from an application, asking the tenants about a viewing, asking the owner to choose the tenant, sending an agreement to sign, a bill for the owner, a rent review, a Healthy Homes certificate request or the ad, the same window has a Follow up day already filled in (never a weekend, and before any legal deadline). Leave it ticked and the reminder is on Follow-ups, the Diary and Do next. When their answer is recorded in Audit Engine, the follow-up ticks itself off. Asking by phone works the same way. Also has everything in 3.76.",
+ "version": "3.78",
+ "notes": "New: ask your own AI about Audit Engine. Help > AI help file downloads a help file to give the AI you already use (Google NotebookLM is the best free choice; ChatGPT, Claude and Gemini work too). Add it once, then ask in your own words and it answers step by step with the exact buttons to click. There's a full file and a lite file for free accounts with smaller limits. The AI says which version its file is for, so you can download a new one after each update. The file explains how to use Audit Engine, never how it's made, and asks people not to put tenants' or owners' details into an AI. A note on Home, the set-up and Training mode point new users to it. Also has everything in 3.77 (a follow-up day whenever you ask someone for something) and 3.76.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
