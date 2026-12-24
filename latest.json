@@ -1,6 +1,6 @@
 {
-  "version": "4.03",
-  "notes": "Occupants and vehicles now reads the tenancy agreement. Open the property's Tenancy section and click Occupants and vehicles…: under Most people and Most vehicles it shows what the agreement says (click Use to take the number), lists anyone living there and any vehicle in the agreement that isn't recorded yet (Add), and gives you Open the agreement when it can't be read or the number isn't there. If the agreement doesn't give a number, tick Not stated in the agreement: that's saved as your answer, so Housekeeping stops asking. Anything taken from the agreement shows blue until you click Confirm. Fill in from the agreement… lists them too.",
+  "version": "4.04",
+  "notes": "Fill in from the agreement is clearer about adding versus replacing. If the agreement's email or phone is already in the tenant's record, it shows as already there instead of different. If the record has a second email that belongs to another tenant in the agreement (for example a partner who signed too), you can tick to move it to them. If an email or phone really is different, choose Add (keep both) or Replace, and Replace says what it would remove. A new tenant from the agreement is added beside the existing tenants, never replacing them, and the window now says so. Pointing at the star beside a tenant's name now explains that it marks the main contact.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
