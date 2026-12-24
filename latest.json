@@ -1,6 +1,6 @@
 {
-  "version": "4.06",
-  "notes": "Adding a pet is quicker. In Pets, the Add a pet row asks only for the date each choice needs: none for a pet allowed in the tenancy agreement (Audit Engine takes it from the tenancy start or reads it from the agreement; if it can't, it asks for Agreement signed on with an Open the agreement button) and none for an assist dog. The button is now Save this pet, and Close warns you if a pet is filled in but not saved. The pet bond now shows in the Pets window (Pet bond line, with + Pet bond… or Change…) and on the tenancy's Pets line, and a pet that's already allowed has a Pet bond paid box, filled in when the agreement states one.",
+  "version": "4.07",
+  "notes": "Scanned tenancy agreements are read properly. Fill in from the agreement now matches each answer to its heading on two-column forms like TPS, so a tenant's typed phone, email, bond, other residents and pets come through from a scan. The whole agreement is read (not just the first pages), with the page number shown while it reads. Handwriting is never guessed: you see that strip of the page beside an empty box to type it in. When the agreement differs from your record and yours is right, choose Keep ours, checked and it won't ask again. Two nearly identical emails or phones are flagged as a probable typo (Replace or Keep ours, not Add).",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
