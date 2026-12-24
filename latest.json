@@ -1,6 +1,6 @@
 {
- "version": "3.94",
- "notes": "Follow-ups now puts today's work together property by property. At the top of Today > Follow-ups, every property with something due now (a follow-up due today or late, a work order or Work Task past its day, or a legal deadline within a week) has its own box with all of that property's jobs in one place, the most important property first. The first one is open and says Start here: finish it and the next one opens. Skip for now puts a property at the end of today's line. If the property also has red or blue checks, a line tells you how many, so you can fix them while you're on it. Follow-ups due later are listed below as before.",
+ "version": "3.95",
+ "notes": "A tidier look on the money pages. The big \"Trial beside Palace\" box at the top of the Money book, Month-end sums, Bank payment file, Owner statements and Bank reconciliation is now one small badge beside the page title: \"Trial: Palace is the real record\". Point at it for a short tip, or click it for the full explanation. Palace is still the real record: keep doing everything there as now.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
