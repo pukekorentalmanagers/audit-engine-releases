@@ -75,7 +75,7 @@ input[type=text]{width:100%;font-size:16px;padding:10px;border:1px solid var(--l
 // Scan Man (Audit Engine): scan receipts with the phone camera into a PDF and save it into the
 // Receipts folder in OneDrive (Share > Save to Files). Audit Engine on the computer reads it (OCR) and files it.
 // Works offline. Everything stays on the phone until you save it; nothing is sent anywhere else.
-const APPV = '1.1';
+const APPV = '1.2';
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let toastT;
@@ -106,6 +106,7 @@ let PAGES = [], URLS = [];
 // ---------- home ----------
 async function home() {
   try { PAGES = await pagesAll(); } catch (e) { PAGES = PAGES || []; }
+  try { if (parent !== window) parent.postMessage({ ae: 'badge', app: 'scan', n: PAGES.length ? 1 : 0 }, location.origin); } catch (e) {} // 1.2: shown on Scan Man's button in the one phone app
   URLS.forEach(u => URL.revokeObjectURL(u)); URLS = [];
   const saved = JSON.parse(localStorage.getItem('sm.saved') || '[]');
   const mode = opt('mode', 'clean');
@@ -263,7 +264,9 @@ async function camera() {
   const v = ov.querySelector('video'), oc = ov.querySelector('canvas.ov'), ox = oc.getContext('2d');
   v.srcObject = stream;
   let live = true, quad = null, still = 0, last = null, autoOn = auto, raf;
-  const close = () => { live = false; cancelAnimationFrame(raf); stream.getTracks().forEach(t => t.stop()); ov.remove(); };
+  const close = () => { live = false; cancelAnimationFrame(raf); stream.getTracks().forEach(t => t.stop()); ov.remove(); window.removeEventListener('message', hid); };
+  const hid = e => { if (e.data && e.data.ae === 'hidden') close(); }; // 1.2: inside the one phone app, switching away lets the camera go
+  window.addEventListener('message', hid);
   const tick = () => {
     if (!live) return;
     if (v.videoWidth) {

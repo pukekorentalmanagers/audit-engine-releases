@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Follow-ups</title>
+<style>
+:root{--ink:#14202b;--muted:#5b6b78;--line:#dfe5ea;--bg:#f4f6f8;--navy:#0A2F41;--blue:#326197;--red:#EA1B2B;--ok:#1f8a4c;--warn:#b26a00;--bad:#a3171f}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Arial,"Helvetica Neue",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:5;background:#fff;color:var(--navy);padding:calc(env(safe-area-inset-top) + 8px) 14px 8px;display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--red);box-shadow:0 1px 6px rgba(10,47,65,.08)}
+header .logo{height:36px;width:auto;display:block;flex:none}
+header h1{font-size:17px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header button.q{flex:none;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;border:0;font-weight:700;font-size:18px}
+main{padding:12px 12px calc(env(safe-area-inset-bottom) + 40px)}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.btn{display:inline-block;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:11px 14px;font-size:16px;text-decoration:none;margin:3px 0;cursor:pointer}
+.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}.btn.danger{color:var(--bad)}.btn.full{display:block;width:100%;text-align:center}
+.btn.big{font-size:18px;padding:15px 14px;font-weight:700}.btn:disabled{opacity:.45}
+.btn.link{border:0;background:none;color:var(--blue);padding:8px 2px;font-size:15px}
+.muted{color:var(--muted)}.small{font-size:13px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row .btn{flex:1;text-align:center}
+textarea,input{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+textarea#txt{min-height:96px;font-size:17px;resize:vertical}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:18px;padding:8px 12px;font-size:15px}
+.chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.prop{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 12px;font-size:16px}
+.prop span{flex:1}.prop .x{flex:none;color:var(--muted)}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.thumbs div{position:relative}.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
+.thumbs button{position:absolute;top:3px;right:3px;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:50%;width:26px;height:26px}
+h3{color:var(--navy);font-size:16px;margin:18px 2px 8px;display:flex;align-items:center;gap:8px}h3 span{flex:1}
+.item{display:flex;align-items:center;gap:10px;padding:10px 2px;border-top:1px solid var(--line)}.item:first-child{border-top:0}
+.item img{width:46px;height:46px;object-fit:cover;border-radius:8px;flex:none}
+.item .t{flex:1;min-width:0}.item .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.st{font-size:12px;border-radius:10px;padding:2px 8px;white-space:nowrap;flex:none}
+.st.wait{background:#fff6e5;color:var(--warn)}.st.sent{background:#eaf1fa;color:var(--blue)}.st.got{background:#e3f3ea;color:var(--ok)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 24px);background:#222;color:#fff;padding:10px 14px;border-radius:10px;z-index:60;max-width:92vw;font-size:14px;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(10,20,30,.5);z-index:40;display:flex;align-items:flex-end}
+.modal .box{background:#fff;width:100%;max-height:90vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 16px)}
+.modal h2{margin:0 0 8px;font-size:19px;color:var(--navy)}.modal ol{padding-left:20px}.modal li{margin:6px 0}
+.plist .item{cursor:pointer}
+.cam{position:fixed;inset:0;z-index:30;background:#000;display:flex;flex-direction:column;color:#fff}
+.cam video{flex:1;min-height:0;width:100%;object-fit:contain;background:#000}
+.cam .top{display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;font-size:15px}
+.cam .strip{display:flex;gap:6px;overflow-x:auto;padding:6px 10px;min-height:66px}
+.cam .strip img{height:54px;width:54px;object-fit:cover;border-radius:6px;flex:none;border:2px solid #fff}
+.cam .ctl{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px calc(env(safe-area-inset-bottom) + 14px)}
+.cam .ctl button{font:inherit}.cam .x{background:none;border:0;color:#fff;font-size:16px;padding:10px;min-width:90px;text-align:left}
+.cam .shut{width:74px;height:74px;border-radius:50%;background:#fff;border:5px solid #9aa5ad;flex:none}.cam .shut:active{background:#ddd}
+.cam .use{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 12px;font-size:15px;min-width:90px}.cam .use:disabled{background:#444;color:#999}
+.cam .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
+</style>
+</head>
+<body>
+<header><img class="logo" src="logo.png" alt="Pukeko Rental Managers"><h1>Follow-ups</h1><button class="q" id="helpBtn" aria-label="Help">?</button></header>
+<main id="main"></main>
+<input type="file" id="camera" accept="image/*" capture="environment" style="display:none">
+<input type="file" id="library" accept="image/*" multiple style="display:none">
+<input type="file" id="packFile" accept=".json,application/json" style="display:none">
+<script>
+'use strict';
+// Follow-ups (Audit Engine phone app, part of the one phone app since Audit Engine 3.41). Jot down something you need to
+// do the moment you think of it: a few words, a photo, or both. Each follow-up is saved as a small .zip
+// (followup.json + photos) into the Follow-ups folder in OneDrive (Share > Save to Files). Audit Engine on the
+// computer checks that folder by itself while it's open and adds each one to your follow-ups.
+// Works offline. Everything stays on this phone until you send it; nothing is sent anywhere else.
+const APPV = '1.0';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const toast = (m, ms) => { document.querySelectorAll('.toast').forEach(t => t.remove()); const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), ms || 3200); };
+const pad = n => String(n).padStart(2, '0');
+const isoDay = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const dmy = s => s ? s.slice(8, 10) + '.' + s.slice(5, 7) + '.' + s.slice(0, 4) : '';
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const whenTxt = iso => { const d = new Date(iso); return d.toLocaleDateString('en-NZ', { day: 'numeric', month: 'short' }) + ' ' + d.toLocaleTimeString('en-NZ', { hour: 'numeric', minute: '2-digit' }); };
+
+// The folder in OneDrive to save into: Audit Engine's link passes it (?folder=Documents/PUKEKO/Input/Follow-ups).
+(function () { const f = new URLSearchParams(location.search).get('folder'); if (f) { localStorage.setItem('fu.folder', f); history.replaceState(null, '', location.pathname); } })();
+const folder = () => localStorage.getItem('fu.folder') || 'Input/Follow-ups in your Audit Engine folder';
+const folderPath = () => 'OneDrive > ' + folder().split(/[\\/]+/).filter(Boolean).join(' > ');
+
+// ---------- storage (IndexedDB) ----------
+function openDB(name, up) { return new Promise((res, rej) => { const r = indexedDB.open(name, 1); r.onupgradeneeded = () => up(r.result); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+let dbp, inspDbp;
+const db = () => dbp || (dbp = openDB('aefollow', d => { d.createObjectStore('fu', { keyPath: 'id' }); d.createObjectStore('photo', { keyPath: 'id' }); }));
+// the Inspections app's store, for its property list (the inspection pack): opened with the same set-up as that app,
+// so it's never left without its tables
+const inspDb = () => inspDbp || (inspDbp = openDB('aeinspect', d => { d.createObjectStore('kv'); d.createObjectStore('insp', { keyPath: 'id' }); d.createObjectStore('photo', { keyPath: 'id' }); }));
+async function tx(dbf, store, mode, fn) { const d = await dbf(); return new Promise((res, rej) => { const t = d.transaction(store, mode); const out = fn(t.objectStore(store)); t.oncomplete = () => res(out instanceof IDBRequest ? out.result : out); t.onerror = () => rej(t.error); }); }
+const fuAll = () => tx(db, 'fu', 'readonly', s => s.getAll());
+const fuPut = f => tx(db, 'fu', 'readwrite', s => s.put(f));
+const fuDel = id => tx(db, 'fu', 'readwrite', s => s.delete(id));
+const photoGet = id => tx(db, 'photo', 'readonly', s => s.get(id));
+const photoPut = p => tx(db, 'photo', 'readwrite', s => s.put(p));
+const photoDel = id => tx(db, 'photo', 'readwrite', s => s.delete(id));
+const packGet = () => tx(inspDb, 'kv', 'readonly', s => s.get('pack')).catch(() => null);
+const packSet = p => tx(inspDb, 'kv', 'readwrite', s => s.put(p, 'pack'));
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+
+let PACK = null, DRAFT = null;
+const urls = [];
+const clearUrls = () => { while (urls.length) URL.revokeObjectURL(urls.pop()); };
+async function draftSave() { DRAFT.updated = new Date().toISOString(); await fuPut(DRAFT); }
+function newDraft() { return { id: uid(), draft: true, text: '', photos: [], propertyId: '', address: '', when: localStorage.getItem('fu.when') || 'today', created: new Date().toISOString() }; }
+function dueOf(when, from) { const d = new Date(from); if (when === 'none') return ''; if (when === 'tomorrow') d.setDate(d.getDate() + 1); if (when === 'week') d.setDate(d.getDate() + 7); return isoDay(d); }
+const WHEN = [['today', 'Today'], ['tomorrow', 'Tomorrow'], ['week', 'Next week'], ['none', 'No date']];
+const received = () => new Set((PACK && PACK.followupsReceived) || []);
+function status(f, got) { return got.has(f.id) ? ['got', 'Audit Engine has it ✓'] : f.sentAt ? ['sent', 'Saved ' + whenTxt(f.sentAt)] : ['wait', 'Waiting to send']; }
+function tell(n) { try { if (parent !== window) parent.postMessage({ ae: 'badge', app: 'followups', n }, location.origin); } catch (e) {} }
+
+// ---------- home: jot one down, then the lists ----------
+async function home() {
+  clearUrls();
+  PACK = await packGet();
+  const all = await fuAll();
+  DRAFT = all.find(f => f.draft) || newDraft();
+  const got = received();
+  // tidy: sent follow-ups that Audit Engine has had for 30 days leave the phone (with their photos)
+  for (const f of all) if (!f.draft && got.has(f.id) && f.sentAt && Date.now() - Date.parse(f.sentAt) > 30 * 864e5) { for (const p of f.photos) await photoDel(p.id); await fuDel(f.id); }
+  const list = (await fuAll()).filter(f => !f.draft).sort((a, b) => (b.created || '').localeCompare(a.created || ''));
+  const waiting = list.filter(f => !f.sentAt), sent = list.filter(f => f.sentAt);
+  tell(waiting.length);
+  let h = `<div class="card">
+    <textarea id="txt" placeholder="What do you need to follow up? e.g. Ring the owner about the fence">${esc(DRAFT.text)}</textarea>
+    <div class="row" style="margin-top:8px"><button class="btn" id="cam">📷 Photo</button><button class="btn" id="lib">🖼️ From photos</button></div>
+    <div class="thumbs" id="thumbs"></div>
+    <label>Property (you can leave this out)</label>
+    <button class="prop" id="prop"><span>${DRAFT.address ? '🏠 ' + esc(DRAFT.address) : '<span class="muted">No property</span>'}</span>${DRAFT.address ? '<b class="x" id="propX" aria-label="No property">✕</b>' : '<b class="x">›</b>'}</button>
+    <label>When to do it</label>
+    <div class="chips" id="when">${WHEN.map(([k, l]) => `<button class="chip ${DRAFT.when === k ? 'on' : ''}" data-w="${k}">${l}</button>`).join('')}</div>
+    <button class="btn primary full big" id="send" style="margin-top:14px">Send to Audit Engine</button>
+    <div style="text-align:center"><button class="btn link" id="later">Keep it on the phone and send later</button></div></div>`;
+  if (waiting.length) h += `<h3><span>Waiting to send (${waiting.length})</span></h3><div class="card">${(await rows(waiting, got)).join('')}<button class="btn primary full" id="sendAll" style="margin-top:8px">Send ${waiting.length === 1 ? 'it' : 'all ' + waiting.length} now</button></div>`;
+  if (sent.length) h += `<h3><span>Sent lately</span></h3><div class="card">${(await rows(sent.slice(0, 25), got)).join('')}
+    <p class="small muted" style="margin:8px 2px 0"><b>Saved</b> means the phone handed it over to be saved, so check you chose <b>${esc(folderPath())}</b>. <b>Audit Engine has it ✓</b> shows once you load a newer property list (it lists what came in).</p></div>`;
+  h += `<p class="small muted" style="margin:8px 2px">Saves to: <b>${esc(folderPath())}</b></p>
+    <div class="card"><div class="small muted">${PACK ? `Property list: ${PACK.properties.length} properties, made ${new Date(PACK.made).toLocaleDateString('en-NZ')}` : 'No property list yet. Load it to choose a property (the same list the Inspections app uses).'}</div>
+    <button class="btn full" id="load">${PACK ? 'Load a newer property list' : 'Load properties'}</button></div>
+    <p class="small muted" style="text-align:center">Follow-ups ${APPV} · part of Audit Engine</p>`;
+  $('main').innerHTML = h;
+  drawThumbs();
+  $('txt').oninput = () => { DRAFT.text = $('txt').value; clearTimeout(home.t); home.t = setTimeout(draftSave, 400); };
+  $('cam').onclick = multiCam;
+  $('lib').onclick = () => $('library').click();
+  $('prop').onclick = e => { if (e.target.id === 'propX') { DRAFT.propertyId = ''; DRAFT.address = ''; draftSave().then(home); } else pickProperty(); };
+  $('when').onclick = async e => { const w = e.target.dataset.w; if (!w) return; DRAFT.when = w; localStorage.setItem('fu.when', w); await draftSave(); $('when').querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.w === w)); };
+  $('send').onclick = () => keep(true);
+  $('later').onclick = () => keep(false);
+  if ($('sendAll')) $('sendAll').onclick = () => send(waiting);
+  $('load').onclick = () => $('packFile').click();
+  document.querySelectorAll('.item[data-id]').forEach(el => el.onclick = () => openOne(list.find(f => f.id === el.dataset.id)));
+}
+async function rows(fs, got) {
+  const out = [];
+  for (const f of fs) {
+    let img = '';
+    if (f.photos.length) { const p = await photoGet(f.photos[0].id); if (p) { const u = URL.createObjectURL(p.blob); urls.push(u); img = `<img src="${u}" alt="">`; } }
+    const [c, w] = status(f, got);
+    out.push(`<div class="item" data-id="${f.id}">${img}<div class="t"><b>${esc(f.text || (f.photos.length ? 'Photo' + (f.photos.length > 1 ? 's' : '') : 'Follow-up'))}</b><div class="small muted">${f.address ? esc(f.address) + ' · ' : ''}${f.due ? 'due ' + dmy(f.due) : 'no date'}${f.photos.length ? ' · ' + f.photos.length + ' photo' + (f.photos.length > 1 ? 's' : '') : ''}</div></div><span class="st ${c}">${w}</span></div>`);
+  }
+  return out;
+}
+async function drawThumbs() {
+  const el = $('thumbs'); if (!el) return;
+  let h = '';
+  for (let i = 0; i < DRAFT.photos.length; i++) { const p = await photoGet(DRAFT.photos[i].id); if (!p) continue; const u = URL.createObjectURL(p.blob); urls.push(u); h += `<div><img src="${u}" alt=""><button data-x="${i}" aria-label="Remove photo">×</button></div>`; }
+  el.innerHTML = h;
+  el.querySelectorAll('[data-x]').forEach(b => b.onclick = async () => { const ph = DRAFT.photos.splice(+b.dataset.x, 1)[0]; await photoDel(ph.id); await draftSave(); drawThumbs(); });
+}
+// keep the draft as a follow-up (it's safe on the phone from here), then send it unless "later"
+async function keep(andSend) {
+  DRAFT.text = $('txt').value.trim();
+  if (!DRAFT.text && !DRAFT.photos.length) { toast('Type a few words or take a photo first'); $('txt').focus(); return; }
+  if (!DRAFT.text && !DRAFT.address && DRAFT.photos.length && !andSend) {} // a photo on its own is enough
+  const f = Object.assign({}, DRAFT, { draft: false, created: new Date().toISOString() });
+  f.due = dueOf(f.when, f.created);
+  if (!f.lat) { const pos = await locate(); if (pos) { f.lat = pos.lat; f.lon = pos.lon; } }
+  f.by = localStorage.getItem('who') || (PACK && PACK.inspector) || '';
+  await fuPut(f);
+  DRAFT = newDraft(); await draftSave();
+  if (andSend) await send([f]); else { toast('Kept on the phone. It\u2019s under Waiting to send.'); home(); }
+}
+
+// ---------- choose a property (optional) ----------
+function pickProperty() {
+  if (!PACK) { if (confirm('Load your property list first? (the Inspection pack.json file in OneDrive > Phone Inspections)')) $('packFile').click(); return; }
+  const recent = JSON.parse(localStorage.getItem('fu.recent') || '[]');
+  const props = PACK.properties.slice().sort((a, b) => { const ra = recent.indexOf(a.id), rb = recent.indexOf(b.id); return (ra < 0 ? 99 : ra) - (rb < 0 ? 99 : rb) || a.address.localeCompare(b.address); });
+  const m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = `<div class="box"><h2>Which property?</h2><input id="pq" placeholder="Search address or tenant"><div class="plist" id="pl" style="margin-top:8px"></div><button class="btn full" id="pnone">No property</button><button class="btn full" id="pcan">Cancel</button></div>`;
+  document.body.appendChild(m);
+  const pick = async p => { DRAFT.propertyId = p ? p.id : ''; DRAFT.address = p ? p.address : ''; if (p) localStorage.setItem('fu.recent', JSON.stringify([p.id, ...recent.filter(x => x !== p.id)].slice(0, 8))); await draftSave(); m.remove(); home(); };
+  const draw = () => { const q = $('pq').value.toLowerCase();
+    $('pl').innerHTML = props.filter(p => !q || p.address.toLowerCase().includes(q) || (p.tenants || '').toLowerCase().includes(q)).slice(0, 60)
+      .map(p => `<div class="item" data-id="${esc(p.id)}"><div class="t"><b>${esc(p.address)}</b><div class="small muted">${esc(p.tenants || p.status || '')}</div></div><span>›</span></div>`).join('') || '<p class="muted">No match.</p>';
+    $('pl').querySelectorAll('.item').forEach(el => el.onclick = () => pick(props.find(p => p.id === el.dataset.id))); };
+  $('pq').oninput = draw; draw();
+  $('pnone').onclick = () => pick(null); $('pcan').onclick = () => m.remove();
+}
+$('packFile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try { const p = JSON.parse(await f.text()); if (!p.properties) throw new Error('That isn\u2019t the property list (Inspection pack.json)'); await packSet(p); toast(`Loaded ${p.properties.length} properties`); home(); }
+  catch (err) { toast('Couldn\u2019t read that file: ' + err.message); }
+};
+
+// ---------- one follow-up ----------
+async function openOne(f) {
+  const got = received(), [c, w] = status(f, got);
+  let ph = '';
+  for (const p of f.photos) { const x = await photoGet(p.id); if (x) { const u = URL.createObjectURL(x.blob); urls.push(u); ph += `<div><img src="${u}" alt=""></div>`; } }
+  const m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = `<div class="box"><h2>Follow-up</h2><p style="white-space:pre-wrap;margin:0 0 6px">${esc(f.text) || '<span class="muted">(photo only)</span>'}</p>
+    <div class="small muted">${f.address ? '🏠 ' + esc(f.address) + '<br>' : ''}Written ${whenTxt(f.created)} · ${f.due ? 'due ' + dmy(f.due) : 'no date'}</div>
+    ${ph ? `<div class="thumbs">${ph}</div>` : ''}
+    <p><span class="st ${c}">${w}</span></p>
+    ${c === 'got' ? '' : `<button class="btn primary full" id="o_send">${f.sentAt ? 'Send it again' : 'Send now'}</button>`}
+    <button class="btn danger full" id="o_del">Delete from this phone</button><button class="btn full" id="o_close">Close</button></div>`;
+  document.body.appendChild(m);
+  if ($('o_send')) $('o_send').onclick = () => { m.remove(); send([f]); };
+  $('o_close').onclick = () => m.remove();
+  $('o_del').onclick = async () => {
+    if (!confirm(c === 'got' ? 'Delete it from this phone? Audit Engine already has it.' : 'Delete it from this phone? Audit Engine may not have it yet.')) return;
+    for (const p of f.photos) await photoDel(p.id); await fuDel(f.id); m.remove(); home();
+  };
+}
+
+// ---------- send: one .zip each, all handed over at once ----------
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u8) { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function makeZip(files) { // [{name, data: Uint8Array}] stored, no compression (same as the Inspections app)
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  for (const f of files) {
+    const nm = enc.encode(f.name), crc = crc32(f.data), sz = f.data.length;
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+    h.setUint32(14, crc, true); h.setUint32(18, sz, true); h.setUint32(22, sz, true); h.setUint16(26, nm.length, true);
+    parts.push(h.buffer, nm, f.data);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true);
+    c.setUint32(16, crc, true); c.setUint32(20, sz, true); c.setUint32(24, sz, true); c.setUint16(28, nm.length, true); c.setUint32(42, off, true);
+    central.push(c.buffer, nm);
+    off += 30 + nm.length + sz;
+  }
+  const csize = central.reduce((a, b) => a + b.byteLength, 0);
+  const e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, csize, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...central, e.buffer], { type: 'application/zip' });
+}
+function fileName(f) {
+  const d = new Date(f.created), stamp = `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())} ${pad(d.getHours())}.${pad(d.getMinutes())}.${pad(d.getSeconds())}`;
+  const words = (f.text || (f.photos.length ? 'Photo' : '')).replace(/\s+/g, ' ').replace(/[\\/:*?"<>|.]/g, '-').trim().slice(0, 40).trim();
+  return `Follow-up - ${stamp}${words ? ' - ' + words : ''}.zip`;
+}
+async function zipOf(f) {
+  const files = [], out = { v: 1, app: 'Follow-ups ' + APPV, id: f.id, text: f.text, created: f.created, due: f.due || '', propertyId: f.propertyId || '', address: f.address || '', by: f.by || '', lat: f.lat || 0, lon: f.lon || 0, photos: [] };
+  let n = 0;
+  for (const p of f.photos) { const x = await photoGet(p.id); if (!x) continue; const name = `p${String(++n).padStart(3, '0')}.jpg`; files.push({ name, data: new Uint8Array(await x.blob.arrayBuffer()) }); out.photos.push({ file: name, time: p.time }); }
+  files.unshift({ name: 'followup.json', data: new TextEncoder().encode(JSON.stringify(out, null, 1)) });
+  return new File([makeZip(files)], fileName(f), { type: 'application/zip' });
+}
+async function send(fs) {
+  if (!fs.length) return;
+  const files = [];
+  for (const f of fs) files.push(await zipOf(f));
+  let ok = false, how = 'share';
+  if (navigator.canShare && navigator.canShare({ files })) {
+    try { await navigator.share({ files }); ok = true; } /* files only: with a title, iOS 'Save to Files' saves the title as text.txt */
+    catch (e) { if (e.name === 'AbortError') { toast('Not sent. It\u2019s kept under Waiting to send.'); home(); return; } }
+  }
+  if (!ok) { how = 'download'; for (const file of files) { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); } ok = true; }
+  const at = new Date().toISOString();
+  for (const f of fs) { f.sentAt = at; f.sentHow = how; await fuPut(f); }
+  toast(how === 'download' ? 'Downloaded: move ' + (fs.length > 1 ? 'them' : 'it') + ' to ' + folderPath() : 'Saved. If you chose Save to Files, check it went to ' + folderPath(), 5000);
+  home();
+}
+
+// ---------- photos (same as the Inspections app: several in a row) ----------
+let lastPos = null;
+function locate() { return new Promise(res => { if (!navigator.geolocation) return res(null); navigator.geolocation.getCurrentPosition(p => { lastPos = { lat: p.coords.latitude, lon: p.coords.longitude }; res(lastPos); }, () => res(lastPos), { enableHighAccuracy: false, timeout: 4000, maximumAge: 300000 }); }); }
+async function shrink(file) {
+  const bmp = await createImageBitmap(file).catch(() => null);
+  let src = bmp;
+  if (!bmp) { const img = new Image(); img.src = URL.createObjectURL(file); await img.decode(); src = img; }
+  const w = src.width, h = src.height, s = Math.min(1, ((PACK && PACK.photoMax) || 1920) / Math.max(w, h));
+  const c = document.createElement('canvas'); c.width = Math.round(w * s); c.height = Math.round(h * s);
+  c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+  return new Promise(res => c.toBlob(res, 'image/jpeg', ((PACK && PACK.photoQ) || 82) / 100));
+}
+async function addPhotos(files) {
+  for (const f of files) { const blob = await shrink(f); const id = uid(); await photoPut({ id, blob }); DRAFT.photos.push({ id, time: new Date(f.lastModified && Date.now() - f.lastModified > 120000 ? f.lastModified : Date.now()).toISOString() }); }
+  await draftSave(); drawThumbs();
+}
+async function multiCam() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $('camera').click(); return; }
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 4032 }, height: { ideal: 3024 } } }); }
+  catch (e) { $('camera').click(); return; }
+  const shots = [], thumbs = [];
+  const ov = document.createElement('div'); ov.className = 'cam';
+  ov.innerHTML = `<div class="top"><span>Follow-up</span><span id="camN">Tap the white button for each photo</span></div><video playsinline autoplay muted></video><div class="flash"></div><div class="strip" id="camStrip"></div><div class="ctl"><button class="x" id="camX">Cancel</button><button class="shut" id="camS" aria-label="Take photo"></button><button class="use" id="camU" disabled>Use photos</button></div>`;
+  document.body.appendChild(ov);
+  const v = ov.querySelector('video'); v.srcObject = stream;
+  const close = () => { stream.getTracks().forEach(t => t.stop()); thumbs.forEach(u => URL.revokeObjectURL(u)); ov.remove(); window.removeEventListener('message', hid); };
+  const hid = e => { if (e.data && e.data.ae === 'hidden') close(); }; // the one phone app switched to another app: let the camera go
+  window.addEventListener('message', hid);
+  const count = () => { const n = shots.length; $('camN').textContent = n ? n + ' photo' + (n > 1 ? 's' : '') + ' taken' : 'Tap the white button for each photo'; $('camU').disabled = !n; $('camU').textContent = n ? 'Use ' + (n > 1 ? 'these ' + n : 'this photo') : 'Use photos'; };
+  $('camS').onclick = () => {
+    if (!v.videoWidth) return;
+    const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0);
+    const fl = ov.querySelector('.flash'); fl.style.transition = 'none'; fl.style.opacity = '.8'; requestAnimationFrame(() => { fl.style.transition = 'opacity .25s'; fl.style.opacity = '0'; });
+    if (navigator.vibrate) navigator.vibrate(30);
+    const t = Date.now();
+    c.toBlob(b => { if (!b) return; shots.push(new File([b], 'photo-' + t + '.jpg', { type: 'image/jpeg', lastModified: t })); const u = URL.createObjectURL(b); thumbs.push(u); const im = document.createElement('img'); im.src = u; $('camStrip').appendChild(im); im.scrollIntoView({ inline: 'end' }); count(); }, 'image/jpeg', 0.92);
+  };
+  $('camX').onclick = () => { if (shots.length && !confirm('Throw away the ' + shots.length + ' photo(s) you just took?')) return; close(); };
+  $('camU').onclick = async () => { const f = shots.slice(); close(); if (f.length) await addPhotos(f); };
+}
+$('camera').onchange = e => { const f = [...e.target.files]; e.target.value = ''; if (f.length) addPhotos(f); };
+$('library').onchange = e => { const f = [...e.target.files]; e.target.value = ''; if (f.length) addPhotos(f); };
+
+// ---------- help ----------
+$('helpBtn').onclick = () => {
+  const m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = `<div class="box"><h2>Follow-ups</h2>
+  <p>Jot down anything you need to do the moment you think of it: a few words, a photo, or both. Audit Engine on your computer picks it up by itself and adds it to your follow-ups.</p>
+  <ol><li>Type a few words, or tap <b>📷 Photo</b> (a photo on its own is fine).</li>
+  <li>Choose the property if it's about one (you can leave it out and choose it on the computer).</li>
+  <li>Choose when to do it (<b>Today</b> unless you change it), then tap <b>Send to Audit Engine</b>.</li>
+  <li>The first time: on an <b>iPhone</b> choose <b>Save to Files</b> &gt; <b>OneDrive</b> &gt; <b>${esc(folder().split(/[\\/]+/).filter(Boolean).join(' > '))}</b> and tap <b>Save</b> (it remembers the folder next time). On <b>Android</b> choose <b>OneDrive</b>, then that folder.</li></ol>
+  <p class="small"><b>What the labels mean:</b> <b>Waiting to send</b>: still only on this phone. <b>Saved</b>: the phone handed it over to be saved (the app can't see inside OneDrive, so it can't promise it arrived). <b>Audit Engine has it ✓</b>: Audit Engine says it came in (shown after you load a newer property list).</p>
+  <p class="small">No signal? Send it anyway: OneDrive uploads it when you're back in signal. Or tap <b>Keep it on the phone and send later</b>, then <b>Send all</b>.</p>
+  <button class="btn primary full" id="hx">Got it</button></div>`;
+  document.body.appendChild(m); $('hx').onclick = () => m.remove();
+};
+
+if (parent === window && 'serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {});
+home();
+</script>
+</body>
+</html>
