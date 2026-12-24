@@ -1,6 +1,6 @@
 {
- "version": "3.79",
- "notes": "New name and new icons. The snip tool in the toolbar is now called Listing snip, with a new icon: a yellow square with a house and scissors. It's for your daily Trade Me listings, and everything you snip goes straight into New Listings. The Work orders icon is now a job sheet with a spanner (instead of the hard hat), so it can't be mixed up with the Inspections clipboard. The phone app's Work orders button has the same new picture. Also in this update: 3.77 (a follow-up day whenever you ask someone for something) and 3.78 (the AI help file).",
+ "version": "3.80",
+ "notes": "A tidier Home. Home now shows only the top level: your shortcuts beside the greeting, Do next (the one most important job), At a glance (one box for each menu, with what's waiting there: click any line to open that list) and Your portfolio. The full lists that used to be on Home (work orders, Work Tasks, rent reviews, fixed terms, compliance jobs to sign off, late rent) each have their own page in their menu, with all their buttons. Click ⚙ Shortcuts to choose the buttons beside your greeting; everything else is in the menus along the top.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
