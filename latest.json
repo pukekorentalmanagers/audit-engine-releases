@@ -1,6 +1,6 @@
 {
- "version": "3.61",
- "notes": "Housekeeping: a new broom in the toolbar (also Today > Housekeeping). It is a to-do list of loose ends worked out from your own records, in the order to work through them: your office details, each tenancy and owner to look over once a year (names that look wrong, missing emails, phones and addresses for service, and more), property details, then everything that is turning a property red and every blue check not yet seen. Click the blue words to go to the exact spot; each line goes by itself once it is fixed. Tick Looked over when a tenancy or owner is right. Show it property by property to fix one property at a time. Practise it in training mode.",
+ "version": "3.62",
+ "notes": "Scan Man scans any document now, not just receipts. After scanning, choose what it is from the list (receipt, tax invoice, quote, management agreement, tenancy agreement, Healthy Homes, meth test, insurance, letters... or Other) and check the details it read from the page, then save. Audit Engine sends it to the right place: receipts and invoices arrive filled in, documents for a property are filed into its folder by themselves, and Other waits on the filing cabinet's blue top drawer. New Scan Man icon. Also fixed: the Receipts page showed nothing to process.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],

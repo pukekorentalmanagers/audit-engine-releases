@@ -26,7 +26,13 @@ main{padding:12px 12px calc(env(safe-area-inset-bottom) + 30px)}
 .muted{color:var(--muted)}.small{font-size:13px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .grow{flex:1}
-input[type=text]{width:100%;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:8px}
+input[type=text],input[type=date],select,textarea{width:100%;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-family:inherit}
+input[type=date]{min-height:44px}
+.lbl{display:block;font-size:13px;color:var(--muted);margin:10px 2px 4px}
+#det .lbl[for=ty]{font-size:16px;color:var(--navy);margin-top:0}
+.miss{border-color:var(--red) !important;background:#fff4f4 !important}
+.chk{display:flex;gap:8px;align-items:center;font-size:15px;margin:6px 2px}
+.chk input{width:20px;height:20px}
 .seg{display:flex;border:1px solid var(--navy);border-radius:9px;overflow:hidden}
 .seg button{flex:1;border:0;background:#fff;color:var(--navy);padding:9px 4px;font-size:14px}
 .seg button.on{background:var(--navy);color:#fff}
@@ -70,12 +76,14 @@ input[type=text]{width:100%;font-size:16px;padding:10px;border:1px solid var(--l
 <main id="main"></main>
 <div class="toast" id="toast"></div>
 <input type="file" id="pick" accept="image/*" hidden>
+<input type="file" id="packFile" accept=".json,application/json" hidden>
 <script>
 'use strict';
-// Scan Man (Audit Engine): scan receipts with the phone camera into a PDF and save it into the
-// Receipts folder in OneDrive (Share > Save to Files). Audit Engine on the computer reads it (OCR) and files it.
+// Scan Man (Audit Engine): scan any document with the phone camera into a PDF, say what it is and check its
+// details (2.0: read on the phone with Tesseract, in ocr/), and save it into the Phone App folder in OneDrive
+// (Share > Save to Files). The details travel inside the PDF (/AEScan), so Audit Engine knows where it goes.
 // Works offline. Everything stays on the phone until you save it; nothing is sent anywhere else.
-const APPV = '1.4';
+const APPV = '2.0';
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let toastT;
@@ -103,42 +111,277 @@ const pageDel = id => store('readwrite', s => s.delete(id));
 const pagesClear = () => store('readwrite', s => s.clear());
 let PAGES = [], URLS = [];
 
+// ---------- 2.0 (Liam): what it is, and its details, checked before saving ----------
+// The list of documents, in the same order as Audit Engine's (scanman.go scanTypes), Other last.
+// f: the details asked for (in order); req: the ones that must be filled in; L: this type's own labels.
+const TYPES = [
+  { k: 'receipt', l: 'Receipt (business expense)', f: ['supplier', 'date', 'amount', 'gst', 'gstNo', 'category', 'paidBy', 'prop', 'job', 'notes'], req: ['supplier', 'date', 'amount', 'category'],
+    L: { supplier: 'Store', prop: 'For a property job? Choose the property (or leave it)', notes: 'Notes (a meal: who with and why)' }, go: 'Receipts page on the computer (business receipts), all filled in' },
+  { k: 'invoice', l: 'Tax invoice or bill', f: ['supplier', 'number', 'date', 'amount', 'gst', 'prop', 'job', 'notes'], req: ['supplier', 'date', 'amount'],
+    L: { supplier: 'Supplier', number: 'Invoice number' }, go: 'Invoices and receipts inbox, filled in, matched to the property and job' },
+  { k: 'quote', l: 'Quote', f: ['supplier', 'number', 'date', 'amount', 'prop', 'job', 'notes'], req: ['supplier', 'amount', 'prop'],
+    L: { supplier: 'Supplier', number: 'Quote number', amount: 'Quote total incl GST ($)' }, go: 'Invoices and receipts inbox, saved on the job' },
+  { k: 'mgmt', l: 'Management agreement', f: ['prop', 'people', 'date', 'options', 'notes'], req: ['prop'],
+    L: { people: 'Owner name(s)', date: 'Date signed' }, go: 'the property\u2019s Management Agreement folder' },
+  { k: 'tenancy', l: 'Tenancy agreement', f: ['prop', 'people', 'term', 'ends', 'date', 'notes'], req: ['prop', 'term'],
+    L: { people: 'Tenant name(s)', ends: 'Fixed term ends', date: 'Date signed' }, go: 'the property\u2019s Tenancy Agreement folder' },
+  { k: 'variation', l: 'Tenancy renewal or variation', f: ['prop', 'people', 'date', 'notes'], req: ['prop'],
+    L: { people: 'Tenant name(s)', date: 'Date signed', notes: 'What changed' }, go: 'the property\u2019s Tenancy Agreement folder' },
+  { k: 'application', l: 'Tenancy application (paper)', f: ['prop', 'people', 'date', 'notes'], req: ['prop', 'people'],
+    L: { prop: 'Property they applied for', people: 'Applicant name(s)', date: 'Date of the application' }, go: 'the property\u2019s Tenant Selection folder' },
+  { k: 'bond', l: 'Bond lodgement or bond receipt', f: ['prop', 'people', 'amount', 'number', 'date', 'notes'], req: ['prop'],
+    L: { people: 'Tenant name(s)', amount: 'Bond amount ($)', number: 'Bond number', date: 'Date lodged' }, go: 'the property\u2019s Bond folder' },
+  { k: 'ingoing', l: 'Ingoing inspection report', f: ['prop', 'date', 'notes'], req: ['prop', 'date'], L: { date: 'Date of the inspection' }, go: 'the property\u2019s Ingoing Inspection folder' },
+  { k: 'inspections', l: 'Routine inspection report', f: ['prop', 'date', 'notes'], req: ['prop', 'date'], L: { date: 'Date of the inspection' }, go: 'the property\u2019s Rental Inspections folder' },
+  { k: 'hh', l: 'Healthy Homes report or certificate', f: ['prop', 'supplier', 'date', 'result', 'notes'], req: ['prop', 'date', 'result'],
+    L: { supplier: 'Assessor', date: 'Date it was issued' }, go: 'the property\u2019s Compliance folder (the Healthy Homes check reads it)' },
+  { k: 'meth', l: 'Meth test result', f: ['prop', 'supplier', 'date', 'result', 'notes'], req: ['prop', 'date', 'result'],
+    L: { supplier: 'Tester or lab', date: 'Date of the test' }, go: 'the property\u2019s Meth Test folder (the Meth Test check reads it)' },
+  { k: 'insurance', l: 'Insurance certificate or policy', f: ['prop', 'supplier', 'ends', 'result', 'notes'], req: ['prop', 'ends'],
+    L: { supplier: 'Insurer', ends: 'Insured until (expiry date)', result: 'Is the cover right?' }, go: 'the property\u2019s Insurance folder (the Insurance check reads it)' },
+  { k: 'smoke', l: 'Smoke alarm check or certificate', f: ['prop', 'supplier', 'date', 'notes'], req: ['prop', 'date'],
+    L: { supplier: 'Who checked them', date: 'Date checked' }, go: 'the property\u2019s Compliance folder' },
+  { k: 'notice', l: 'Notice or letter from a tenant', f: ['prop', 'people', 'date', 'notes'], req: ['prop'],
+    L: { people: 'Tenant name(s)', date: 'Date on it', notes: 'What it\u2019s about' }, go: 'the property\u2019s Notices folder' },
+  { k: 'letter', l: 'Letter or other correspondence', f: ['prop', 'supplier', 'date', 'notes'], req: ['supplier'],
+    L: { supplier: 'Who it\u2019s from', notes: 'What it\u2019s about' }, go: 'the property\u2019s Communication folder' },
+  { k: 'other', l: 'Other', f: ['what', 'prop', 'supplier', 'date', 'notes'], req: ['what'],
+    L: { supplier: 'Who it\u2019s from' }, go: 'the filing cabinet on the computer, to choose the folder' },
+];
+const typeOf = k => TYPES.find(t => t.k === k);
+// business receipts: what it was for (the same keys as Audit Engine's receiptCats)
+const CATS = [['meal', 'Business meal (with a client, owner or contact)'], ['travelmeal', 'Meal while travelling away for work'], ['staff', 'Staff food, drinks or work function'], ['gift', 'Gift for a client or owner (food or drink)'],
+  ['fuel', 'Fuel for the car'], ['parking', 'Parking and tolls'], ['vehicle', 'Car repairs, servicing, WOF and rego'], ['travel', 'Travel and accommodation (flights, taxi, hotel)'], ['office', 'Office supplies, stationery, tea and coffee'],
+  ['phone', 'Phone and internet'], ['computer', 'Computer, software and subscriptions'], ['tools', 'Tools and equipment'], ['advertising', 'Advertising, marketing and branded gifts'], ['training', 'Training, courses, memberships and licences'],
+  ['postage', 'Postage and courier'], ['cleaning', 'Cleaning and supplies for the office'], ['other', 'Other business expense'], ['personal', 'Personal (not claimable)']];
+const LABELS = { supplier: 'Who it\u2019s from', number: 'Number on it', date: 'Date on it', amount: 'Total including GST ($)', gst: 'GST ($)', gstNo: 'GST number', category: 'What was it for?', paidBy: 'Paid with',
+  prop: 'Property', job: 'Work order or Work Task number (WO- or WT-), if it\u2019s for a job', people: 'Names on it', result: 'Result', term: 'Fixed term or periodic?', ends: 'End date', options: 'What the owner chose', what: 'What is it? (a few words, goes in the name)', notes: 'Notes' };
+const label = (t, f) => (t && t.L && t.L[f]) || LABELS[f];
+
+// the draft: what's been chosen and typed (kept on the phone with the pages until saved)
+function draftGet() { try { return JSON.parse(localStorage.getItem('sm.draft') || '{}'); } catch (e) { return {}; } }
+function draftSet(d) { localStorage.setItem('sm.draft', JSON.stringify(d)); }
+function draftClear() { localStorage.removeItem('sm.draft'); setOpt('note', ''); }
+
+// the property list Audit Engine makes for the phone (the Inspections app's, on the same phone)
+let PACK = null;
+const inspDbOpen = () => new Promise((ok, no) => { const r = indexedDB.open('aeinspect', 1); r.onupgradeneeded = () => { const d = r.result; d.createObjectStore('kv'); d.createObjectStore('insp', { keyPath: 'id' }); d.createObjectStore('photo', { keyPath: 'id' }); }; r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+async function packLoad() {
+  try { const d = await inspDbOpen(); PACK = await new Promise(ok => { const t = d.transaction('kv', 'readonly').objectStore('kv').get('pack'); t.onsuccess = () => ok(t.result || null); t.onerror = () => ok(null); }); d.close(); } catch (e) { PACK = null; }
+  if (PACK && PACK.phoneFolders && PACK.phoneFolders.scan) localStorage.setItem('sm.folder', PACK.phoneFolders.scan);
+  return PACK;
+}
+async function packSave(p) { const d = await inspDbOpen(); await new Promise((ok, no) => { const t = d.transaction('kv', 'readwrite'); t.objectStore('kv').put(p, 'pack'); t.oncomplete = ok; t.onerror = () => no(t.error); }); d.close(); PACK = p; }
+const props = () => ((PACK && PACK.properties) || []).slice().sort((a, b) => (a.address || '').localeCompare(b.address || ''));
+
+// ---------- reading the words (on the phone: nothing is sent anywhere) ----------
+let OCRW = null, OCRBUSY = false, OCRSTATE = '';
+function loadScript(src) { return new Promise((ok, no) => { if (window.Tesseract) return ok(); const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('no signal')); document.head.appendChild(s); }); }
+async function ocrWorker() {
+  if (OCRW) return OCRW;
+  await loadScript('ocr/tesseract.min.js');
+  const base = new URL('ocr/', location.href).href;
+  OCRW = await Tesseract.createWorker('eng', 1, { workerPath: base + 'worker.min.js', corePath: base, langPath: base, gzip: true, workerBlobURL: false });
+  return OCRW;
+}
+async function ocrImage(blob) { // a smaller copy reads faster and just as well
+  const bm = await createImageBitmap(blob); const k = Math.min(1, 1800 / Math.max(bm.width, bm.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k); c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
+  return c;
+}
+// reads every page that hasn't been read yet, then fills in the details (only the ones not typed by the person)
+async function readPages() {
+  if (OCRBUSY) return; const todo = PAGES.filter(p => p.text == null); if (!todo.length) { prefill(); return; }
+  OCRBUSY = true; OCRSTATE = 'reading'; showReading();
+  try {
+    const w = await ocrWorker();
+    for (const p of todo) { const r = await w.recognize(await ocrImage(p.blob)); p.text = (r && r.data && r.data.text) || ''; await pagePut(p); }
+    OCRSTATE = 'done';
+  } catch (e) { OCRSTATE = navigator.onLine === false ? 'offline' : 'failed'; }
+  OCRBUSY = false; prefill(); showReading();
+}
+function showReading() {
+  const el = $('reading'); if (!el) return;
+  el.innerHTML = OCRSTATE === 'reading' ? '🔎 Reading the words to fill in the details… (the first time takes a little longer)'
+    : OCRSTATE === 'done' ? '✓ Filled in what could be read from the scan. <b>Check each one</b> and fix anything that\u2019s wrong.'
+    : OCRSTATE === 'offline' ? 'No signal, so the details couldn\u2019t be read this time. Type them in.'
+    : OCRSTATE === 'failed' ? 'The words couldn\u2019t be read this time. Type the details in.' : '';
+}
+
+// ---------- what the words say ----------
+const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12 };
+function ymd(y, m, d) { y = +y; if (y < 100) y += 2000; m = +m; d = +d; if (!(y > 1990 && y < 2100 && m >= 1 && m <= 12 && d >= 1 && d <= 31)) return ''; return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`; }
+function datesIn(t) { // [ {at, d} ] NZ order: day first
+  const out = [];
+  for (const m of t.matchAll(/\b(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4}|\d{2})\b/g)) { const d = ymd(m[3], m[2], m[1]); if (d) out.push({ at: m.index, d }); }
+  for (const m of t.matchAll(/\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec)[a-z]*\.?,?\s+(\d{4})\b/gi)) { const d = ymd(m[3], MON[m[2].toLowerCase()], m[1]); if (d) out.push({ at: m.index, d }); }
+  for (const m of t.matchAll(/\b(\d{4})-(\d{2})-(\d{2})\b/g)) { const d = ymd(m[1], m[2], m[3]); if (d) out.push({ at: m.index, d }); }
+  return out.sort((a, b) => a.at - b.at);
+}
+function dateAfter(t, re) { const m = re.exec(t); if (!m) return ''; const ds = datesIn(t.slice(m.index, m.index + 90)); return ds.length ? ds[0].d : ''; }
+const money = s => +String(s).replace(/[,\s$]/g, '') || 0;
+function amountsAfter(t, re) { const out = []; for (const m of t.matchAll(re)) { const x = /\$?\s?(\d{1,3}(?:,\d{3})+|\d{1,7})\.(\d{2})\b/.exec(t.slice(m.index + m[0].length, m.index + m[0].length + 40)); if (x) out.push(money(x[1] + '.' + x[2])); } return out; }
+function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+function guessType(t) {
+  const h = t.slice(0, 700);
+  const rules = [['mgmt', /management\s+agreement|agency\s+agreement|authority\s+to\s+manage|property\s+management\s+agreement/i], ['variation', /variation|renewal\s+of\s+(the\s+)?tenancy|tenancy\s+renewal/i],
+    ['tenancy', /residential\s+tenancy\s+agreement|tenancy\s+agreement/i], ['application', /tenancy\s+application|application\s+(form\s+)?for\s+(a\s+)?tenancy|rental\s+application/i],
+    ['bond', /bond\s+lodgement|bond\s+receipt|bond\s+number|tenancy\s+services.*bond/i], ['hh', /healthy\s+homes/i], ['meth', /methamphetamine|meth\s+(test|screen|residue)/i],
+    ['ingoing', /ingoing|move[\s-]*in\s+inspection|property\s+condition\s+report/i], ['inspections', /routine\s+inspection|property\s+inspection\s+report|inspection\s+report/i],
+    ['insurance', /insurance|policy\s+(number|schedule)|certificate\s+of\s+currency|sum\s+insured/i], ['smoke', /smoke\s+alarm/i],
+    ['quote', /\b(quote|quotation|estimate)\b/i], ['invoice', /\btax\s+invoice\b|\binvoice\b|\bstatement\b|amount\s+due/i], ['receipt', /\breceipt\b|eftpos|change\s+due|card\s+payment|visa|mastercard/i], ['notice', /notice|giving\s+notice|to\s+the\s+landlord/i]];
+  for (const [k, re] of rules) if (re.test(h)) return k;
+  for (const [k, re] of rules) if (re.test(t)) return k;
+  return '';
+}
+function guessProp(t) {
+  const n = ' ' + norm(t) + ' ';
+  let best = null;
+  for (const p of props()) {
+    const a = norm(p.address).split(' '); if (a.length < 2) continue;
+    const i = a.findIndex(w => /^\d/.test(w)); const key = i >= 0 && a[i + 1] ? a[i] + ' ' + a[i + 1] : a.slice(0, 2).join(' ');
+    if (n.includes(' ' + key + ' ') && (!best || key.length > best.k.length)) best = { p, k: key };
+  }
+  return best && best.p;
+}
+function guessCat(t) {
+  const s = t.toLowerCase();
+  const r = [['fuel', /unleaded|diesel|petrol|fuel|\b(z|bp|mobil|caltex|gull|waitomo|npd)\b/], ['parking', /parking|car\s*park|toll/], ['postage', /nz\s*post|courier|postage/],
+    ['phone', /spark|one\s*nz|2degrees|mobile\s+plan|broadband/], ['travel', /air\s*new\s*zealand|jetstar|uber|taxi|motel|hotel|airbnb/], ['vehicle', /\bwof\b|warrant\s+of\s+fitness|tyres?|service\s+(car|vehicle)|\brego\b/],
+    ['meal', /cafe|café|restaurant|bistro|coffee|flat\s+white|latte|eatery|bar\b|brasserie|lunch|dinner/], ['office', /stationery|paper|toner|warehouse\s+stationery|officemax|supermarket|milk|tea\b/],
+    ['computer', /software|subscription|microsoft|adobe|laptop|computer/], ['tools', /hardware|bunnings|mitre\s*10|tools?/]];
+  for (const [k, re] of r) if (re.test(s)) return k;
+  return '';
+}
+function guessSupplier(t, type) {
+  const sups = (PACK && PACK.suppliers) || []; const n = ' ' + norm(t.slice(0, 1500)) + ' ';
+  for (const s of sups) { const k = norm(s); if (k.length > 3 && n.includes(' ' + k + ' ')) return s; }
+  if (/^(hh|meth|insurance|smoke|letter|other|invoice|quote|receipt)$/.test(type)) {
+    for (let ln of t.split(/\n/).slice(0, 6)) { ln = ln.replace(/[^\w&'.,\- ]+/g, ' ').replace(/\s+/g, ' ').trim();
+      if ((ln.match(/[A-Za-z]/g) || []).length >= 4 && !/^(tax\s+)?invoice|receipt|quote|statement|date|page|gst|total/i.test(ln) && !/\d{3,}/.test(ln)) return ln.slice(0, 40).replace(/\b(\w)(\w*)/g, (a, b, c) => b.toUpperCase() + c.toLowerCase()); }
+  }
+  return '';
+}
+// what can be read for each detail; the person's own typing is never changed
+function readDetails(t, type) {
+  const v = {}; if (!t.trim()) return v;
+  const p = guessProp(t); if (p) v.prop = p.id;
+  const ds = datesIn(t);
+  if (type === 'insurance') v.ends = dateAfter(t, /(expiry|expires|expiring|renewal\s+date|period\s+of\s+(insurance|cover)|insured\s+(until|to)|until|to\b)/i);
+  if (type === 'tenancy') { v.term = /fixed[\s-]*term|\bfixed\b/i.test(t) ? 'fixed' : /\bperiodic\b/i.test(t) ? 'periodic' : ''; if (v.term === 'fixed') v.ends = dateAfter(t, /(end\s+date|ending\s+on|ends\s+on|expires|until|to\b)/i); }
+  v.date = dateAfter(t, /(invoice\s+date|issue\s+date|date\s+issued|date\s+of\s+(issue|assessment|inspection|test|sampling)|tested\s+on|signed|date)\s*[:\-]?/i) || (ds[0] && ds[0].d) || '';
+  if (/^(receipt|invoice|quote|bond)$/.test(type)) {
+    const tot = amountsAfter(t, /(grand\s+total|total\s+due|amount\s+due|balance\s+due|total\s+(incl|inc)[a-z.]*\s*gst|invoice\s+total|total\s+amount|amount\s+paid|\btotal\b|bond\s+amount|\bbond\b)/gi);
+    const all = [...t.matchAll(/\$\s?(\d{1,3}(?:,\d{3})+|\d{1,7})\.(\d{2})\b/g)].map(m => money(m[1] + '.' + m[2]));
+    const a = tot.length ? Math.max(...tot) : all.length ? Math.max(...all) : 0; if (a) v.amount = a.toFixed(2);
+    const g = amountsAfter(t, /\b(gst(\s+(incl|included|amount|@\s*15%|15%))?|includes\s+gst|incl\.?\s+gst)\b/gi).filter(x => !a || x < a * 0.2);
+    if (g.length) v.gst = g[0].toFixed(2); else if (a && type !== 'bond') v.gst = (a * 3 / 23).toFixed(2);
+    const gn = /gst\s*(no|number|#|reg(istration)?)?\.?\s*[:\-]?\s*(\d{2,3}[- ]?\d{3}[- ]?\d{3})/i.exec(t); if (gn) v.gstNo = gn[3].replace(/\s/g, '-');
+    const no = /\b(?:tax\s+)?(?:invoice|inv|quote|quotation|receipt|bond|ref(?:erence)?)\s*(?:no\.?|number|num|#)\s*[:#.]?\s*([A-Z]{0,5}[-\/]?\d[\w\-\/]{1,14})/i.exec(t); if (no) v.number = no[1];
+  }
+  const job = /\bW[OT][\s-]?\d{3,5}\b/i.exec(t); if (job) v.job = job[0].toUpperCase().replace(/\s/g, '-').replace(/^(W[OT])(\d)/, '$1-$2');
+  if (type === 'receipt') v.category = guessCat(t);
+  if (/^(hh|meth)$/.test(type)) v.result = /\b(fail(ed)?|not\s+compliant|non[\s-]?compliant|does\s+not\s+comply|positive|exceeds?)\b/i.test(t) ? 'fail' : /\b(pass(ed)?|compliant|complies|negative|not\s+detected|below)\b/i.test(t) ? 'pass' : '';
+  v.supplier = guessSupplier(t, type);
+  if (p && /^(tenancy|variation|bond|notice)$/.test(type) && p.tenants) v.people = p.tenants;
+  if (p && type === 'mgmt' && p.owner) v.people = p.owner;
+  return v;
+}
+function prefill() {
+  const d = draftGet(), txt = PAGES.map(p => p.text || '').join('\n');
+  if (!d.type && txt.trim()) { const g = guessType(txt); if (g) { d.type = g; d.typeGuessed = true; } }
+  const v = readDetails(txt, d.type || ''); d.f = d.f || {}; d.typed = d.typed || {};
+  for (const k in v) if (v[k] && !d.typed[k]) d.f[k] = v[k];
+  draftSet(d); drawDetails();
+}
+
 // ---------- home ----------
 async function home() {
   try { PAGES = await pagesAll(); } catch (e) { PAGES = PAGES || []; }
   try { if (parent !== window) parent.postMessage({ ae: 'badge', app: 'scan', n: PAGES.length ? 1 : 0 }, location.origin); } catch (e) {} // 1.2: shown on Scan Man's button in the one phone app
   URLS.forEach(u => URL.revokeObjectURL(u)); URLS = [];
+  await packLoad();
   const saved = JSON.parse(localStorage.getItem('sm.saved') || '[]');
   const mode = opt('mode', 'clean');
   let h = '';
   if (!PAGES.length) {
-    h += `<div class="card"><button class="btn primary full big" id="scan">📷 Scan a receipt</button>
-      <p class="muted small" style="margin:8px 2px 0">Hold the phone over the receipt on a darker table. Scan Man finds the edges, straightens it and makes a PDF.</p></div>`;
+    h += `<div class="card"><button class="btn primary full big" id="scan">📷 Scan a document</button>
+      <p class="muted small" style="margin:8px 2px 0">A receipt, invoice, agreement, report, letter: anything. Hold the phone over it on a darker table. Scan Man finds the edges and straightens it, then you say what it is and check the details before it goes to the computer.</p></div>`;
   } else {
-    h += `<div class="card"><b>This receipt: ${PAGES.length} page${PAGES.length > 1 ? 's' : ''}</b>
+    h += `<div class="card"><b>This document: ${PAGES.length} page${PAGES.length > 1 ? 's' : ''}</b>
       <div class="pages" id="pages">${PAGES.map((p, i) => { const u = URL.createObjectURL(p.blob); URLS.push(u); return `<div class="pg"><img src="${u}" alt=""><span>${i + 1}</span><button data-del="${p.id}" aria-label="Remove page">✕</button></div>`; }).join('')}</div>
-      <button class="btn full" id="scan">➕ Add another page (long receipt)</button>
-      <label class="small muted" style="display:block;margin:10px 2px 4px">Shop or what it was for (optional, goes in the file name)</label>
-      <input type="text" id="note" maxlength="60" placeholder="e.g. Fuel, or Mitre 10" value="${esc(opt('note', ''))}">
-      <button class="btn primary full big" id="save" style="margin-top:10px">💾 Save PDF to OneDrive</button>
-      <button class="btn danger full" id="discard">Throw this receipt away</button></div>`;
+      <button class="btn full" id="scan">➕ Add another page</button></div>
+      <div class="card" id="det"><label class="lbl" for="ty"><b>What is it?</b></label>
+      <select id="ty"><option value="">Choose what you scanned…</option>${TYPES.map(t => `<option value="${t.k}">${esc(t.l)}</option>`).join('')}</select>
+      <div class="small muted" id="reading" style="margin:8px 2px"></div><div id="fields"></div></div>
+      <button class="btn primary full big" id="save">💾 Save to Audit Engine</button>
+      <button class="btn danger full" id="discard">Throw this scan away</button>`;
   }
   h += `<div class="card"><div class="small muted" style="margin-bottom:6px">Look of the scan</div>
     <div class="seg" id="mode"><button data-m="clean" class="${mode === 'clean' ? 'on' : ''}">Clean (best)</button><button data-m="colour" class="${mode === 'colour' ? 'on' : ''}">Colour</button><button data-m="photo" class="${mode === 'photo' ? 'on' : ''}">As taken</button></div>
-    <p class="small muted" style="margin:8px 2px 0">Save receipts in: <b>${esc(folderPath())}</b></p>
+    <p class="small muted" style="margin:8px 2px 0">Save scans in: <b>${esc(folderPath())}</b></p>
+    <p class="small muted" style="margin:4px 2px 0">${PACK ? `Property list: ${PACK.properties.length} properties (from Audit Engine)` : 'No property list on this phone yet: <a href="#" id="loadPack">load it</a> (Inspection pack.json, in the same folder) so you can pick the property.'}</p>
     <button class="btn full" id="usePhoto" style="margin-top:8px">🖼️ Use a photo you already took</button></div>`;
   if (saved.length) h += `<div class="card saved"><b>Saved lately</b>${saved.slice(0, 8).map(s => `<div>✓ ${esc(s.name)}<br><span class="muted small">${esc(s.when)} · ${s.pages} page${s.pages > 1 ? 's' : ''}</span></div>`).join('')}</div>`;
   h += `<p class="muted small" style="text-align:center">Scan Man ${APPV} · part of Audit Engine</p>`;
   $('main').innerHTML = h;
   $('scan').onclick = camera;
   $('usePhoto').onclick = () => $('pick').click();
+  if ($('loadPack')) $('loadPack').onclick = e => { e.preventDefault(); $('packFile').click(); };
   $('mode').onclick = e => { const m = e.target.dataset.m; if (m) { setOpt('mode', m); home(); } };
   if ($('pages')) $('pages').onclick = async e => { const id = e.target.dataset.del; if (id && confirm('Remove this page?')) { await pageDel(+id); home(); } };
-  if ($('note')) $('note').oninput = e => setOpt('note', e.target.value);
   if ($('save')) $('save').onclick = savePDF;
-  if ($('discard')) $('discard').onclick = async () => { if (confirm('Throw away this receipt (' + PAGES.length + ' page' + (PAGES.length > 1 ? 's' : '') + ')? It hasn\u2019t been saved.')) { await pagesClear(); setOpt('note', ''); home(); } };
-  if (!localStorage.getItem('sm.seenHelp')) { localStorage.setItem('sm.seenHelp', '1'); help(); }
+  if ($('discard')) $('discard').onclick = async () => { if (confirm('Throw away this scan (' + PAGES.length + ' page' + (PAGES.length > 1 ? 's' : '') + ')? It hasn\u2019t been saved.')) { await pagesClear(); draftClear(); home(); } };
+  if ($('ty')) { $('ty').onchange = e => { const d = draftGet(); d.type = e.target.value; d.typeGuessed = false; draftSet(d); prefill(); }; drawDetails(); showReading(); readPages(); }
+  if (!localStorage.getItem('sm.seenHelp2')) { localStorage.setItem('sm.seenHelp2', '1'); localStorage.setItem('sm.seenHelp', '1'); help(); }
 }
+function fieldHtml(t, f, val, missing) {
+  const lb = esc(label(t, f)) + (t.req.includes(f) ? '' : ' <span class="muted">(optional)</span>');
+  const cls = missing ? ' class="miss"' : '';
+  const inp = (type, extra) => `<input type="${type}" data-f="${f}" value="${esc(val || '')}"${cls} ${extra || ''}>`;
+  let x;
+  switch (f) {
+    case 'date': case 'ends': x = inp('date'); break;
+    case 'amount': case 'gst': x = inp('text', 'inputmode="decimal" placeholder="0.00"'); break;
+    case 'category': x = `<select data-f="category"${cls}><option value="">Choose…</option>${CATS.map(([k, l]) => `<option value="${k}" ${k === val ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`; break;
+    case 'paidBy': x = `<select data-f="paidBy">${['Business card', 'Personal card (pay me back)', 'Cash'].map(o => `<option ${o === (val || 'Business card') ? 'selected' : ''}>${o}</option>`).join('')}</select>`; break;
+    case 'prop': {
+      const ps = props();
+      x = ps.length ? `<select data-f="prop"${cls}><option value="">${t.k === 'receipt' || t.k === 'invoice' || t.k === 'letter' || t.k === 'other' ? 'Not for a property / not sure' : 'Choose the property…'}</option>${ps.map(p => `<option value="${esc(p.id)}" ${p.id === val ? 'selected' : ''}>${esc(p.address)}</option>`).join('')}</select>`
+        : inp('text', 'placeholder="Type the address"'); break; }
+    case 'result': { const w = t.k === 'insurance' ? [['pass', 'Yes, the right cover'], ['fail', 'No: not compliant']] : [['pass', 'Pass'], ['fail', 'Fail']];
+      x = `<div class="seg${missing ? ' miss' : ''}" data-seg="result">${w.map(([k, l]) => `<button type="button" data-v="${k}" class="${val === k ? 'on' : ''}">${l}</button>`).join('')}</div>`; break; }
+    case 'term': x = `<div class="seg${missing ? ' miss' : ''}" data-seg="term">${[['fixed', 'Fixed term'], ['periodic', 'Periodic']].map(([k, l]) => `<button type="button" data-v="${k}" class="${val === k ? 'on' : ''}">${l}</button>`).join('')}</div>`; break;
+    case 'options': { const on = (val || '').split(',');
+      x = [['meth', 'Owner chose meth testing'], ['optout', 'Owner opted out of meth testing'], ['plus', 'Pukeko Plus guarantee']].map(([k, l]) => `<label class="chk"><input type="checkbox" data-opt="${k}" ${on.includes(k) ? 'checked' : ''}> ${l}</label>`).join(''); break; }
+    case 'notes': x = `<textarea data-f="notes" rows="2">${esc(val || '')}</textarea>`; break;
+    default: x = inp('text', f === 'job' ? 'placeholder="e.g. WO-0042" autocapitalize="characters"' : '');
+  }
+  return `<div class="fld" data-w="${f}"><label class="lbl">${lb}</label>${x}</div>`;
+}
+let SHOWMISS = false;
+function drawDetails() {
+  const el = $('fields'); if (!el) return;
+  const d = draftGet(), t = typeOf(d.type), f = d.f || {};
+  if ($('ty')) $('ty').value = d.type || '';
+  if (!t) { el.innerHTML = `<p class="small muted" style="margin:6px 2px">Choose what it is, so the computer knows where it goes and what to do with it.${OCRSTATE === 'reading' ? ' (Scan Man is reading it and may choose for you.)' : ''}</p>`; return; }
+  const shown = t.f.filter(k => !(k === 'ends' && t.k === 'tenancy' && f.term !== 'fixed') && !(k === 'job' && !['receipt', 'invoice', 'quote'].includes(t.k)));
+  el.innerHTML = (d.typeGuessed ? '<p class="small" style="margin:0 2px 8px;color:var(--blue)">Scan Man thinks this is the right type. Change it above if not.</p>' : '') +
+    shown.map(k => fieldHtml(t, k, f[k], SHOWMISS && t.req.includes(k) && !f[k])).join('') +
+    `<p class="small muted" style="margin:8px 2px 0">On the computer it goes to: <b>${esc(t.go)}</b>.</p>`;
+  const set = (k, v) => { const x = draftGet(); x.f = x.f || {}; x.typed = x.typed || {}; x.f[k] = v; x.typed[k] = true; if (x.type) x.typeGuessed = false; draftSet(x); };
+  el.querySelectorAll('[data-f]').forEach(i => { i.oninput = i.onchange = () => { set(i.dataset.f, i.value.trim()); i.classList.remove('miss');
+    if (i.dataset.f === 'amount' && t.k !== 'bond') { const x = draftGet(); if (!x.typed.gst && +i.value) { x.f.gst = (+i.value * 3 / 23).toFixed(2); draftSet(x); const g = el.querySelector('[data-f=gst]'); if (g) g.value = x.f.gst; } }
+    if (i.dataset.f === 'prop') { const x = draftGet(), p = props().find(q => q.id === i.value); if (p && !x.typed.people && (p.tenants || p.owner)) { const who = t.k === 'mgmt' ? p.owner : p.tenants; if (who && t.f.includes('people')) { x.f.people = who; draftSet(x); const pe = el.querySelector('[data-f=people]'); if (pe) pe.value = who; } } } }; });
+  el.querySelectorAll('[data-seg]').forEach(sg => sg.onclick = e => { const v = e.target.dataset.v; if (!v) return; set(sg.dataset.seg, v); drawDetails(); });
+  el.querySelectorAll('[data-opt]').forEach(c => c.onchange = () => { let on = [...el.querySelectorAll('[data-opt]')].filter(x => x.checked).map(x => x.dataset.opt);
+    if (c.checked && c.dataset.opt === 'meth') on = on.filter(x => x !== 'optout'); if (c.checked && c.dataset.opt === 'optout') on = on.filter(x => x !== 'meth'); set('options', on.join(',')); drawDetails(); });
+}
+$('packFile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try { const p = JSON.parse(await f.text()); if (!p.properties) throw new Error('That isn\u2019t the property list (Inspection pack.json)'); await packSave(p); toast(`Loaded ${p.properties.length} properties`); home(); }
+  catch (err) { toast(err.message, 5000); }
+};
 $('pick').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   const done = busy('Opening the photo…');
@@ -258,7 +501,7 @@ async function camera() {
   const auto = opt('auto', '1') === '1';
   const ov = document.createElement('div'); ov.className = 'cam';
   ov.innerHTML = `<div class="top"><span>Page ${PAGES.length + 1}</span><button class="auto ${auto ? 'on' : ''}" id="camA">Auto ${auto ? 'on' : 'off'}</button></div>
-    <div class="view"><video playsinline autoplay muted></video><canvas class="ov"></canvas><div class="hint" id="camH">Looking for the receipt…</div><div class="flash"></div></div>
+    <div class="view"><video playsinline autoplay muted></video><canvas class="ov"></canvas><div class="hint" id="camH">Looking for the document…</div><div class="flash"></div></div>
     <div class="ctl"><button id="camX">Cancel</button><button class="shut" id="camS" aria-label="Take the scan"></button><button id="camP">Photos</button></div>`;
   document.body.appendChild(ov);
   const v = ov.querySelector('video'), oc = ov.querySelector('canvas.ov'), ox = oc.getContext('2d');
@@ -425,7 +668,7 @@ function enhance(c, mode) {
 }
 
 // ---------- the PDF (one picture per page) ----------
-async function makePDF(pages) {
+async function makePDF(pages, meta) {
   const enc = new TextEncoder(), parts = [], offs = []; let len = 0;
   const add = x => { const b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); len += b.length; };
   const obj = (n, body) => { offs[n] = len; add(n + ' 0 obj\n'); body(); add('\nendobj\n'); };
@@ -444,7 +687,9 @@ async function makePDF(pages) {
     obj(pn + 2, () => { add(`<< /Type /XObject /Subtype /Image /Width ${p.w} /Height ${p.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`); add(jpg); add('\nendstream'); });
   }
   const info = 3 + N * 3, now = new Date(), pad = n => String(n).padStart(2, '0');
-  obj(info, () => add(`<< /Producer (Scan Man ${APPV}, Audit Engine) /Title (Receipt) /CreationDate (D:${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}) >>`));
+  // 2.0: what the person said about it, for Audit Engine (base64 JSON: no brackets or backslashes to escape)
+  const b64 = meta ? btoa(unescape(encodeURIComponent(JSON.stringify(meta)))) : '', title = meta ? (typeOf(meta.type) || {}).l || 'Scan' : 'Scan';
+  obj(info, () => add(`<< /Producer (Scan Man ${APPV}, Audit Engine) /Title (${title.replace(/[()\\]/g, '')})${b64 ? ` /AEScan (${b64})` : ''} /CreationDate (D:${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}) >>`));
   const xref = len;
   let x = `xref\n0 ${info + 1}\n0000000000 65535 f \n`;
   for (let i = 1; i <= info; i++) x += String(offs[i]).padStart(10, '0') + ' 00000 n \n';
@@ -452,15 +697,48 @@ async function makePDF(pages) {
   return new Blob(parts, { type: 'application/pdf' });
 }
 
+// the details for Audit Engine, from the draft
+function metaOf(d, pages) {
+  const f = d.f || {}, ps = props(), p = ps.find(q => q.id === f.prop);
+  const m = { v: 1, type: d.type, pages, made: new Date().toISOString() };
+  const put = (k, v) => { if (v !== undefined && v !== null && String(v).trim() !== '') m[k] = typeof v === 'string' ? v.trim() : v; };
+  put('what', f.what); put('date', f.date); put('supplier', f.supplier); put('number', f.number); put('job', f.job); put('gstNo', f.gstNo); put('category', f.category);
+  put('people', f.people); put('result', f.result); put('term', f.term); put('ends', d.type === 'tenancy' && f.term !== 'fixed' ? '' : f.ends); put('notes', f.notes);
+  if (d.type === 'receipt') put('paidBy', f.paidBy || 'Business card');
+  if (+f.amount) m.amount = Math.round(+f.amount * 100) / 100; if (+f.gst) m.gst = Math.round(+f.gst * 100) / 100;
+  if (f.options) m.options = f.options.split(',').filter(Boolean);
+  if (p) { m.propId = p.id; m.address = p.address; } else if (f.prop && !ps.length) m.address = f.prop;
+  return m;
+}
+// the file's name: what it is, the main details, the date (Liam's naming), and the time it was scanned
+function nameOf(m) {
+  const t = typeOf(m.type) || {}, words = { receipt: 'Receipt', invoice: 'Tax Invoice', quote: 'Quote', mgmt: 'Management Agreement', tenancy: 'Tenancy Agreement', variation: 'Tenancy Variation', application: 'Tenancy Application', bond: 'Bond Lodgement',
+    ingoing: 'Ingoing Inspection', inspections: 'Routine Inspection', hh: 'Healthy Homes', meth: 'Meth Test', insurance: 'Insurance Policy', smoke: 'Smoke Alarm Check', notice: 'Tenant Notice', letter: 'Letter', other: m.what || 'Document' };
+  const dmy = x => /^\d{4}-\d\d-\d\d$/.test(x || '') ? x.slice(8, 10) + '.' + x.slice(5, 7) + '.' + x.slice(0, 4) : '';
+  const short = a => String(a || '').split(',')[0];
+  const parts = [words[m.type] || t.l];
+  const add = x => { x = String(x || '').trim(); if (x) parts.push(x); };
+  if (m.type === 'hh' || m.type === 'meth') add({ pass: 'Pass', fail: 'Fail' }[m.result]);
+  if (m.type === 'tenancy') { add({ fixed: 'Fixed', periodic: 'Periodic' }[m.term]); if (m.ends) add('ends ' + dmy(m.ends)); }
+  if (m.type === 'insurance' && m.ends) add('expires ' + dmy(m.ends));
+  if (/^(receipt|invoice|quote|letter|other)$/.test(m.type)) add(m.supplier);
+  if (/^(invoice|quote)$/.test(m.type)) add(m.number);
+  if (m.amount) add('$' + m.amount.toFixed(2));
+  add(short(m.address));
+  if (m.type !== 'insurance') add(dmy(m.date));
+  const now = new Date(), pad = n => String(n).padStart(2, '0');
+  return parts.join(' - ').replace(/[\\/:*?"<>|#%]/g, ' ').replace(/\s+/g, ' ').slice(0, 150).trim() + ` (${pad(now.getHours())}.${pad(now.getMinutes())}).pdf`;
+}
 async function savePDF() {
   const pages = await pagesAll(); if (!pages.length) return;
+  const d = draftGet(), t = typeOf(d.type);
+  if (!t) { SHOWMISS = true; $('ty').classList.add('miss'); $('ty').scrollIntoView({ behavior: 'smooth', block: 'center' }); toast('First choose what it is'); return; }
+  const f = d.f || {}, miss = t.req.filter(k => !f[k] && !(k === 'ends' && t.k === 'tenancy' && f.term !== 'fixed'));
+  if (miss.length) { SHOWMISS = true; drawDetails(); if (!confirm('Not filled in yet: ' + miss.map(k => label(t, k)).join(', ') + '.\n\nThe computer needs these to file it properly. Save it anyway? (Cancel to fill them in.)')) return; }
   const done = busy('Making the PDF…'); await pause();
-  const now = new Date(), pad = n => String(n).padStart(2, '0');
-  const note = (opt('note', '') || '').replace(/[\\/:*?"<>|#%]/g, ' ').replace(/\s+/g, ' ').trim();
-  // Liam's naming: what it is, then the date (dd.mm.yyyy); the time keeps two scans in one day apart
-  const fname = `Receipt scan${note ? ' - ' + note : ''} - ${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()} ${pad(now.getHours())}.${pad(now.getMinutes())}.pdf`;
+  const meta = metaOf(d, pages.length), fname = nameOf(meta);
   let file;
-  try { file = new File([await makePDF(pages)], fname, { type: 'application/pdf' }); } catch (e) { done(); toast('Couldn\u2019t make the PDF: ' + e.message, 5000); return; }
+  try { file = new File([await makePDF(pages, meta)], fname, { type: 'application/pdf' }); } catch (e) { done(); toast('Couldn\u2019t make the PDF: ' + e.message, 5000); return; }
   done();
   let ok = false;
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -468,10 +746,10 @@ async function savePDF() {
     catch (e) { if (e.name === 'AbortError') { toast('Not saved yet. Tap Save again when you\u2019re ready.'); return; } }
   }
   if (!ok) { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = fname; document.body.appendChild(a); a.click(); a.remove(); }
-  const saved = JSON.parse(localStorage.getItem('sm.saved') || '[]');
+  const now = new Date(), saved = JSON.parse(localStorage.getItem('sm.saved') || '[]');
   saved.unshift({ name: fname, pages: pages.length, when: now.toLocaleString('en-NZ', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) });
   localStorage.setItem('sm.saved', JSON.stringify(saved.slice(0, 30)));
-  await pagesClear(); setOpt('note', '');
+  await pagesClear(); draftClear(); SHOWMISS = false; OCRSTATE = '';
   toast(ok ? 'Saved. If you chose Save to Files, check it went to ' + folderPath() : 'Downloaded: move it to ' + folderPath(), 5000);
   home();
 }
@@ -480,17 +758,20 @@ async function savePDF() {
 function help() {
   const m = document.createElement('div'); m.className = 'modal';
   m.innerHTML = `<div class="box"><h2>Scan Man</h2>
-  <p>Scan your business receipts (meals, fuel, parking, stationery) into Audit Engine. Scan Man makes a PDF and you save it into the <b>Receipts</b> folder in OneDrive. Audit Engine on your computer reads it and the filing cabinet's top drawer turns blue.</p>
+  <p>Scan any paper document into Audit Engine: receipts, tax invoices, quotes, agreements, reports, certificates, letters. Scan Man straightens it into a PDF, then you say <b>what it is</b> and check its details (it fills in what it can read). Audit Engine on your computer then knows where it goes and what to do with it.</p>
   <h2>Set up once</h2>
   <ol><li>Put Scan Man on your home screen. iPhone (Safari): <b>Share</b> (the square with the arrow) &gt; <b>Add to Home Screen</b>. Android (Chrome): <b>⋮</b> &gt; <b>Add to Home screen</b>.</li>
   <li>Install the <b>OneDrive</b> app and sign in with your work account. iPhone: in the <b>Files</b> app tap <b>Browse</b> &gt; <b>…</b> &gt; <b>Edit</b> and turn on <b>OneDrive</b>.</li>
   <li>The first time you save: on an <b>iPhone</b> choose <b>Save to Files</b>, then <b>${esc(folderPath())}</b> and tap <b>Save</b> (it remembers the folder next time). On <b>Android</b> choose <b>OneDrive</b> in the share list, then that same folder.</li></ol>
   <h2>Scanning</h2>
-  <ol><li>Tap <b>Scan a receipt</b>. Put the receipt on a darker table and hold the phone above it.</li>
+  <ol><li>Tap <b>Scan a document</b>. Put it on a darker table and hold the phone above it.</li>
   <li>When the outline turns <b>green</b>, hold still: with <b>Auto on</b> it takes the scan for you, or tap the white button.</li>
-  <li>Check the four corner dots (drag any that are off) and tap <b>Keep</b>.</li>
-  <li>For a long receipt, tap <b>Add another page</b>. Type the shop if you like, then <b>Save PDF to OneDrive</b>.</li></ol>
-  <p class="muted small">The receipt stays on this phone until you save it. Nothing is sent anywhere except where you save it. The words are read (OCR) by Audit Engine on your computer.</p>
+  <li>Check the four corner dots (drag any that are off) and tap <b>Keep</b>. More pages? Tap <b>Add another page</b>.</li>
+  <li>Under <b>What is it?</b> choose the type (Scan Man often chooses it for you). Check each detail it filled in, fix anything wrong and add what's missing (red).</li>
+  <li>Tap <b>Save to Audit Engine</b>.</li></ol>
+  <h2>What happens on the computer</h2>
+  <p>Business receipts go to the Receipts page, filled in. Tax invoices and quotes go to the Invoices and receipts inbox, filled in and matched to the property and job. Agreements, reports, certificates and letters for a property are filed straight into that property's folder and the check reads them. Anything else (Other) waits on the filing cabinet's blue top drawer for you to choose the folder.</p>
+  <p class="muted small">Everything stays on this phone until you save it. The words are read on the phone itself (the reader is downloaded once, about 7 MB); nothing is sent anywhere except where you save it.</p>
   <button class="btn primary full" id="hOk">OK</button></div>`;
   document.body.appendChild(m);
   m.querySelector('#hOk').onclick = () => m.remove();

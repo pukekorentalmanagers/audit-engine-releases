@@ -70,13 +70,13 @@ const APPS = [
   { id: 'inspect', name: 'Inspections', short: 'Inspections', icon: INSP_ICON, src: () => '../inspect/',
     what: 'Routine, ingoing and exit inspections, room by room with photos.' },
   { id: 'scan', name: 'Scan Man', short: 'Scan Man', icon: '../scan/icon-192.png', src: () => '../scan/',
-    what: 'Scan business receipts into a PDF for the Receipts folder.' },
+    what: 'Scan any document (receipts, invoices, agreements, reports), say what it is and check its details.' },
   { id: 'followups', name: 'Follow-ups', short: 'Follow-ups', icon: FU_ICON, src: () => 'followups/',
     what: 'Jot down something to do, with a photo if that says it all.' },
 ];
 const SOON = [['Work orders', WO_ICON, 'Write a work order on the spot, with photos, and send it or finish it on the computer.'],
   ['Calendar', CAL_ICON, 'See your day, mark things done or move them; the computer catches up.']];
-const BADGE = {}, NOTE = { inspect: n => n ? n + ' in progress' : '', scan: n => n ? 'A receipt not saved yet' : '', followups: n => n ? n + ' waiting to send' : '' };
+const BADGE = {}, NOTE = { inspect: n => n ? n + ' in progress' : '', scan: n => n ? 'A scan not saved yet' : '', followups: n => n ? n + ' waiting to send' : '' };
 let CUR = 'home';
 const frames = {};
 
