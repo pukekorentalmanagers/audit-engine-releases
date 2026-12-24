@@ -1,19 +1,19 @@
 {
- "version": "3.96",
- "notes": "Clearer help. Any steps that make, send, move or change something now start with a \"Before you start\" line that says so, for example that setting up a new property makes a new property folder. Each set of steps says which job it is for, so it still makes sense when the help notebook shows just that part. New help topic: How property folders work (and finding one you already have). The Set up a new property page now says it makes a new folder and where to look up a property instead. A few steps that named the wrong menu are fixed. New AI help file: download it again from Help > Ask your own AI.",
- "exe": "Audit Engine.exe",
- "mac": "Audit Engine Mac",
- "revoked": [],
- "coming": [
-  "3D Walkthrough, compatible with TradeMe",
-  "Phone app: the calendar (mark things done or move them on the phone), in the one Audit Engine phone app",
-  "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
-  "An Owner's Portal",
-  "A Tenant's Portal (Request maintenance, etc)",
-  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
-  "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
-  "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)",
-  "An optional Send to Xero button: email a receipt or bill straight to the office's Xero inbox, for offices that run Xero themselves"
- ],
- "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
+  "version": "3.97",
+  "notes": "One help box at a time. When you rest the mouse on a ? button, heading or icon, Windows' small grey tip no longer sits on top of Audit Engine's help box and hides its heading. Only the help box shows.",
+  "exe": "Audit Engine.exe",
+  "mac": "Audit Engine Mac",
+  "revoked": [],
+  "coming": [
+    "3D Walkthrough, compatible with TradeMe",
+    "Phone app: the calendar (mark things done or move them on the phone), in the one Audit Engine phone app",
+    "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
+    "An Owner's Portal",
+    "A Tenant's Portal (Request maintenance, etc)",
+    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
+    "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
+    "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)",
+    "An optional Send to Xero button: email a receipt or bill straight to the office's Xero inbox, for offices that run Xero themselves"
+  ],
+  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
 }
