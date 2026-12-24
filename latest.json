@@ -1,6 +1,6 @@
 {
- "version": "3.95",
- "notes": "A tidier look on the money pages. The big \"Trial beside Palace\" box at the top of the Money book, Month-end sums, Bank payment file, Owner statements and Bank reconciliation is now one small badge beside the page title: \"Trial: Palace is the real record\". Point at it for a short tip, or click it for the full explanation. Palace is still the real record: keep doing everything there as now.",
+ "version": "3.96",
+ "notes": "Clearer help. Any steps that make, send, move or change something now start with a \"Before you start\" line that says so, for example that setting up a new property makes a new property folder. Each set of steps says which job it is for, so it still makes sense when the help notebook shows just that part. New help topic: How property folders work (and finding one you already have). The Set up a new property page now says it makes a new folder and where to look up a property instead. A few steps that named the wrong menu are fixed. New AI help file: download it again from Help > Ask your own AI.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
