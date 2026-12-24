@@ -1,6 +1,6 @@
 {
- "version": "3.39",
- "notes": "3.39: new menus along the top, in the order the work happens: Today, Properties, Compliance, Letting, Tenancies, Maintenance, Money, Settings and Help. Click a word to open its menu (or hold Alt and press its letter, e.g. Alt+Y for Money). Audit, Follow-ups, Diary, New property and Backup are now inside these menus. The toolbar icons are grouped by your day: calendar and checklists, filing cabinet and snip, Inspections and a new Work orders hard hat, then Phone Apps. A Checklists icon will take you to today's daily checklist in one click once the checklists arrive.",
+ "version": "3.40",
+ "notes": "3.40: new menus along the top, in the order the work happens: Today, Properties, Compliance, Letting, Tenancies, Maintenance, Money, Settings and Help. Click a word to open its menu (or hold Alt and press its letter, e.g. Alt+Y for Money). Audit, Follow-ups, Diary, New property and Backup are now inside these menus. The toolbar icons are grouped by your day: calendar and checklists, filing cabinet and snip, Inspections and a new Work orders hard hat, then Phone Apps. Also new (3.39): Checklists for the office's daily, weekly, monthly and yearly work and for each process. The Checklists icon opens today's daily checklist in one click; each menu ends with its own checklists. Tick each step, mark problems (needs fixing or could be better), and see every run and the problems found.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
