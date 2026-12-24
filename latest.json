@@ -1,6 +1,6 @@
 {
- "version": "3.93",
- "notes": "New: Company documents (Help > Company documents). One place for your company's latest documents, such as the owner's guide, the training manual and office policies. Click + Add a document or new version… and choose the file: only the newest version of each document shows, and older ones move into an Old versions folder (nothing is deleted). Open or Show in folder on each one. On the Owner's guide, Add to all properties… gives the new version to every property you tick. The folder is Company documents inside your Audit Engine folder (or choose another, for example one head office shares). Your documents stay in your own folder and are never sent anywhere. Training mode has practice documents to try it on. Also has everything in 3.92 and 3.91: a behind-the-scenes update that better protects Audit Engine's own work, and Unfinished and Housekeeping as one page with two tabs.",
+ "version": "3.94",
+ "notes": "Follow-ups now puts today's work together property by property. At the top of Today > Follow-ups, every property with something due now (a follow-up due today or late, a work order or Work Task past its day, or a legal deadline within a week) has its own box with all of that property's jobs in one place, the most important property first. The first one is open and says Start here: finish it and the next one opens. Skip for now puts a property at the end of today's line. If the property also has red or blue checks, a line tells you how many, so you can fix them while you're on it. Follow-ups due later are listed below as before.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
@@ -13,7 +13,6 @@
   "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
   "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
   "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)",
-  "Workflow rules throughout Audit Engine: follow-ups grouped by property",
   "An optional Send to Xero button: email a receipt or bill straight to the office's Xero inbox, for offices that run Xero themselves"
  ],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
