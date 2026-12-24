@@ -1,19 +1,19 @@
 {
- "version": "4.01",
- "notes": "Where each vacant property is up to. On Letting > To let: Not ready… for an empty home that can't be advertised yet (such as maintenance), with a day to check back; + Interested… for someone who hasn't applied yet, with a follow-up day that clears itself when they apply; and a signed tenancy that starts later shows as Let, moving in soon, with its tenant checks blue, not red, until move-in day. A property marked Tenanted with no tenants or no tenancy agreement is asked about: Is anyone living here? (Yes, No it's vacant, or Someone's moving in). Home's Letting box shows each of these separately.",
- "exe": "Audit Engine.exe",
- "mac": "Audit Engine Mac",
- "revoked": [],
- "coming": [
-  "3D Walkthrough, compatible with TradeMe",
-  "Phone app: the calendar (mark things done or move them on the phone), in the one Audit Engine phone app",
-  "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
-  "An Owner's Portal",
-  "A Tenant's Portal (Request maintenance, etc)",
-  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
-  "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
-  "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)",
-  "An optional Send to Xero button: email a receipt or bill straight to the office's Xero inbox, for offices that run Xero themselves"
- ],
- "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
+  "version": "4.02",
+  "notes": "Put off an overdue inspection you can't book yet. On Compliance > Inspections coming up, click Put off… on one (or Put off several… under the list), choose roughly when to rebook it (such as the week of 11 January) and why. It shows blue as \"put off, to be rebooked\" instead of overdue (on Home, the Inspections icon, the Diary and the phone app), keeps the day it was due, and comes back red on that day if it still isn't booked. Booking it ends the put off, and each property keeps a record of every put off.",
+  "exe": "Audit Engine.exe",
+  "mac": "Audit Engine Mac",
+  "revoked": [],
+  "coming": [
+    "3D Walkthrough, compatible with TradeMe",
+    "Phone app: the calendar (mark things done or move them on the phone), in the one Audit Engine phone app",
+    "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
+    "An Owner's Portal",
+    "A Tenant's Portal (Request maintenance, etc)",
+    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
+    "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
+    "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)",
+    "An optional Send to Xero button: email a receipt or bill straight to the office's Xero inbox, for offices that run Xero themselves"
+  ],
+  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
 }
