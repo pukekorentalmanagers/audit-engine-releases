@@ -60,6 +60,7 @@ h3{color:var(--navy);font-size:16px;margin:18px 2px 8px;display:flex;align-items
 <input type="file" id="camera" accept="image/*" capture="environment" style="display:none">
 <input type="file" id="library" accept="image/*" multiple style="display:none">
 <input type="file" id="packFile" accept=".json,application/json" style="display:none">
+<script src="../swipe.js"></script>
 <script>
 'use strict';
 // Follow-ups (Audit Engine phone app, part of the one phone app since Audit Engine 3.41). Jot down something you need to
@@ -67,7 +68,7 @@ h3{color:var(--navy);font-size:16px;margin:18px 2px 8px;display:flex;align-items
 // (followup.json + photos) into the Follow-ups folder in OneDrive (Share > Save to Files). Audit Engine on the
 // computer checks that folder by itself while it's open and adds each one to your follow-ups.
 // Works offline. Everything stays on this phone until you send it; nothing is sent anywhere else.
-const APPV = '1.0';
+const APPV = '1.1';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const toast = (m, ms) => { document.querySelectorAll('.toast').forEach(t => t.remove()); const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), ms || 3200); };
@@ -151,7 +152,20 @@ async function home() {
   $('later').onclick = () => keep(false);
   if ($('sendAll')) $('sendAll').onclick = () => send(waiting);
   $('load').onclick = () => $('packFile').click();
-  document.querySelectorAll('.item[data-id]').forEach(el => el.onclick = () => openOne(list.find(f => f.id === el.dataset.id)));
+  document.querySelectorAll('.item[data-id]').forEach(el => {
+    const f = list.find(x => x.id === el.dataset.id);
+    el.onclick = () => openOne(f);
+    if (window.AESwipe) AESwipe.add(el, { onDelete: () => delFu(f, got) }); // 1.1: swipe left to delete, as on an iPhone
+  });
+}
+// delete from this phone only (never from OneDrive or Audit Engine), with Undo
+async function delFu(f, got) {
+  const ph = []; for (const p of f.photos) { const x = await photoGet(p.id); if (x) ph.push(x); }
+  for (const p of f.photos) await photoDel(p.id); await fuDel(f.id);
+  await home();
+  const msg = got.has(f.id) ? 'Deleted from this phone. Audit Engine still has it.' : f.sentAt ? 'Deleted from this phone. Anything already saved to OneDrive stays there.' : 'Deleted. It hadn\u2019t been sent.';
+  const put = async () => { for (const x of ph) await photoPut(x); await fuPut(f); home(); };
+  if (window.AESwipe) AESwipe.undo(msg, put); else toast(msg);
 }
 async function rows(fs, got) {
   const out = [];
@@ -221,10 +235,7 @@ async function openOne(f) {
   document.body.appendChild(m);
   if ($('o_send')) $('o_send').onclick = () => { m.remove(); send([f]); };
   $('o_close').onclick = () => m.remove();
-  $('o_del').onclick = async () => {
-    if (!confirm(c === 'got' ? 'Delete it from this phone? Audit Engine already has it.' : 'Delete it from this phone? Audit Engine may not have it yet.')) return;
-    for (const p of f.photos) await photoDel(p.id); await fuDel(f.id); m.remove(); home();
-  };
+  $('o_del').onclick = () => { m.remove(); delFu(f, got); };
 }
 
 // ---------- send: one .zip each, all handed over at once ----------
@@ -331,6 +342,7 @@ $('helpBtn').onclick = () => {
   <li>Choose when to do it (<b>Today</b> unless you change it), then tap <b>Send to Audit Engine</b>.</li>
   <li>The first time: on an <b>iPhone</b> choose <b>Save to Files</b> &gt; <b>OneDrive</b> &gt; <b>${esc(folder().split(/[\\/]+/).filter(Boolean).join(' > '))}</b> and tap <b>Save</b> (it remembers the folder next time). On <b>Android</b> choose <b>OneDrive</b>, then that folder.</li></ol>
   <p class="small"><b>What the labels mean:</b> <b>Waiting to send</b>: still only on this phone. <b>Saved</b>: the phone handed it over to be saved (the app can't see inside OneDrive, so it can't promise it arrived). <b>Audit Engine has it ✓</b>: Audit Engine says it came in (shown after you load a newer property list).</p>
+  <p class="small"><b>Deleting:</b> swipe a follow-up to the left and tap <b>Delete</b> (or open it and tap <b>Delete from this phone</b>). It only comes off this phone: anything already in OneDrive or Audit Engine stays. Tap <b>Undo</b> if you didn't mean it.</p>
   <p class="small">No signal? Send it anyway: OneDrive uploads it when you're back in signal. Or tap <b>Keep it on the phone and send later</b>, then <b>Send all</b>.</p>
   <button class="btn primary full" id="hx">Got it</button></div>`;
   document.body.appendChild(m); $('hx').onclick = () => m.remove();

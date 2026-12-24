@@ -69,9 +69,10 @@ h3{color:var(--navy);font-size:16px;margin:18px 2px 8px}h3::after{content:"";dis
 <input type="file" id="packFile" accept=".json,application/json" style="display:none">
 <input type="file" id="camera" accept="image/*" capture="environment" style="display:none">
 <input type="file" id="library" accept="image/*" multiple style="display:none">
+<script src="../app/swipe.js"></script>
 <script>
 'use strict';
-const APPVER = '1.10';
+const APPVER = '1.11';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const toast = m => { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 3000); };
@@ -137,12 +138,36 @@ async function home() {
     <button class="btn full" id="load">${PACK ? 'Load a newer property list' : 'Load properties'}</button></div>`;
   if (PACK) h += `<button class="btn primary full" id="new">New inspection</button>`;
   if (open.length) h += `<h3>In progress</h3><div class="card">${open.map(i => `<div class="item" data-id="${i.id}"><div><b>${esc(i.address)}</b><div class="small muted">${esc(i.type)} · ${dmy(i.date)}</div></div><span class="badge">${progress(i)}</span></div>`).join('')}</div>`;
-  if (done.length) h += `<h3>Saved</h3><div class="card">${done.map(i => `<div class="item" data-id="${i.id}"><div><b>${esc(i.address)}</b><div class="small muted">${esc(i.type)} · ${dmy(i.date)} · saved ${new Date(i.savedAt).toLocaleDateString('en-NZ')}</div></div><span class="badge done">Saved</span></div>`).join('')}<p class="small muted">Once Audit Engine has imported a saved inspection you can delete it here (open it, then Delete).</p></div>`;
+  if (done.length) h += `<h3>Saved</h3><div class="card">${done.map(i => `<div class="item" data-id="${i.id}"><div><b>${esc(i.address)}</b><div class="small muted">${esc(i.type)} · ${dmy(i.date)} · saved ${new Date(i.savedAt).toLocaleDateString('en-NZ')}</div></div><span class="badge done">Saved</span></div>`).join('')}<p class="small muted">Once Audit Engine has imported a saved inspection you can delete it here: swipe it to the left and tap Delete (or open it, then Delete).</p></div>`;
   h += `<p class="tag">Proud to be the best, not the biggest</p><p class="web">www.pukekorentalmanagers.co.nz</p><p class="small muted" style="text-align:center">Audit Engine Inspections ${APPVER}</p>`;
   $('main').innerHTML = h;
   $('load').onclick = () => $('packFile').click();
   if ($('new')) $('new').onclick = newInsp;
-  document.querySelectorAll('.item[data-id]').forEach(el => el.onclick = async () => { CUR = await inspGet(el.dataset.id); overview(); });
+  document.querySelectorAll('.item[data-id]').forEach(el => {
+    el.onclick = async () => { CUR = await inspGet(el.dataset.id); overview(); };
+    if (window.AESwipe) AESwipe.add(el, { onDelete: async () => delInsp(await inspGet(el.dataset.id)) }); // 1.11: swipe left to delete, as on an iPhone
+  });
+}
+// 1.11: delete an inspection from this phone only (never from OneDrive or Audit Engine), with Undo
+async function delInsp(i) {
+  if (!i) return;
+  const ph = [];
+  for (const r of i.rooms) for (const p of r.photos) { const x = await photoGet(p.id); if (x) ph.push(x); }
+  for (const x of ph) await photoDel(x.id);
+  await inspDel(i.id); await home();
+  const put = async () => { for (const x of ph) await photoPut(x); await inspPut(i); home(); };
+  const msg = i.savedAt ? 'Deleted from this phone. The saved copy in OneDrive stays.' : 'Deleted. It hadn\u2019t been saved to OneDrive.';
+  if (window.AESwipe) AESwipe.undo(msg, put); else toast(msg);
+}
+// 1.11: take a room out, with Undo (its photos come back too)
+async function delRoom(ri) {
+  const r = CUR.rooms[ri]; if (!r) return;
+  const ph = []; for (const p of r.photos) { const x = await photoGet(p.id); if (x) ph.push(x); }
+  for (const x of ph) await photoDel(x.id);
+  CUR.rooms.splice(ri, 1); await save(); await overview();
+  const cur = CUR;
+  const put = async () => { for (const x of ph) await photoPut(x); cur.rooms.splice(Math.min(ri, cur.rooms.length), 0, r); CUR = cur; await save(); overview(); };
+  if (window.AESwipe) AESwipe.undo(r.name + ' removed.', put); else toast(r.name + ' removed');
 }
 function progress(i) {
   let n = 0, t = 0;
@@ -213,7 +238,7 @@ async function overview() {
     <button class="btn full" id="addRoom">+ Add a room</button>
     <label>Recommendations / comments for the owner</label><textarea id="gen" rows="4">${esc(CUR.general)}</textarea>
     <button class="btn danger full" id="del" style="margin-top:20px">Delete this inspection</button>`;
-  document.querySelectorAll('.item[data-r]').forEach(el => el.onclick = () => room(+el.dataset.r));
+  document.querySelectorAll('.item[data-r]').forEach(el => { el.onclick = () => room(+el.dataset.r); if (window.AESwipe) AESwipe.add(el, { label: 'Remove', onDelete: () => delRoom(+el.dataset.r) }); });
   $('gen').onchange = async () => { CUR.general = $('gen').value; await save(); };
   $('addRoom').onclick = async () => {
     const name = prompt('Room name (e.g. Bedroom 4, Garage, Sleepout)'); if (!name) return;
@@ -222,11 +247,7 @@ async function overview() {
     CUR.rooms.push({ name: name.trim(), notes: '', photos: [], items: feats.map(f => ({ feature: f, status: '', comment: '', wo: false, lastStatus: '', lastComment: '' })) });
     await save(); room(CUR.rooms.length - 1);
   };
-  $('del').onclick = async () => {
-    if (!confirm('Delete this inspection and its photos from this phone?' + (CUR.savedAt ? '' : ' It hasn\u2019t been saved to OneDrive yet.'))) return;
-    for (const r of CUR.rooms) for (const ph of r.photos) await photoDel(ph.id);
-    await inspDel(CUR.id); home();
-  };
+  $('del').onclick = () => delInsp(CUR);
   bar('<button class="btn primary" id="fin">Finish &amp; save</button>');
   $('fin').onclick = finish;
 }
@@ -264,11 +285,19 @@ async function room(ri) {
   document.querySelectorAll('[data-c]').forEach(t => { t.onchange = async () => { r.items[+t.dataset.c].comment = t.value; await save(); }; });
   $('notes').onchange = async () => { r.notes = $('notes').value; await save(); };
   $('asLast').onclick = async () => { let n = 0; r.items.forEach(it => { if (!it.status && it.lastStatus) { it.status = it.lastStatus; n++; } }); await save(); toast(n + ' set'); room(ri); };
-  document.querySelectorAll('[data-fx]').forEach(b => b.onclick = async () => { const it = r.items[+b.dataset.fx]; if (!confirm('Remove ' + it.feature + ' from ' + r.name + '? It won\u2019t come up in the next inspection either.')) return; r.items.splice(+b.dataset.fx, 1); await save(); room(ri); });
+  // 1.11: ✕ or swipe left removes a feature, with Undo (no question first)
+  const delFeat = async k => {
+    const it = r.items[k]; if (!it) return;
+    const y = window.scrollY; r.items.splice(k, 1); await save(); await room(ri); window.scrollTo(0, y);
+    const put = async () => { r.items.splice(Math.min(k, r.items.length), 0, it); await save(); const y2 = window.scrollY; await room(ri); window.scrollTo(0, y2); };
+    if (window.AESwipe) AESwipe.undo(it.feature + ' removed. It won\u2019t come up next time either.', put); else toast(it.feature + ' removed');
+  };
+  document.querySelectorAll('[data-fx]').forEach(b => b.onclick = () => delFeat(+b.dataset.fx));
+  if (window.AESwipe) document.querySelectorAll('.feat[data-k]').forEach(el => AESwipe.add(el, { label: 'Remove', onDelete: () => delFeat(+el.dataset.k) }));
   document.querySelectorAll('[data-fn]').forEach(b => b.onclick = async () => { const it = r.items[+b.dataset.fn]; const n = prompt('Feature name', it.feature); if (!n || !n.trim()) return; it.feature = n.trim(); await save(); room(ri); });
   $('addF').onclick = async () => { const f = prompt('Feature (e.g. Heat pump, Smoke alarm)'); if (!f) return; r.items.push({ feature: f.trim(), status: '', comment: '', wo: false, lastStatus: '', lastComment: '' }); await save(); room(ri); };
   $('ren').onclick = async () => { const n = prompt('Room name', r.name); if (!n) return; r.name = n.trim(); await save(); room(ri); };
-  $('rm').onclick = async () => { if (!confirm('Remove ' + r.name + ' from this inspection?')) return; for (const ph of r.photos) await photoDel(ph.id); CUR.rooms.splice(ri, 1); await save(); overview(); };
+  $('rm').onclick = () => delRoom(ri);
   $('cam').onclick = multiCam;
   $('lib').onclick = () => $('library').click();
   const next = CUR.rooms[ri + 1];
