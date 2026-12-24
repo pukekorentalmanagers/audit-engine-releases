@@ -1,6 +1,6 @@
 {
-  "version": "3.73",
-  "notes": "New: a Work orders app in the Audit Engine phone app. A tenant rang, or you spotted something at a visit? Tap Work orders, take a photo and the property is found from where it was taken (one tap changes it). Say what's wrong, then Send it now: the supplier is suggested, the email opens ready with the photos, and it gets its own phone number (WO-P…, the same run as inspections). It's recorded on the property here by itself, so nothing asks you to send it again. If it can't go now, tap Audit Engine to finish: it becomes a follow-up on the property with a Work order button, everything filled in and the photos attached. To practise: training mode has two phone jobs waiting in Due now and on the Work orders list.",
+  "version": "3.74",
+  "notes": "New: Do next at the top of Home. It shows the one job to do next, the most important first: legal deadlines (a bond to lodge, a pet request to answer, the last day for the Tribunal, an inspection notice, a fixed term to decide, the late rent step for today) by days left, then anything red, then follow-ups and work orders past their day, then blue checks. Click the dark button to go straight to it; once it's done it goes by itself and the next one shows. Skip for now puts a job at the end of the line for today. Also has everything in 3.73.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
@@ -13,6 +13,6 @@
     "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
     "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
     "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)",
-    "Workflow rules throughout Audit Engine: the most important job first on Home"
+    "Workflow rules throughout Audit Engine: a follow-up day offered whenever you ask someone for something, finish lines on the older property lists, fix a date or number right on the check, and follow-ups grouped by property"
   ]
 }
