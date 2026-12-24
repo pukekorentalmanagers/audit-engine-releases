@@ -1,6 +1,6 @@
 {
- "version": "3.52",
- "notes": "3.52: your property folders stay where they are. The first-time set-up now recommends Use them where they are, so OneDrive links you've shared with owners or tenants keep working; copying them into the Audit Engine folder is still there but warns you first that shared links would keep pointing at the old folders. Training mode now always keeps its practice folder (Audit Engine Training) inside your Audit Engine folder, with no folder to choose; a training folder from before is moved there with your practice work. Practice files are never counted as real properties, backed up with real files or copied in by the set-up.",
+ "version": "3.53",
+ "notes": "3.53: press T for today. In any date box in Audit Engine, press the T key and today's date goes in; in a time box you get the time now, and in a date-and-time box you get both. Typing a t in ordinary text boxes works as normal. Rest the mouse on a date box for a reminder, and there's a new tip in the tips. Training mode: open the note or call window and try it in the Day and Time boxes.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
