@@ -1,6 +1,6 @@
 {
- "version": "3.82",
- "notes": "The Listing snip icon is now exactly the drawing you chose: a yellow square with a dashed blue frame, a house and scissors. Also in this update (3.81): finish lines on the property checklists. Every step of the older property checklists now says in green what \"Done means\", and steps that end in a document have an optional Attach the proof button that files it through the filing cabinet.",
+ "version": "3.83",
+ "notes": "The built-in help now protects how Audit Engine works. The manual, the section help, the tips and the Help page say what to click and what to do, without people's names, version history, internal file names or the inside rules Audit Engine uses to match and read things. The help is just as useful for using the program, and a check stops these details creeping back in future updates. The AI help file carries more of the manual as a result.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
