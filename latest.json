@@ -1,19 +1,19 @@
 {
-  "version": "4.08",
-  "notes": "Audit Engine now keeps your place. When you close a window (with Save, Cancel or any other button), or the page you're on is redrawn (for example Check again, or after a save), the page stays exactly where you were, with the same sections open. Going to another page still starts at the top, and Take me there and the way back bar still go to their own spot.",
-  "exe": "Audit Engine.exe",
-  "mac": "Audit Engine Mac",
-  "revoked": [],
-  "coming": [
-    "3D Walkthrough, compatible with TradeMe",
-    "Phone app: the calendar (mark things done or move them on the phone), in the one Audit Engine phone app",
-    "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
-    "An Owner's Portal",
-    "A Tenant's Portal (Request maintenance, etc)",
-    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
-    "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
-    "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)",
-    "An optional Send to Xero button: email a receipt or bill straight to the office's Xero inbox, for offices that run Xero themselves"
-  ],
-  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
+ "version": "4.09",
+ "notes": "Bond receipts. When the tenants pay a bond (or pet bond) to the office, their receipt now opens as soon as you record the day the money came in. It is dated the day it's written (never backdated), shows the day the money was received, and carries your signature picture (you're told if none is saved). It counts as given once you email it (Yes, I sent it records the date) or mark it Handed over on paper; you can change the date in Change…. Received by the office now starts empty: type the day, choose Paid: I'll find the day later, or Not paid yet, each with a reminder. Missed receipts, old ones included: Tenancies > Bonds > Show: Receipts to give, with Receipt… or Already given…; they are also on Housekeeping and turn the Bond records check blue. Each bond still to lodge gets a Lodge by follow-up 5 working days before its deadline, which ticks itself off once it's lodged. Once the bond number is recorded you're offered a short email giving it to the tenants. The pet bond window now suggests the pet bond from the pet consent. The Bond in and New tenant checklists have the receipt as its own step.",
+ "exe": "Audit Engine.exe",
+ "mac": "Audit Engine Mac",
+ "revoked": [],
+ "coming": [
+  "3D Walkthrough, compatible with TradeMe",
+  "Phone app: the calendar (mark things done or move them on the phone), in the one Audit Engine phone app",
+  "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
+  "An Owner's Portal",
+  "A Tenant's Portal (Request maintenance, etc)",
+  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
+  "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
+  "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)",
+  "An optional Send to Xero button: email a receipt or bill straight to the office's Xero inbox, for offices that run Xero themselves"
+ ],
+ "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
 }
