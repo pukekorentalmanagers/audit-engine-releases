@@ -132,7 +132,7 @@ $('packFile').onchange = async e => {
   try {
     const p = JSON.parse(await f.text());
     if (!p.properties) throw new Error('That isn\u2019t the property list (Inspection pack.json)');
-    await packSet(p); PACK = p; folders(p);
+    await packSet(p); PACK = p; folders(p); localStorage.setItem('ae.packLoaded', String(Date.now())); // 1.6: Start inspection doesn't ask again straight after
     for (const fr of Object.values(frames)) { try { fr.contentWindow.postMessage({ ae: 'pack' }, location.origin); } catch (er) {} }
     toast(`Updated: ${p.properties.length} properties`); drawHome(); drawNav();
   } catch (err) { toast('Couldn\u2019t read that file: ' + err.message); }
@@ -157,6 +157,10 @@ function drawHome() {
 // the apps tell this page how much work they're holding (shown as a red number on their button)
 window.addEventListener('message', e => {
   if (e.origin === location.origin && e.data && e.data.ae === 'go') { show(e.data.app === 'home' || !APPS.some(a => a.id === e.data.app) ? 'home' : e.data.app); return; } // 1.1: "update it on Home"
+  if (e.origin === location.origin && e.data && e.data.ae === 'packed') { // 1.6: Inspections updated the property list on Start inspection
+    packGet().then(p => { PACK = p || PACK; folders(PACK); for (const fr of Object.values(frames)) { if (fr.contentWindow !== e.source) { try { fr.contentWindow.postMessage({ ae: 'pack' }, location.origin); } catch (er) {} } } drawNav(); if (CUR === 'home') drawHome(); });
+    return;
+  }
   if (e.origin !== location.origin || !e.data || e.data.ae !== 'badge') return;
   BADGE[e.data.app] = +e.data.n || 0; drawNav(); if (CUR === 'home') drawHome();
 });

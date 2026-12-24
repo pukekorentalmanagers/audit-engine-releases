@@ -1,6 +1,6 @@
 {
- "version": "3.64",
- "notes": "A way back from every list. When Housekeeping, My to-do list, the audit results, Follow-ups, the Diary, Help or another list sends you to a page, a bar at the top of that page says where you came from and what you went to do. It stays in sight as you scroll. When you've done it, click Back to Housekeeping (or the list you came from): the list opens where you were, with that line highlighted, and anything you fixed has already gone. On My to-do list you can tick the item and go back in one click. From Help, your question and its answers come back too. This follows the workflow rule \"never lose your place\".",
+ "version": "3.65",
+ "notes": "New: Before you leave. Every property now has a short list of the most important things to check before you leave an inspection: your own reminders, open follow-ups, work done since the last inspection (was it finished properly?), jobs still open, what the last inspection found, and notes and calls since then. It shows on your phone at the top of the inspection, and again when you tap Finish & save if anything isn't ticked. Tap the circle once it's checked, or the words to add a note. Only you see it: it never goes in the report or the owner's email. Add your own reminders in the property's Inspections section (+ Add), or tick 'Check this at the next inspection' when you log a note or call. Also on the phone: Start inspection now brings in the latest property list first (choose Inspection pack.json), and tells you plainly if it can't be read. (3.64, the way back bar from every list, is included.)",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],

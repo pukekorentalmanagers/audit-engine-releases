@@ -59,6 +59,12 @@ h3{color:var(--navy);font-size:16px;margin:18px 2px 8px}h3::after{content:"";dis
 .cam .ctl button{font:inherit}.cam .x{background:none;border:0;color:#fff;font-size:16px;padding:10px;min-width:90px;text-align:left}
 .cam .shut{width:74px;height:74px;border-radius:50%;background:#fff;border:5px solid #9aa5ad;flex:none}.cam .shut:active{background:#ddd}
 .cam .use{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 12px;font-size:15px;min-width:90px}.cam .use:disabled{background:#444;color:#999}
+/* 1.14: Before you leave */
+.leave{border:2px solid var(--navy)}.leave h4{margin:0 0 2px;color:var(--navy);font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lv{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}.lv:first-of-type{border-top:0}
+.lv .tick{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--navy);background:#fff;color:#fff;font-size:17px;line-height:26px;text-align:center;padding:0}
+.lv.done .tick{background:var(--ok);border-color:var(--ok)}.lv.done .tx{color:var(--muted);text-decoration:line-through}
+.lv .tx{flex:1;min-width:0}.lv .mr{font-size:12px;color:var(--muted)}.lv .nt{font-size:13px;color:var(--blue);margin-top:2px}
 .cam .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
 </style>
 </head>
@@ -72,7 +78,7 @@ h3{color:var(--navy);font-size:16px;margin:18px 2px 8px}h3::after{content:"";dis
 <script src="../app/swipe.js"></script>
 <script>
 'use strict';
-const APPVER = '1.13';
+const APPVER = '1.14';
 // 1.13 (Liam): the full OneDrive path of the Phone Inspections folder, from Audit Engine's link or the property list
 const PKF = () => 'OneDrive > ' + (localStorage.getItem('ae.packFolder') || '… > Audit Engine > Input > Phone App').split(/[\\/]+/).filter(Boolean).join(' > ');
 // 1.13: inside the one phone app the property list is updated once, on its Home page, for every app
@@ -181,15 +187,28 @@ function progress(i) {
   i.rooms.forEach(r => r.items.forEach(it => { t++; if (it.status) n++; }));
   return `${n}/${t}`;
 }
+// 1.14: read a chosen property list (plain words when it can't be read)
+async function readPack(f) {
+  let p;
+  try { p = JSON.parse(await f.text()); } catch (e) { throw new Error('\u201c' + (f.name || 'that file') + '\u201d couldn\u2019t be read. If OneDrive is still downloading it, wait a moment and try again.'); }
+  if (!p || !Array.isArray(p.properties)) throw new Error('\u201c' + (f.name || 'that file') + '\u201d isn\u2019t the property list. Choose Inspection pack.json.');
+  return p;
+}
+async function usePack(p) {
+  await kvSet('pack', p); PACK = p; localStorage.setItem('ae.packLoaded', String(Date.now()));
+  try { if (INAPP) parent.postMessage({ ae: 'packed' }, location.origin); } catch (e) {} // the one app's Home and other apps use it too
+}
+let PICK = null; // 1.14: Start inspection is waiting for the property list to be chosen
 $('packFile').onchange = async e => {
   const f = e.target.files[0]; e.target.value = '';
+  if (PICK) { const k = PICK; PICK = null; return k(f); }
   if (!f) return;
   try {
-    const p = JSON.parse(await f.text());
-    if (!p.properties) throw new Error('That isn\u2019t an inspection pack');
-    await kvSet('pack', p); toast(`Loaded ${p.properties.length} properties`); home();
-  } catch (err) { toast('Couldn\u2019t read that file: ' + err.message); }
+    const p = await readPack(f);
+    await usePack(p); toast(`Loaded ${p.properties.length} properties`); home();
+  } catch (err) { toast(err.message, 6000); }
 };
+$('packFile').addEventListener('cancel', () => { if (PICK) { const k = PICK; PICK = null; k(null); } });
 
 // ---------- new inspection ----------
 function newInsp() {
@@ -205,17 +224,32 @@ function newInsp() {
   };
   $('q').oninput = draw; draw();
 }
+// 1.14: how old the property list is, on the start screen (the Before you leave list comes with it). The phone
+// can't reopen the OneDrive file by itself, so a gentle nudge to update it when it's over 12 hours old.
+function listWhen(made) {
+  if (!made) return 'an unknown time';
+  const h = (Date.now() - Date.parse(made)) / 36e5;
+  const ago = h < 1 ? Math.max(1, Math.round(h * 60)) + ' min ago' : h < 48 ? Math.round(h) + ' hour' + (Math.round(h) === 1 ? '' : 's') + ' ago' : Math.round(h / 24) + ' days ago';
+  return new Date(made).toLocaleString('en-NZ', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) + ', ' + ago;
+}
+function packAge() {
+  if (!PACK || !PACK.made) return '';
+  return `<p class="small muted" style="margin:0 2px 10px">Property list on this phone: from ${esc(listWhen(PACK.made))}. Start inspection brings in the latest first.</p>`;
+}
 function startFor(p) {
+  const P0 = p;
   setTitle(p.address, newInsp);
   $('main').innerHTML = `<div class="card"><b>${esc(p.address)}</b><div class="small muted">${esc(p.tenants || '')}</div>
     <label>Type</label><select id="type"><option>Routine</option><option>Ingoing</option><option>Exit</option></select>
     <label>Date</label><input type="date" id="date" value="${isoDay(new Date())}">
     <label>Inspected by</label><input id="who" value="${esc(localStorage.getItem('who') || PACK.inspector || '')}">
     <label>Tenant(s)</label><input id="ten" value="${esc(p.tenants || '')}">
-    <p class="small muted" id="srcNote"></p></div>`;
+    <p class="small muted" id="srcNote"></p></div>
+    ${packAge()}<div id="pkMsg"></div>
+    ${(p.checks || []).length ? `<div class="card leave"><h4>🔎 Before you leave: ${p.checks.length} thing${p.checks.length === 1 ? '' : 's'} to check</h4><div class="small muted">${p.checks.slice(0, 4).map(c => esc(c.text)).join('<br>')}${p.checks.length > 4 ? '<br>…and ' + (p.checks.length - 4) + ' more' : ''}</div><div class="small muted" style="margin-top:6px">The list is at the top of the inspection. Only you see it: it never goes in the report.</div></div>` : ''}`;
   // 1.2: routine inspections carry on from the last routine one (filled in, edit what's changed);
   // ingoing/exit (full) inspections from the last full one, every feature to be checked again.
-  const src = t => t === 'Routine'
+  const src = (t, p = P0) => t === 'Routine'
     ? (p.rooms && p.rooms.length ? { rooms: p.rooms, date: p.lastDate, from: p.lastFrom, type: p.lastType, prefill: !!p.lastDate } : null)
     : (p.fullRooms && p.fullRooms.length ? { rooms: p.fullRooms, date: p.fullDate, from: p.fullFrom, type: p.fullType, prefill: false }
       : p.rooms && p.rooms.length && p.lastDate ? { rooms: p.rooms, date: p.lastDate, from: p.lastFrom, type: p.lastType, prefill: false } : null);
@@ -223,13 +257,41 @@ function startFor(p) {
     $('srcNote').innerHTML = x && x.date ? `Rooms and features come from the ${esc((x.type || 'last').toLowerCase())} inspection on ${dmy(x.date)}${x.from ? ' (' + esc(x.from) + ')' : ''}. ${x.prefill ? 'Last time\u2019s results are filled in: change only what\u2019s different.' : 'Every feature starts blank, with last time\u2019s result shown under it.'}` : 'No earlier inspection: starting from the standard room list.'; };
   $('type').onchange = note; note();
   bar('<button class="btn primary" id="go">Start inspection</button>');
-  $('go').onclick = async () => {
+  // 1.14 (Liam): Start inspection updates the property list first, so the Before you leave list has the latest from
+  // the computer. The phone can't open the OneDrive file by itself, so the file chooser opens: choose
+  // Inspection pack.json (top of Recents). Not asked again within 15 minutes of an update. If it can't be read, or
+  // isn't chosen, it says so and carries on with the list on the phone.
+  const msg = (h) => { $('pkMsg').innerHTML = h; };
+  $('go').onclick = () => {
     localStorage.setItem('who', $('who').value.trim());
+    const fresh = Date.now() - (+localStorage.getItem('ae.packLoaded') || 0) < 15 * 60e3;
+    if (fresh) return begin(p, '');
+    const was = PACK.made;
+    msg(`<div class="card" style="border-color:#9fbbe0;background:#eaf1fa"><b>Updating the property list…</b><div class="small">Choose <b>Inspection pack.json</b> (at the top of <b>Recents</b>, or Browse &gt; ${esc(PKF())}).</div><button class="btn full" id="pkSkip">Start with the list on this phone (${esc(listWhen(was))})</button></div>`);
+    $('pkSkip').onclick = () => { PICK = null; begin(p, 'Not updated: using the property list on this phone, from ' + listWhen(was) + '.'); };
+    PICK = async f => {
+      if (!f) { msg(`<div class="card" style="border-color:#f0c36d;background:#fff6e5"><div class="small"><b>No file chosen.</b> The property list on this phone is from ${esc(listWhen(was))}.</div><div class="row"><button class="btn" id="pkAgain" style="flex:1">Try again</button><button class="btn primary" id="pkGo" style="flex:1">Start with it</button></div></div>`); $('pkAgain').onclick = () => $('go').click(); $('pkGo').onclick = () => begin(p, 'Not updated: using the property list on this phone, from ' + listWhen(was) + '.'); return; }
+      let np;
+      try { np = await readPack(f); } catch (err) {
+        msg(`<div class="card" style="border-color:#e5a0a5;background:#fdecee"><div class="small"><b>The latest property list couldn\u2019t be read.</b> ${esc(err.message)}</div><div class="small" style="margin-top:4px">The list on this phone is from ${esc(listWhen(was))}.</div><div class="row"><button class="btn" id="pkAgain" style="flex:1">Try again</button><button class="btn primary" id="pkGo" style="flex:1">Start with it</button></div></div>`);
+        $('pkAgain').onclick = () => $('go').click(); $('pkGo').onclick = () => begin(p, 'The latest property list couldn\u2019t be read: using the one on this phone, from ' + listWhen(was) + '.'); return;
+      }
+      const older = was && np.made && Date.parse(np.made) < Date.parse(was);
+      if (!older) await usePack(np);
+      const q = (PACK.properties || []).find(x => x.id === p.id);
+      if (!q) { msg(`<div class="card" style="border-color:#f0c36d;background:#fff6e5"><div class="small"><b>${esc(p.address)} isn\u2019t in the latest property list</b> (it may have been moved or renamed on the computer).</div><button class="btn primary full" id="pkGo">Start it anyway</button></div>`); $('pkGo').onclick = () => begin(p, 'This property wasn\u2019t in the latest property list.'); return; }
+      toast(older ? 'That file is older than the list on this phone, so the phone\u2019s list was kept' : 'Property list updated (' + listWhen(PACK.made) + ')', 4000);
+      begin(q, older ? 'The chosen file was older than the list on this phone (OneDrive may not have downloaded the newest copy yet), so the phone\u2019s list from ' + listWhen(was) + ' was used.' : '');
+    };
+    $('packFile').click();
+  };
+  const begin = async (p, packNote) => {
+    PICK = null;
     const pos = await locate();
-    CUR = { id: uid(), v: 1, propertyId: p.id, address: p.address, tenants: $('ten').value.trim(), type: $('type').value, date: $('date').value,
+    CUR = { id: uid(), v: 1, propertyId: p.id, packMade: PACK.made || '', packNote: packNote || '', address: p.address, tenants: $('ten').value.trim(), type: $('type').value, date: $('date').value,
       inspector: $('who').value.trim(), started: new Date().toISOString(), lat: pos ? pos.lat : 0, lon: pos ? pos.lon : 0, general: '',
-      rooms: [] };
-    const x = src(CUR.type), pre = x && x.prefill;
+      rooms: [], checks: (p.checks || []).map(c => ({ id: c.id, kind: c.kind, text: c.text, more: c.more || '', done: false, note: '' })) }; // 1.14: Before you leave
+    const x = src(CUR.type, p), pre = x && x.prefill;
     CUR.rooms = (x ? x.rooms : PACK.template).map(r => ({ name: r.room, notes: '', photos: [], items: r.features.map(f => ({ feature: f.feature, status: pre ? (f.status || '') : '', comment: pre ? (f.comment || '') : '', wo: false, lastStatus: f.status || '', lastComment: f.comment || '' })) }));
     await save(); overview();
   };
@@ -240,11 +302,14 @@ async function overview() {
   clearUrls(); window.scrollTo(0, 0);
   setTitle(CUR.address, home);
   const roomLine = (r, i) => { const n = r.items.filter(x => x.status).length; return `<div class="item" data-r="${i}"><div><b>${esc(r.name)}</b><div class="small muted">${r.items.length} features${r.photos.length ? ' · ' + r.photos.length + ' photo(s)' : ''}${r.items.some(x => x.wo) ? ' · WO' : ''}${r.items.some(x => x.wt) ? ' · WT' : ''}</div></div><span class="badge ${n === r.items.length && n ? 'done' : ''}">${n}/${r.items.length}</span></div>`; };
-  $('main').innerHTML = `<div class="small muted" style="margin-bottom:8px">${esc(CUR.type)} inspection · ${dmy(CUR.date)}${CUR.savedAt ? ' · <b>saved</b>' : ''}</div>
+  $('main').innerHTML = `<div class="small muted" style="margin-bottom:8px">${esc(CUR.type)} inspection · ${dmy(CUR.date)}${CUR.savedAt ? ' · <b>saved</b>' : ''}${CUR.packMade ? ' · property list from ' + esc(listWhen(CUR.packMade)) : ''}</div>
+    ${CUR.packNote ? `<div class="card" style="border-color:#f0c36d;background:#fff6e5;padding:8px 10px"><div class="small">${esc(CUR.packNote)}</div></div>` : ''}
+    <div id="leave"></div>
     <div class="card">${CUR.rooms.map(roomLine).join('')}</div>
     <button class="btn full" id="addRoom">+ Add a room</button>
     <label>Recommendations / comments for the owner</label><textarea id="gen" rows="4">${esc(CUR.general)}</textarea>
     <button class="btn danger full" id="del" style="margin-top:20px">Delete this inspection</button>`;
+  leaveCard($('leave'), false);
   document.querySelectorAll('.item[data-r]').forEach(el => { el.onclick = () => room(+el.dataset.r); if (window.AESwipe) AESwipe.add(el, { label: 'Remove', onDelete: () => delRoom(+el.dataset.r) }); });
   $('gen').onchange = async () => { CUR.general = $('gen').value; await save(); };
   $('addRoom').onclick = async () => {
@@ -400,7 +465,58 @@ function makeZip(files) { // [{name, data: Uint8Array}] stored, no compression
   e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, csize, true); e.setUint32(16, off, true);
   return new Blob([...parts, ...central, e.buffer], { type: 'application/zip' });
 }
-async function finish() {
+// ---------- 1.14 (Liam): Before you leave ----------
+// The most important things to check before leaving: his own reminders, open follow-ups, work done since the
+// last inspection, jobs still open, what the last inspection found, notes and calls since then (from Audit
+// Engine). Tap the circle when it's checked; tap the words to write a note. Private: never in the report.
+const LVI = { mine: '🔎', followup: '⏰', job: '🔧', open: '🛠', last: '↩', note: '💬', pinned: '📌' };
+let LVALL = ''; // the inspection whose whole list is open
+function leaveCard(el, onFinish) {
+  if (!el || !CUR) return;
+  CUR.checks = CUR.checks || [];
+  const cs = CUR.checks, left = cs.filter(c => !c.done).length;
+  let show = onFinish ? cs.map((c, i) => [c, i]).filter(([c]) => !c.done) : cs.map((c, i) => [c, i]);
+  const many = !onFinish && LVALL !== CUR.id && show.length > 5; // a long list shows the first few; Show all opens the rest
+  if (many) show = show.filter(([c]) => !c.done).slice(0, 4);
+  el.innerHTML = `<div class="card leave"><h4><span>🔎 Before you leave</span><span class="badge ${cs.length && !left ? 'done' : ''}">${cs.length - left}/${cs.length}</span></h4>
+    <div class="small muted" style="margin-bottom:4px">${onFinish ? (left ? 'Still to check before you go:' : 'All checked.') : cs.length ? 'Tap the circle once it\u2019s checked, or the words to add a note. Only you see these: they never go in the report.' : 'Nothing from Audit Engine for this property. Add anything you want to remember to check before you go.'}</div>
+    ${show.map(([c, i]) => `<div class="lv ${c.done ? 'done' : ''}" data-lv="${i}"><button class="tick" data-tk="${i}" aria-label="Checked">${c.done ? '✓' : ''}</button><div class="tx" data-tn="${i}"><div>${LVI[c.kind] || '•'} ${esc(c.text)}</div>${c.more ? `<div class="mr">${esc(c.more)}</div>` : ''}${c.note ? `<div class="nt">📝 ${esc(c.note)}</div>` : ''}</div></div>`).join('')}
+    ${many ? `<button class="btn full" id="lvAll">Show all ${cs.length}</button>` : ''}<button class="btn full" id="lvAdd">+ Something to check before I go</button></div>`;
+  if (el.querySelector('#lvAll')) el.querySelector('#lvAll').onclick = () => { LVALL = CUR.id; leaveCard(el, onFinish); };
+  const redraw = () => { const y = window.scrollY; leaveCard(el, onFinish); window.scrollTo(0, y); };
+  el.querySelectorAll('[data-tk]').forEach(b => b.onclick = async () => { const c = cs[+b.dataset.tk]; c.done = !c.done; await save(); if (navigator.vibrate) navigator.vibrate(15); redraw(); });
+  el.querySelectorAll('[data-tn]').forEach(t => t.onclick = () => leaveNote(+t.dataset.tn, redraw));
+  if (window.AESwipe) el.querySelectorAll('.lv[data-lv]').forEach(row => { const c = cs[+row.dataset.lv]; if (c && c.added) AESwipe.add(row, { onDelete: async () => { const i = cs.indexOf(c); if (i < 0) return; cs.splice(i, 1); await save(); redraw(); AESwipe.undo('Taken off the list.', async () => { cs.splice(Math.min(i, cs.length), 0, c); await save(); redraw(); }); } }); });
+  el.querySelector('#lvAdd').onclick = async () => { const t = prompt('What do you want to check before you go? (e.g. Look at the gutter over the back door)'); if (!t || !t.trim()) return; cs.push({ id: 'phone:' + uid(), kind: 'mine', text: t.trim(), more: 'Added during this inspection', done: false, note: '', added: true }); await save(); redraw(); };
+}
+// a note on one line: kept with the inspection's data only. "Add to the owner comments" copies it into the report on purpose.
+function leaveNote(i, after) {
+  const c = CUR.checks[i]; if (!c) return;
+  const ov = document.createElement('div'); ov.className = 'cam'; ov.style.background = 'rgba(0,0,0,.45)'; ov.style.justifyContent = 'flex-end';
+  ov.innerHTML = `<div class="card" style="margin:0;border-radius:14px 14px 0 0;color:var(--ink);padding-bottom:calc(env(safe-area-inset-bottom) + 14px)"><b>${esc(c.text)}</b>${c.more ? `<div class="small muted">${esc(c.more)}</div>` : ''}
+    <label>Your note (only you see it)</label><textarea id="lvT" rows="3" placeholder="e.g. Tap fixed, no more drips">${esc(c.note || '')}</textarea>
+    <label class="row" style="color:var(--ink);font-size:15px;margin-top:10px"><input type="checkbox" id="lvD" style="width:auto" ${c.done ? 'checked' : ''}> Checked</label>
+    <div class="row" style="margin-top:10px"><button class="btn" id="lvR" style="flex:1">Add to the owner comments</button><button class="btn primary" id="lvS" style="flex:1">Done</button></div>
+    <div class="small muted" style="margin-top:6px">The owner comments go in the report. Use that button only for something the owner should see.</div></div>`;
+  document.body.appendChild(ov);
+  const keep = async () => { c.note = $('lvT').value.trim(); c.done = $('lvD').checked; await save(); };
+  ov.onclick = async e => { if (e.target === ov) { await keep(); ov.remove(); after(); } };
+  $('lvS').onclick = async () => { await keep(); ov.remove(); after(); };
+  $('lvR').onclick = async () => { await keep(); const t = c.note || c.text; CUR.general = (CUR.general ? CUR.general.trim() + '\n' : '') + t; if ($('gen')) $('gen').value = CUR.general; await save(); ov.remove(); toast('Added to the owner comments (in the report)'); after(); };
+  setTimeout(() => $('lvT').focus(), 50);
+}
+// Finish & save: if anything isn't ticked, the list comes up first (one tap to tick, or Save anyway).
+function leaveFirst() {
+  window.scrollTo(0, 0);
+  setTitle('Before you leave', overview);
+  $('main').innerHTML = `<div id="leave"></div>`;
+  leaveCard($('leave'), true);
+  bar('<button class="btn" id="lvBack">Back to the rooms</button><button class="btn primary" id="lvGo">Finish &amp; save</button>');
+  $('lvBack').onclick = overview;
+  $('lvGo').onclick = () => finish(true);
+}
+async function finish(pastLeave) {
+  if (pastLeave !== true && (CUR.checks || []).some(c => !c.done) && !$('lvGo')) return leaveFirst();
   const left = CUR.rooms.reduce((a, r) => a + r.items.filter(x => !x.status).length, 0);
   if (left && !confirm(`${left} feature(s) have no condition yet. Save anyway?`)) return;
   if (!CUR.finished || !CUR.savedAt) CUR.finished = new Date().toISOString();
@@ -416,6 +532,7 @@ async function finish() {
       out.rooms[ri].photos[k] = { file: name, time: CUR.rooms[ri].photos[k].time, lat: CUR.rooms[ri].photos[k].lat, lon: CUR.rooms[ri].photos[k].lon };
     }
   }
+  out.checks = (CUR.checks || []).map(c => Object.assign({ id: c.id, kind: c.kind, text: c.text, more: c.more || '', done: !!c.done, note: c.note || '' }, c.added ? { added: true } : {})); // 1.14: private, kept out of the report
   delete out.updated; delete out.savedAt;
   files.unshift({ name: 'inspection.json', data: new TextEncoder().encode(JSON.stringify(out, null, 1)) });
   const fname = `Inspection - ${CUR.address.replace(/[\\/:*?"<>|]/g, '-')} - ${CUR.date.replace(/-/g, '.')}.zip`;
