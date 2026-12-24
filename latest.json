@@ -1,6 +1,6 @@
 {
- "version": "3.53",
- "notes": "3.53: press T for today. In any date box in Audit Engine, press the T key and today's date goes in; in a time box you get the time now, and in a date-and-time box you get both. Typing a t in ordinary text boxes works as normal. Rest the mouse on a date box for a reminder, and there's a new tip in the tips. Training mode: open the note or call window and try it in the Day and Time boxes.",
+ "version": "3.54",
+ "notes": "3.54: fill in the tenants' details from the tenancy agreement. Open the Tenancy section on a property: at the top are Open the agreement and Fill in from the agreement. Audit Engine reads the agreement (scans too, with Windows reading) and shows what it found beside what you have, so nothing you typed is changed unless you tick it. Anything filled in this way has a blue 'to check' mark: click it to confirm, or Confirm all once you've checked the agreement. Letters warn you while details are still to check. Address for service now shows in the Tenancy section with the property address suggested, the Name after 'Hi' is suggested from the tenants' first names, and pets allowed in the agreement go into Pets… to check. Training mode: the practice agreements have tenant details and a pet to try it on.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
