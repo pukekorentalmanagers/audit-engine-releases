@@ -1,6 +1,6 @@
 {
- "version": "3.78",
- "notes": "New: ask your own AI about Audit Engine. Help > AI help file downloads a help file to give the AI you already use (Google NotebookLM is the best free choice; ChatGPT, Claude and Gemini work too). Add it once, then ask in your own words and it answers step by step with the exact buttons to click. There's a full file and a lite file for free accounts with smaller limits. The AI says which version its file is for, so you can download a new one after each update. The file explains how to use Audit Engine, never how it's made, and asks people not to put tenants' or owners' details into an AI. A note on Home, the set-up and Training mode point new users to it. Also has everything in 3.77 (a follow-up day whenever you ask someone for something) and 3.76.",
+ "version": "3.79",
+ "notes": "New name and new icons. The snip tool in the toolbar is now called Listing snip, with a new icon: a yellow square with a house and scissors. It's for your daily Trade Me listings, and everything you snip goes straight into New Listings. The Work orders icon is now a job sheet with a spanner (instead of the hard hat), so it can't be mixed up with the Inspections clipboard. The phone app's Work orders button has the same new picture. Also in this update: 3.77 (a follow-up day whenever you ask someone for something) and 3.78 (the AI help file).",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
