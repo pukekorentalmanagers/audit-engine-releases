@@ -1,18 +1,18 @@
 {
- "version": "3.70",
- "notes": "New: nothing pops up over your work any more. Things that come in by themselves (follow-ups from your phone, documents Scan Man filed, receipts and invoices being read, listings filed) no longer redraw the page you're on or pop up while you're typing. Instead a number on an icon changes (the phone icon now shows how many phone follow-ups still need a property), and the news waits until you open your next page, as one small message in the bottom right corner. On the page that lists them, a green bar says what came in, with Show them. Page tips also wait while you type. Try it in training: Today > Follow-ups > Practise an arrival.",
- "exe": "Audit Engine.exe",
- "mac": "Audit Engine Mac",
- "revoked": [],
- "coming": [
-  "3D Walkthrough, compatible with TradeMe",
-  "Phone app: a Work orders app on the phone's Home for jobs from a tenant's call or visit (property picked from the photo's location), and the calendar (mark done or move), in the one Audit Engine phone app",
-  "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
-  "An Owner's Portal",
-  "A Tenant's Portal (Request maintenance, etc)",
-  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
-  "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
-  "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)",
-  "Workflow rules throughout Audit Engine: the most important job first on Home"
- ]
+  "version": "3.73",
+  "notes": "New: a Work orders app in the Audit Engine phone app. A tenant rang, or you spotted something at a visit? Tap Work orders, take a photo and the property is found from where it was taken (one tap changes it). Say what's wrong, then Send it now: the supplier is suggested, the email opens ready with the photos, and it gets a phone number (WO-P0002 and on). It's recorded on the property here by itself, so nothing asks you to send it again. If it can't go now, tap Audit Engine to finish: it becomes a follow-up on the property with a Work order button, everything filled in and the photos attached. To practise: training mode has two phone jobs waiting in Due now and on the Work orders list.",
+  "exe": "Audit Engine.exe",
+  "mac": "Audit Engine Mac",
+  "revoked": [],
+  "coming": [
+    "3D Walkthrough, compatible with TradeMe",
+    "Phone app: the calendar (mark things done or move them on the phone), in the one Audit Engine phone app",
+    "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
+    "An Owner's Portal",
+    "A Tenant's Portal (Request maintenance, etc)",
+    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
+    "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
+    "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)",
+    "Workflow rules throughout Audit Engine: the most important job first on Home"
+  ]
 }

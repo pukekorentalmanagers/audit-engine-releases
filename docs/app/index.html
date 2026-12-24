@@ -51,7 +51,7 @@ h2{color:var(--navy);font-size:17px;margin:16px 2px 8px}h2::after{content:"";dis
 // Each app runs in its own frame and stays open in the background, so switching never loses work in progress
 // (and each app also keeps its work on the phone, so nothing is lost if the phone closes the app).
 // The Inspections and Scan Man apps are the same pages as before (../inspect/, ../scan/), which keep working on their own.
-const APPV = '1.1';
+const APPV = '1.2';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Audit Engine's link passes the OneDrive folders: ?scan=<Receipts folder>&fu=<Follow-ups folder>
@@ -64,7 +64,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const INSP_ICON = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22ig%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%231f3f7a%22/%3E%3Cstop offset=%221%22 stop-color=%22%23132a57%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x=%221%22 y=%221%22 width=%2262%22 height=%2262%22 rx=%2215%22 fill=%22url%28%23ig%29%22/%3E%3Crect x=%2215%22 y=%2212%22 width=%2234%22 height=%2242%22 rx=%223.5%22 fill=%22%23f4f4f2%22/%3E%3Crect x=%2224%22 y=%228.5%22 width=%2216%22 height=%227%22 rx=%221.2%22 fill=%22%23c0263a%22/%3E%3Cg fill=%22none%22 stroke=%22%232f7d45%22 stroke-width=%223.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M19.5 24.5l3 3 5-5.5%22/%3E%3Cpath d=%22M19.5 34.5l3 3 5-5.5%22/%3E%3Cpath d=%22M19.5 44.5l3 3 5-5.5%22/%3E%3C/g%3E%3Cg stroke=%22%237d828c%22 stroke-width=%222.6%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M31 26h12%22/%3E%3Cpath d=%22M31 36h12%22/%3E%3Cpath d=%22M31 46h12%22/%3E%3C/g%3E%3C/svg%3E'; // the clipboard with ticks, as in Audit Engine's toolbar
 const FU_ICON = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#326197"/><rect x="15" y="12" width="34" height="42" rx="5" fill="#fff"/><path d="M21 24h22M21 32h22M21 40h14" stroke="#326197" stroke-width="3.5" stroke-linecap="round"/><circle cx="46" cy="16" r="8" fill="#EA1B2B"/><path d="M46 12v5" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="46" cy="20.5" r="1.6" fill="#fff"/></svg>');
 const HOME_ICON = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0A2F41"/><path d="M14 32 32 16l18 16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 30v18h24V30" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>');
-const WO_ICON = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#8a96a3"/><path d="M14 40a18 18 0 0 1 36 0z" fill="#fff"/><rect x="10" y="40" width="44" height="6" rx="3" fill="#fff"/></svg>');
+const WO_ICON = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#c9611b"/><path d="M14 40a18 18 0 0 1 36 0z" fill="#fff"/><rect x="10" y="40" width="44" height="6" rx="3" fill="#fff"/></svg>');
 const CAL_ICON = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#8a96a3"/><rect x="13" y="16" width="38" height="34" rx="5" fill="#fff"/><path d="M13 26h38" stroke="#8a96a3" stroke-width="3"/><path d="M22 12v8M42 12v8" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>');
 const APPS = [
   { id: 'inspect', name: 'Inspections', short: 'Inspections', icon: INSP_ICON, src: () => '../inspect/',
@@ -73,10 +73,12 @@ const APPS = [
     what: 'Scan any document (receipts, invoices, agreements, reports), say what it is and check its details.' },
   { id: 'followups', name: 'Follow-ups', short: 'Follow-ups', icon: FU_ICON, src: () => 'followups/',
     what: 'Jot down something to do, with a photo if that says it all.' },
+  // 1.2 (Audit Engine 3.73): a job from a tenant's call or a visit, sent on the spot (or finished on the computer)
+  { id: 'workorders', name: 'Work orders', short: 'Work orders', icon: WO_ICON, src: () => 'workorders/',
+    what: 'A job from a tenant\u2019s call or a visit: photos, the property found from where they were taken, sent to the supplier now.' },
 ];
-const SOON = [['Work orders', WO_ICON, 'Write a work order on the spot, with photos, and send it or finish it on the computer.'],
-  ['Calendar', CAL_ICON, 'See your day, mark things done or move them; the computer catches up.']];
-const BADGE = {}, NOTE = { inspect: n => n ? n + ' in progress' : '', scan: n => n ? 'A scan not saved yet' : '', followups: n => n ? n + ' waiting to send' : '' };
+const SOON = [['Calendar', CAL_ICON, 'See your day, mark things done or move them; the computer catches up.']];
+const BADGE = {}, NOTE = { inspect: n => n ? n + ' in progress' : '', scan: n => n ? 'A scan not saved yet' : '', followups: n => n ? n + ' waiting to send' : '', workorders: n => n ? n + ' not sent to Audit Engine yet' : '' };
 let CUR = 'home';
 const frames = {};
 
@@ -146,10 +148,10 @@ function drawHome() {
     ${propsCard()}
     <h2>Coming next</h2><div class="tiles">${SOON.map(([n, i, w]) => `<div class="tile soon"><img src="${i}" alt=""><span><b>${esc(n)}</b><span class="s">${esc(w)}</span></span></div>`).join('')}</div>
     <div class="card tip"><b>Switch any time.</b> Tap an app along the top to go to it. The others stay just as you left them, half-done inspections included.</div>
-    <div class="card"><b>Deleting.</b> Swipe a follow-up, an inspection, a room or a feature to the left and tap the red button, like deleting on an iPhone. It only comes off this phone: anything already in OneDrive or Audit Engine stays. Tap <b>Undo</b> straight after if you didn't mean it.</div>
+    <div class="card"><b>Deleting.</b> Swipe a follow-up, a work order, an inspection, a room or a feature to the left and tap the red button, like deleting on an iPhone. It only comes off this phone: anything already in OneDrive or Audit Engine stays. Tap <b>Undo</b> straight after if you didn't mean it.</div>
     <div class="card"><b>Where things go.</b> Everything the apps send, and the property list, go in one folder: <b>${esc(path(localStorage.getItem('ae.packFolder') || fu || '… > Audit Engine > Input > Phone App'))}</b>. Save there with <b>Save to Files</b> (iPhone) or <b>OneDrive</b> (Android), and Audit Engine on your computer sends each thing on to its place.</div>
     <div class="card"><b>Moving over from the separate apps?</b> On an iPhone each app on the Home Screen keeps its own work, so this app can't see inspections or scans you started in the separate <b>Inspections</b> or <b>Scan Man</b> app. Finish and save anything in progress there first, then you can take those icons off your Home Screen (press and hold, Remove App). On the phone they still work as before.</div>
-    <p class="small muted" style="text-align:center">Audit Engine phone app ${APPV} · Inspections, Scan Man and Follow-ups in one</p>`;
+    <p class="small muted" style="text-align:center">Audit Engine phone app ${APPV} · Inspections, Scan Man, Follow-ups and Work orders in one</p>`;
   $('home').querySelectorAll('.tile[data-a]').forEach(t => t.onclick = () => show(t.dataset.a));
   $('upd').onclick = () => $('packFile').click();
 }

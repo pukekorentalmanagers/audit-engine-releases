@@ -233,5 +233,7 @@
     });
   }
 
-  window.WO = { box, bind, stop, toZip, homeCard, bindHome, sendScreen, parkSheet, unsent, compose, nextNumber };
+  // 1.17 (Audit Engine 3.73): guess is also used by the phone app's Work orders app (docs/app/workorders), which shares
+  // compose and nextNumber, so every work order sent from a phone is in the one WO-P run.
+  window.WO = { box, bind, stop, toZip, homeCard, bindHome, sendScreen, parkSheet, unsent, compose, nextNumber, guess };
 })();

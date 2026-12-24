@@ -81,7 +81,7 @@ h3{color:var(--navy);font-size:16px;margin:18px 2px 8px}h3::after{content:"";dis
 <script src="wo.js"></script>
 <script>
 'use strict';
-const APPVER = '1.16';
+const APPVER = '1.17';
 // 1.15 (Liam): an optional photo of each item in a room (📷 beside it), sent with the item's name; renamed items and rooms send the name they had (was)
 // 1.13 (Liam): the full OneDrive path of the Phone Inspections folder, from Audit Engine's link or the property list
 const PKF = () => 'OneDrive > ' + (localStorage.getItem('ae.packFolder') || '… > Audit Engine > Input > Phone App').split(/[\\/]+/).filter(Boolean).join(' > ');
