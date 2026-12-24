@@ -1,6 +1,6 @@
 {
- "version": "3.81",
- "notes": "Finish lines on the property checklists. Every step of the older property checklists (New property, New owner, New tenant, Inheriting a tenant, Taking over, Handing over, Tenant leaving, Meth testing and the rent guarantee lists) now says in green what \"Done means\", so you know exactly when to tick it. Steps that end in a document (the signed management agreement, the Healthy Homes report, the tenancy agreement and bond lodgement, the lab results, the final statement and others) have a new button, Attach the proof. It's optional: choose the document, the filing cabinet files it in the right folder with the right name, and the step is ticked with the document kept on it. Click the file's name on the step to open it later. Also in 3.80: a tidier Home.",
+ "version": "3.82",
+ "notes": "The Listing snip icon is now exactly the drawing you chose: a yellow square with a dashed blue frame, a house and scissors. Everything else is the same as 3.81.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
