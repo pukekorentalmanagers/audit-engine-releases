@@ -1,18 +1,19 @@
 {
-  "version": "3.74",
-  "notes": "New: Do next at the top of Home. It shows the one job to do next, the most important first: legal deadlines (a bond to lodge, a pet request to answer, the last day for the Tribunal, an inspection notice, a fixed term to decide, the late rent step for today) by days left, then anything red, then follow-ups and work orders past their day, then blue checks. Click the dark button to go straight to it; once it's done it goes by itself and the next one shows. Skip for now puts a job at the end of the line for today. Also has everything in 3.73.",
-  "exe": "Audit Engine.exe",
-  "mac": "Audit Engine Mac",
-  "revoked": [],
-  "coming": [
-    "3D Walkthrough, compatible with TradeMe",
-    "Phone app: the calendar (mark things done or move them on the phone), in the one Audit Engine phone app",
-    "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
-    "An Owner's Portal",
-    "A Tenant's Portal (Request maintenance, etc)",
-    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
-    "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
-    "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)",
-    "Workflow rules throughout Audit Engine: a follow-up day offered whenever you ask someone for something, finish lines on the older property lists, fix a date or number right on the check, and follow-ups grouped by property"
-  ]
+ "version": "3.75",
+ "notes": "New: Money > Accountant, one page for your accountant. Add their details (the accountant you send files to and their admin email) and how you share files with them (Dropbox, OneDrive, Google Drive, another app or email). Audit Engine makes their folder in the right place, with a folder for each month of GST receipts, a spreadsheet for each GST period, and a Year end folder with a checklist waiting for them. The checklist starts as a standard list: change it to your accountant's own. Each GST period shows when it's ready, and Tell the accountant… opens the email. Housekeeping reminds you to share the folder (with the steps) and, from a month before the financial year ends, what's still to go in. The set-up and Settings ask how you share files too. Also has everything in 3.73 and 3.74.",
+ "exe": "Audit Engine.exe",
+ "mac": "Audit Engine Mac",
+ "revoked": [],
+ "coming": [
+  "3D Walkthrough, compatible with TradeMe",
+  "Phone app: the calendar (mark things done or move them on the phone), in the one Audit Engine phone app",
+  "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
+  "An Owner's Portal",
+  "A Tenant's Portal (Request maintenance, etc)",
+  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
+  "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
+  "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)",
+  "Workflow rules throughout Audit Engine: a follow-up day offered whenever you ask someone for something, finish lines on the older property lists, fix a date or number right on the check, and follow-ups grouped by property",
+  "An optional Send to Xero button: email a receipt or bill straight to the office's Xero inbox, for offices that run Xero themselves"
+ ]
 }
