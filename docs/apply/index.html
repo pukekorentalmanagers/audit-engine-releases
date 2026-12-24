@@ -59,7 +59,9 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const P = new URLSearchParams(location.hash.slice(1));
 const OFFICE = P.get('o') === '1', PRINT = P.get('print') === '1', TOKEN = P.get('t') || '', EDIT = P.get('app') || '', PID = P.get('pid') || '';
-let L = null, QS = [], A = null, KEY = '';
+let L = null, QS = [], A = null, KEY = '', SRC = '';
+// 3.31: an ordinary email being typed in (Add one from an email or file…): shown at the top, once
+if (P.get('o') === '1' && !P.get('app')) try { SRC = localStorage.getItem('ae-apply-src') || ''; localStorage.removeItem('ae-apply-src'); } catch (e) {}
 const dmy = iso => { if (!iso || iso.length < 10) return iso || ''; const [y, m, d] = iso.slice(0, 10).split('-'); return `${d}.${m}.${y}`; };
 const todayISO = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`; };
 
@@ -287,7 +289,7 @@ async function finish() {
   const f = filled();
   if (OFFICE) {
     try {
-      const r = await fetch('/api/apply', { method: 'POST', headers: { 'X-Token': TOKEN, 'Content-Type': 'application/json' }, body: JSON.stringify({ step: 'add', id: L.p || PID, app: EDIT, via: EDIT ? '' : 'paper', filled: f }) });
+      const r = await fetch('/api/apply', { method: 'POST', headers: { 'X-Token': TOKEN, 'Content-Type': 'application/json' }, body: JSON.stringify({ step: 'add', id: L.p || PID, app: EDIT, via: EDIT ? '' : SRC ? 'email' : 'paper', filled: f }) });
       const j = await r.json(); if (!r.ok) throw new Error(j.error || 'Error ' + r.status);
       try { new BroadcastChannel('ae-apply').postMessage({ saved: j.app, property: j.property }); } catch (e) {}
       showPanel(`<div class="banner ok"><b>Saved in Audit Engine</b> as ${esc(j.names)}'s application${j.updated ? ' (changed)' : ''}.</div><p>You can close this tab.</p><button class="btn primary full" onclick="window.close()">Close this tab</button>`);
@@ -299,16 +301,18 @@ async function finish() {
   const subject = 'Tenancy application' + (f.a ? ' - ' + f.a : '') + ' - ' + (f.people.map(p => p.name).filter(Boolean).join(' and '));
   window._out = { txt, name, file, subject };
   const canShare = navigator.canShare && navigator.canShare({ files: [file] });
-  showPanel(`<h2>Send your application</h2><p>Your application is ready. Send it to <b>${esc(L.o || 'the office')}</b>${L.e ? ` at <b>${esc(L.e)}</b>` : ''}.</p>
-    ${canShare ? `<button class="btn primary full" onclick="shareIt()">Send it (choose your email app)</button><p class="small muted">Choose Mail (or Outlook or Gmail), put <b>${esc(L.e || 'the office\'s email')}</b> in To, and send. The application is attached.</p>` : ''}
-    ${L.e ? `<button class="btn ${canShare ? '' : 'primary'} full" onclick="mailIt()">Send it in an email instead</button>` : ''}
+  // 3.31 (Liam: as easy as TPS): one Send button. The applicant's own email app opens with the office's address,
+  // the subject and the whole application already filled in: they only press Send there.
+  showPanel(`<h2>Send your application</h2><p>Your application is ready to send to <b>${esc(L.o || 'the office')}</b>${L.e ? ` at <b>${esc(L.e)}</b>` : ''}.</p>
+    ${L.e ? `<button class="btn primary full" onclick="mailIt()">Send my application</button><p class="small muted">Your email app opens with everything filled in: just press <b>Send</b> there.</p>` : ''}
+    ${canShare ? `<button class="btn ${L.e ? '' : 'primary'} full" onclick="shareIt()">Send it as an attachment instead</button>${L.e ? '' : `<p class="small muted">Choose Mail (or Outlook or Gmail), put the office's email in To, and send. The application is attached.</p>`}` : ''}
     ${L.e ? '' : `<div class="banner info">The office's email address isn't in this link${L.ph ? `: phone them on <b>${esc(L.ph)}</b> to ask for it` : ''}. Save the application as a file and email it to them.</div>`}
     <button class="btn full" onclick="downloadIt()">Save it as a file (to attach to an email yourself)</button>
     <p class="small muted">Your answers stay on this phone until you clear them, so you can send it again if something goes wrong.</p>
     <button class="btn full" onclick="hidePanel()">Back to the form</button><button class="btn full" onclick="clearIt()">Clear my answers from this phone</button>`);
 }
-async function shareIt() { const o = window._out; try { await navigator.share({ files: [o.file], title: o.subject, text: o.subject }); toast('Sent? If your email app didn\'t open, try Send it in an email instead.'); } catch (e) { if (e.name !== 'AbortError') toast('Couldn\'t share it: try Send it in an email instead'); } }
-function mailIt() { const o = window._out; location.href = 'mailto:' + encodeURIComponent(L.e) + '?subject=' + encodeURIComponent(o.subject) + '&body=' + encodeURIComponent(o.txt); }
+async function shareIt() { const o = window._out; try { await navigator.share({ files: [o.file], title: o.subject, text: o.subject }); toast('Sent? If your email app didn\'t open, try Send my application or Save it as a file.'); } catch (e) { if (e.name !== 'AbortError') toast('Couldn\'t share it: try Send my application or Save it as a file'); } }
+function mailIt() { const o = window._out; setTimeout(() => toast('Your email app should be open: press Send there. Nothing happened? Use Save it as a file and attach it to an email.'), 1500); location.href = 'mailto:' + encodeURIComponent(L.e) + '?subject=' + encodeURIComponent(o.subject) + '&body=' + encodeURIComponent(o.txt); }
 function downloadIt() { const o = window._out; const a = document.createElement('a'); a.href = URL.createObjectURL(o.file); a.download = o.name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); }
 function clearIt() { if (confirm('Clear all your answers from this phone?')) { try { localStorage.removeItem(KEY); } catch (e) {} A = blank(); hidePanel(); draw(); window.scrollTo(0, 0); } }
 function showPanel(h) { $('main').dataset.y = window.scrollY; $('main').style.display = 'none'; let p = $('panel'); if (!p) { p = document.createElement('main'); p.id = 'panel'; document.body.insertBefore(p, $('bar')); } p.innerHTML = `<div class="card">${h}</div>`; p.style.display = ''; $('bar').style.display = 'none'; window.scrollTo(0, 0); }
@@ -319,7 +323,8 @@ function toast(t) { const d = document.createElement('div'); d.className = 'bann
 function draw() {
   const intro = fill(L.i || WORDS.intro);
   let h = '';
-  if (OFFICE && !PRINT) h += `<div class="banner info"><b>${EDIT ? 'Changing an application' : 'Typing in a paper application'}</b> in Audit Engine. Click Save at the bottom: it's saved straight onto the property's applications.</div>`;
+  if (OFFICE && !PRINT) h += `<div class="banner info"><b>${EDIT ? 'Changing an application' : SRC ? 'Typing in an application from an email' : 'Typing in a paper application'}</b> in Audit Engine. Click Save at the bottom: it's saved straight onto the property's applications.</div>`;
+  if (SRC) h += `<div class="card"><details open><summary><b>The email</b> (copy from here)</summary><pre style="white-space:pre-wrap;font-size:13px;max-height:260px;overflow:auto">${esc(SRC)}</pre></details></div>`;
   h += `<div class="card"><h2>${esc(L.a ? 'Application for ' + L.a : 'Tenancy application')}</h2>
     ${L.r ? `<p style="margin:0">Rent: <b>$${esc(L.r)} per week</b>${L.f ? ` · available from <b>${esc(dmy(L.f))}</b>` : ''}</p>` : ''}
     <p style="margin:8px 0 0">${esc(intro)}</p><p class="small muted" style="margin:6px 0 0">Parts marked <span class="star">*</span> must be filled in.</p></div>`;
@@ -333,8 +338,16 @@ function draw() {
 (async function start() {
   try {
     const f = P.get('f');
-    if (!f) throw new Error('This link is missing the form. Please use the link from the listing or the email you were sent.');
-    L = JSON.parse(await inflate(b64uToBytes(f)));
+    if (f) L = JSON.parse(await inflate(b64uToBytes(f)));
+    else if (P.get('to') || P.get('home')) {
+      // 3.31: the short link (…/apply/#to=office@…&home=53+Kereru+Pl&by=Office): plain words that survive being
+      // copied out of an ad or a text. It asks the standard questions.
+      const n = k => parseInt(P.get(k) || '', 10) || 0;
+      L = { v: 1, o: (P.get('by') || '').trim(), e: (P.get('to') || '').trim(), ph: (P.get('ph') || '').trim(), a: (P.get('home') || '').trim(),
+        c: (P.get('checks') || '').trim(), m: n('refs') || 2, k: n('keep') || 3, t: P.get('practice') === '1', q: STD.filter(q => q.on).map(q => ({ i: q.id })) };
+      if (L.e && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(L.e)) throw new Error('bad email');
+    }
+    else throw new Error('This link is missing the form. Please use the link from the listing or the email you were sent.');
   } catch (e) {
     $('main').innerHTML = `<div class="card"><div class="banner bad">${esc(e.message && /missing the form/.test(e.message) ? e.message : 'This link can\'t be opened (it may have been cut short). Please copy the whole link again, or ask the office for it.')}</div></div>`;
     return;
