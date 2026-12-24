@@ -1,6 +1,6 @@
 {
- "version": "3.69",
- "notes": "New: send a work order from your phone while you're still at the property. In the phone app, tap WO on an item, then Send it now: the supplier and their email are filled in from your contacts, check the message and tick the photos to send, and the email opens ready to go (you tap Send). Phone work orders have their own numbers (WO-P0001) so they never clash with the computer's. When the inspection is filed, Audit Engine records each one on the property's Work orders list with a copy of the email and the photos, so you're never asked to send it again. Can't sort it on the spot? Park it, with a day to come back to it: it's listed on the app's first screen and Audit Engine reminds you on that day. Finish & save asks about any work order not sent or parked yet. Update the phone app by opening it with signal (Inspections 1.16).",
+ "version": "3.70",
+ "notes": "New: nothing pops up over your work any more. Things that come in by themselves (follow-ups from your phone, documents Scan Man filed, receipts and invoices being read, listings filed) no longer redraw the page you're on or pop up while you're typing. Instead a number on an icon changes (the phone icon now shows how many phone follow-ups still need a property), and the news waits until you open your next page, as one small message in the bottom right corner. On the page that lists them, a green bar says what came in, with Show them. Page tips also wait while you type. Try it in training: Today > Follow-ups > Practise an arrival.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
@@ -13,6 +13,6 @@
   "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
   "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
   "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)",
-  "Workflow rules throughout Audit Engine: nothing popping up over your work, and the most important job first on Home"
+  "Workflow rules throughout Audit Engine: the most important job first on Home"
  ]
 }
