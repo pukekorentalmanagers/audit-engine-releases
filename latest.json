@@ -1,6 +1,6 @@
 {
-  "version": "4.04",
-  "notes": "Fill in from the agreement is clearer about adding versus replacing. If the agreement's email or phone is already in the tenant's record, it shows as already there instead of different. If the record has a second email that belongs to another tenant in the agreement (for example a partner who signed too), you can tick to move it to them. If an email or phone really is different, choose Add (keep both) or Replace, and Replace says what it would remove. A new tenant from the agreement is added beside the existing tenants, never replacing them, and the window now says so. Pointing at the star beside a tenant's name now explains that it marks the main contact.",
+  "version": "4.05",
+  "notes": "You can now see which tenants' details have been checked. On the Tenants page each household shows ✓ Checked with the date, Complete, not checked yet, or how many things are still to fix. Open a household to see what is missing, then click ✓ Mark as checked once you've read the details. Choose Show: Not checked yet to work down the ones left. The property's Tenancy section shows the same mark at the top. It is the same tick as Housekeeping, so you only tick it once. Only one button is dark blue at a time, on the next step: in the Tenancy section that is Fill in from the agreement first, then Check and confirm, then Tenants and contact details, then Mark as checked. After filling in, the page shows what is still missing.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
