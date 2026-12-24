@@ -72,7 +72,7 @@ h3{color:var(--navy);font-size:16px;margin:18px 2px 8px}h3::after{content:"";dis
 <script src="../app/swipe.js"></script>
 <script>
 'use strict';
-const APPVER = '1.11';
+const APPVER = '1.12';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const toast = m => { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 3000); };
@@ -130,6 +130,7 @@ async function home() {
   CUR = null; clearUrls(); window.scrollTo(0, 0);
   setTitle('Inspections'); bar('');
   PACK = await kvGet('pack');
+  if (PACK && PACK.phoneFolders) { if (PACK.phoneFolders.fu) localStorage.setItem('fu.folder', PACK.phoneFolders.fu); if (PACK.phoneFolders.scan) localStorage.setItem('sm.folder', PACK.phoneFolders.scan); } // 1.12: the Follow-ups and Scan Man folders, from Audit Engine
   $('suplist').innerHTML = ((PACK && PACK.suppliers) || []).map(x => `<option value="${esc(x)}">`).join('');
   const list = (await inspAll()).sort((a, b) => (b.updated || '').localeCompare(a.updated || ''));
   const open = list.filter(i => !i.savedAt), done = list.filter(i => i.savedAt);

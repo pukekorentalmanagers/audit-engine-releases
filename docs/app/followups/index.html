@@ -68,7 +68,7 @@ h3{color:var(--navy);font-size:16px;margin:18px 2px 8px;display:flex;align-items
 // (followup.json + photos) into the Follow-ups folder in OneDrive (Share > Save to Files). Audit Engine on the
 // computer checks that folder by itself while it's open and adds each one to your follow-ups.
 // Works offline. Everything stays on this phone until you send it; nothing is sent anywhere else.
-const APPV = '1.1';
+const APPV = '1.2';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const toast = (m, ms) => { document.querySelectorAll('.toast').forEach(t => t.remove()); const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), ms || 3200); };
@@ -80,8 +80,9 @@ const whenTxt = iso => { const d = new Date(iso); return d.toLocaleDateString('e
 
 // The folder in OneDrive to save into: Audit Engine's link passes it (?folder=Documents/PUKEKO/Input/Follow-ups).
 (function () { const f = new URLSearchParams(location.search).get('folder'); if (f) { localStorage.setItem('fu.folder', f); history.replaceState(null, '', location.pathname); } })();
-const folder = () => localStorage.getItem('fu.folder') || 'Input/Follow-ups in your Audit Engine folder';
-const folderPath = () => 'OneDrive > ' + folder().split(/[\\/]+/).filter(Boolean).join(' > ');
+const folder = () => localStorage.getItem('fu.folder') || '';
+// 1.2: the real folder comes from Audit Engine's link or from the property list (pack.phoneFolders)
+const folderPath = () => folder() ? 'OneDrive > ' + folder().split(/[\\/]+/).filter(Boolean).join(' > ') : 'OneDrive > … > Input > Follow-ups (in the same folder as your PORTFOLIO folder)';
 
 // ---------- storage (IndexedDB) ----------
 function openDB(name, up) { return new Promise((res, rej) => { const r = indexedDB.open(name, 1); r.onupgradeneeded = () => up(r.result); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
@@ -116,6 +117,7 @@ function tell(n) { try { if (parent !== window) parent.postMessage({ ae: 'badge'
 async function home() {
   clearUrls();
   PACK = await packGet();
+  if (PACK && PACK.phoneFolders) { if (PACK.phoneFolders.fu) localStorage.setItem('fu.folder', PACK.phoneFolders.fu); if (PACK.phoneFolders.scan) localStorage.setItem('sm.folder', PACK.phoneFolders.scan); }
   const all = await fuAll();
   DRAFT = all.find(f => f.draft) || newDraft();
   const got = received();
@@ -340,7 +342,7 @@ $('helpBtn').onclick = () => {
   <ol><li>Type a few words, or tap <b>📷 Photo</b> (a photo on its own is fine).</li>
   <li>Choose the property if it's about one (you can leave it out and choose it on the computer).</li>
   <li>Choose when to do it (<b>Today</b> unless you change it), then tap <b>Send to Audit Engine</b>.</li>
-  <li>The first time: on an <b>iPhone</b> choose <b>Save to Files</b> &gt; <b>OneDrive</b> &gt; <b>${esc(folder().split(/[\\/]+/).filter(Boolean).join(' > '))}</b> and tap <b>Save</b> (it remembers the folder next time). On <b>Android</b> choose <b>OneDrive</b>, then that folder.</li></ol>
+  <li>The first time: on an <b>iPhone</b> choose <b>Save to Files</b>, then <b>${esc(folderPath())}</b> and tap <b>Save</b> (it remembers the folder next time). On <b>Android</b> choose <b>OneDrive</b>, then that folder.</li></ol>
   <p class="small"><b>What the labels mean:</b> <b>Waiting to send</b>: still only on this phone. <b>Saved</b>: the phone handed it over to be saved (the app can't see inside OneDrive, so it can't promise it arrived). <b>Audit Engine has it ✓</b>: Audit Engine says it came in (shown after you load a newer property list).</p>
   <p class="small"><b>Deleting:</b> swipe a follow-up to the left and tap <b>Delete</b> (or open it and tap <b>Delete from this phone</b>). It only comes off this phone: anything already in OneDrive or Audit Engine stays. Tap <b>Undo</b> if you didn't mean it.</p>
   <p class="small">No signal? Send it anyway: OneDrive uploads it when you're back in signal. Or tap <b>Keep it on the phone and send later</b>, then <b>Send all</b>.</p>

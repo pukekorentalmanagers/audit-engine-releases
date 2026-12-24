@@ -1,6 +1,6 @@
 {
- "version": "3.47",
- "notes": "3.47: when you fix an inspection on your phone and send it again after it has been filed, Audit Engine now asks before replacing the filed report. It shows the date and time each copy was finished on the phone, warns in red if the new copy is older, and reminds you the earlier version is kept in the Old Versions folder, so you can get it back. Process inspections has a new File all button that asks once for any already filed. Less clutter: once an inspection has been filed for 30 days, the phone's file in Phone Inspections > Imported goes to the Recycle Bin, but only after Audit Engine checks the report and every photo are in the property folder (change the days or keep them for good in Settings > Portfolio & reports > Inspections on your phone). Help, manual and a training tip updated.",
+ "version": "3.48",
+ "notes": "3.48: follow-ups from the phone can't get lost in the wrong folder. Audit Engine now makes the Follow-ups folder by itself (Input > Follow-ups, beside your PORTFOLIO folder), so you can choose it on the phone straight away, and it also picks up a follow-up saved by mistake into Phone Inspections, Receipts or Input. The phone app shows your exact folder under Saves to once you load the property list. Swipe left to delete in the phone app (follow-ups, inspections, rooms, features), with Undo.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
