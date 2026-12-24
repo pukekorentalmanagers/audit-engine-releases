@@ -72,10 +72,15 @@ h3{color:var(--navy);font-size:16px;margin:18px 2px 8px}h3::after{content:"";dis
 <script src="../app/swipe.js"></script>
 <script>
 'use strict';
-const APPVER = '1.12';
+const APPVER = '1.13';
+// 1.13 (Liam): the full OneDrive path of the Phone Inspections folder, from Audit Engine's link or the property list
+const PKF = () => 'OneDrive > ' + (localStorage.getItem('ae.packFolder') || 'Phone Inspections (in the same folder as Audit Engine)').split(/[\\/]+/).filter(Boolean).join(' > ');
+// 1.13: inside the one phone app the property list is updated once, on its Home page, for every app
+const INAPP = (() => { try { return parent !== window && parent.location.pathname.includes('/app/'); } catch (e) { return false; } })();
+window.addEventListener('message', async e => { if (e.origin === location.origin && e.data && e.data.ae === 'pack') { PACK = await kvGet('pack'); if (!CUR) home(); } });
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const toast = m => { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 3000); };
+const toast = (m, ms) => { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), ms || 3000); };
 const pad = n => String(n).padStart(2, '0');
 const isoDay = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const dmy = s => s ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4) : '';
@@ -130,19 +135,20 @@ async function home() {
   CUR = null; clearUrls(); window.scrollTo(0, 0);
   setTitle('Inspections'); bar('');
   PACK = await kvGet('pack');
-  if (PACK && PACK.phoneFolders) { if (PACK.phoneFolders.fu) localStorage.setItem('fu.folder', PACK.phoneFolders.fu); if (PACK.phoneFolders.scan) localStorage.setItem('sm.folder', PACK.phoneFolders.scan); } // 1.12: the Follow-ups and Scan Man folders, from Audit Engine
+  if (PACK && PACK.phoneFolders) { if (PACK.phoneFolders.fu) localStorage.setItem('fu.folder', PACK.phoneFolders.fu); if (PACK.phoneFolders.scan) localStorage.setItem('sm.folder', PACK.phoneFolders.scan); if (PACK.phoneFolders.inspect) localStorage.setItem('ae.packFolder', PACK.phoneFolders.inspect); } // 1.12: the Follow-ups and Scan Man folders, from Audit Engine
   $('suplist').innerHTML = ((PACK && PACK.suppliers) || []).map(x => `<option value="${esc(x)}">`).join('');
   const list = (await inspAll()).sort((a, b) => (b.updated || '').localeCompare(a.updated || ''));
   const open = list.filter(i => !i.savedAt), done = list.filter(i => i.savedAt);
   try { if (parent !== window) parent.postMessage({ ae: 'badge', app: 'inspect', n: open.length }, location.origin); } catch (e) {} // 1.10: the one phone app shows it on the Inspections button
-  let h = `<div class="card">${PACK ? `<div><b>${esc(PACK.business || 'Properties')}</b></div><div class="small muted">${PACK.properties.length} properties · pack made ${new Date(PACK.made).toLocaleString('en-NZ', { dateStyle: 'medium', timeStyle: 'short' })}</div>` : `<p>Start by loading your properties: on the computer, Audit Engine keeps a file called <b>Inspection pack.json</b> in your Phone Inspections folder in OneDrive.</p>`}
-    <button class="btn full" id="load">${PACK ? 'Load a newer property list' : 'Load properties'}</button></div>`;
+  let h = `<div class="card">${PACK ? `<div><b>${esc(PACK.business || 'Properties')}</b></div><div class="small muted">${PACK.properties.length} properties · pack made ${new Date(PACK.made).toLocaleString('en-NZ', { dateStyle: 'medium', timeStyle: 'short' })}</div>` : `<p>Start by loading your properties: on the computer, Audit Engine keeps a file called <b>Inspection pack.json</b> in <b>${esc(PKF())}</b>.</p>`}
+    ${INAPP ? '<button class="btn full" id="toHome">Update properties on Home</button>' : `<button class="btn full" id="load">${PACK ? 'Load a newer property list' : 'Load properties'}</button>`}</div>`;
   if (PACK) h += `<button class="btn primary full" id="new">New inspection</button>`;
   if (open.length) h += `<h3>In progress</h3><div class="card">${open.map(i => `<div class="item" data-id="${i.id}"><div><b>${esc(i.address)}</b><div class="small muted">${esc(i.type)} · ${dmy(i.date)}</div></div><span class="badge">${progress(i)}</span></div>`).join('')}</div>`;
   if (done.length) h += `<h3>Saved</h3><div class="card">${done.map(i => `<div class="item" data-id="${i.id}"><div><b>${esc(i.address)}</b><div class="small muted">${esc(i.type)} · ${dmy(i.date)} · saved ${new Date(i.savedAt).toLocaleDateString('en-NZ')}</div></div><span class="badge done">Saved</span></div>`).join('')}<p class="small muted">Once Audit Engine has imported a saved inspection you can delete it here: swipe it to the left and tap Delete (or open it, then Delete).</p></div>`;
-  h += `<p class="tag">Proud to be the best, not the biggest</p><p class="web">www.pukekorentalmanagers.co.nz</p><p class="small muted" style="text-align:center">Audit Engine Inspections ${APPVER}</p>`;
+  h += `<p class="small muted" style="margin:4px 2px 10px">Property list and finished inspections: <b>${esc(PKF())}</b></p><p class="tag">Proud to be the best, not the biggest</p><p class="web">www.pukekorentalmanagers.co.nz</p><p class="small muted" style="text-align:center">Audit Engine Inspections ${APPVER}</p>`;
   $('main').innerHTML = h;
-  $('load').onclick = () => $('packFile').click();
+  if ($('load')) $('load').onclick = () => $('packFile').click();
+  if ($('toHome')) $('toHome').onclick = () => parent.postMessage({ ae: 'go', app: 'home' }, location.origin);
   if ($('new')) $('new').onclick = newInsp;
   document.querySelectorAll('.item[data-id]').forEach(el => {
     el.onclick = async () => { CUR = await inspGet(el.dataset.id); overview(); };
@@ -418,9 +424,9 @@ async function finish() {
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
     try { await navigator.share({ files: [file] }); ok = true; } /* files only: with a title, iOS 'Save to Files' saves the title as text.txt */ catch (e) { if (e.name === 'AbortError') { toast('Not saved'); return; } }
   }
-  if (!ok) { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = fname; document.body.appendChild(a); a.click(); a.remove(); ok = true; toast('Downloaded: move it to the Phone Inspections folder in OneDrive'); }
+  if (!ok) { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = fname; document.body.appendChild(a); a.click(); a.remove(); ok = true; toast('Downloaded: move it to ' + PKF(), 6000); }
   CUR.savedAt = new Date().toISOString(); await save();
-  toast('Saved. Choose Save to Files > OneDrive > Phone Inspections if you haven\u2019t.');
+  toast('Saved. If you haven\u2019t, choose Save to Files > ' + PKF(), 5000);
   overview();
 }
 

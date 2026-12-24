@@ -1,6 +1,6 @@
 {
- "version": "3.48",
- "notes": "3.48: follow-ups from the phone can't get lost in the wrong folder. Audit Engine now makes the Follow-ups folder by itself (Input > Follow-ups, beside your PORTFOLIO folder), so you can choose it on the phone straight away, and it also picks up a follow-up saved by mistake into Phone Inspections, Receipts or Input. The phone app shows your exact folder under Saves to once you load the property list. Swipe left to delete in the phone app (follow-ups, inspections, rooms, features), with Undo.",
+ "version": "3.49",
+ "notes": "3.49: the phone app's Home page has one Update properties box for every app (it shows how old the list is, and turns orange after 12 hours). Audit Engine now rewrites the properties file by itself about a minute after anything changes, so on the phone it's one tap and the file from Recents. Every place on the phone where you choose a folder shows the full OneDrive path. Follow-ups: 📅 Pick a date for any day from the phone's calendar.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],

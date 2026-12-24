@@ -35,11 +35,15 @@ h2{color:var(--navy);font-size:17px;margin:16px 2px 8px}h2::after{content:"";dis
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;font-size:14px}
 .card.tip{background:#eef4fa;border-color:#c9d9ec}
 .muted{color:var(--muted)}.small{font-size:13px}
+.props{border:2px solid var(--navy)}.props.old{border-color:#b26a00;background:#fff8ec}.props h3{margin:0 0 4px;font-size:17px;color:var(--navy)}
+.pbtn{display:block;width:100%;margin:10px 0 6px;border:0;border-radius:12px;padding:14px;font:600 17px -apple-system,system-ui,sans-serif;background:var(--navy);color:#fff}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 24px);background:#222;color:#fff;padding:10px 14px;border-radius:10px;z-index:60;max-width:92vw;font-size:14px;text-align:center}
 </style>
 </head>
 <body>
 <nav id="nav"></nav>
 <div id="stage"><div id="home"></div></div>
+<input type="file" id="packFile" accept=".json,application/json" style="display:none">
 <script>
 'use strict';
 // Audit Engine's one phone app (3.41, Liam: "instead of all these separate apps, bundle them into one app with a home
@@ -47,13 +51,13 @@ h2{color:var(--navy);font-size:17px;margin:16px 2px 8px}h2::after{content:"";dis
 // Each app runs in its own frame and stays open in the background, so switching never loses work in progress
 // (and each app also keeps its work on the phone, so nothing is lost if the phone closes the app).
 // The Inspections and Scan Man apps are the same pages as before (../inspect/, ../scan/), which keep working on their own.
-const APPV = '1.0';
+const APPV = '1.1';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Audit Engine's link passes the OneDrive folders: ?scan=<Receipts folder>&fu=<Follow-ups folder>
 (function () { const q = new URLSearchParams(location.search); let any = false;
   // the apps share this phone's storage with this page, so their own settings are set straight away
-  for (const [k, n] of [['scan', 'sm.folder'], ['fu', 'fu.folder']]) { const v = q.get(k); if (v) { localStorage.setItem(n, v); any = true; } }
+  for (const [k, n] of [['scan', 'sm.folder'], ['fu', 'fu.folder'], ['pk', 'ae.packFolder']]) { const v = q.get(k); if (v) { localStorage.setItem(n, v); any = true; } }
   // the address keeps them (no start_url in the manifest), so Add to Home Screen on an iPhone carries them into
   // the Home Screen app, which starts with its own empty storage
 })();
@@ -77,7 +81,7 @@ let CUR = 'home';
 const frames = {};
 
 function drawNav() {
-  $('nav').innerHTML = `<button data-a="home" class="${CUR === 'home' ? 'on' : ''}"><img src="${HOME_ICON}" alt="">Home</button>` +
+  $('nav').innerHTML = `<button data-a="home" class="${CUR === 'home' ? 'on' : ''}"><img src="${HOME_ICON}" alt="">Home${packHours() > OLD_H ? '<span class="n" title="Update properties">!</span>' : ''}</button>` +
     APPS.map(a => `<button data-a="${a.id}" class="${CUR === a.id ? 'on' : ''}"><img src="${a.icon}" alt="">${esc(a.short)}${BADGE[a.id] ? `<span class="n">${BADGE[a.id]}</span>` : ''}</button>`).join('');
 }
 $('nav').onclick = e => { const b = e.target.closest('button'); if (b) show(b.dataset.a); };
@@ -98,29 +102,71 @@ function show(id) {
   drawNav();
 }
 
+// ---------- 1.1 (Liam): one place to update the property list for every app ----------
+// The list is Audit Engine's Inspection pack.json in OneDrive. A web app on the phone can't reopen a OneDrive file by
+// itself (no lasting file access in Safari), so it's one tap + the file (at the top of Recents after the first time).
+// It's kept in the Inspections app's store, which every app reads, so the apps don't need their own Load buttons here.
+function openDB(name, up) { return new Promise((res, rej) => { const r = indexedDB.open(name, 1); r.onupgradeneeded = () => up(r.result); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+let inspDbp;
+const inspDb = () => inspDbp || (inspDbp = openDB('aeinspect', d => { d.createObjectStore('kv'); d.createObjectStore('insp', { keyPath: 'id' }); d.createObjectStore('photo', { keyPath: 'id' }); }));
+async function kv(mode, fn) { const d = await inspDb(); return new Promise((res, rej) => { const t = d.transaction('kv', mode); const out = fn(t.objectStore('kv')); t.oncomplete = () => res(out.result); t.onerror = () => rej(t.error); }); }
+const packGet = () => kv('readonly', s => s.get('pack')).catch(() => null);
+const packSet = p => kv('readwrite', s => s.put(p, 'pack'));
+const toast = (m, ms) => { document.querySelectorAll('.toast').forEach(t => t.remove()); const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), ms || 3500); };
+let PACK = null;
+const packHours = () => PACK && PACK.made ? (Date.now() - Date.parse(PACK.made)) / 36e5 : Infinity;
+const OLD_H = 12; // older than this: say so, and open on Home
+function folders(p) { const f = p && p.phoneFolders; if (!f) return; if (f.fu) localStorage.setItem('fu.folder', f.fu); if (f.scan) localStorage.setItem('sm.folder', f.scan); if (f.inspect) localStorage.setItem('ae.packFolder', f.inspect); }
+function ago(h) { if (h < 1) return 'less than an hour ago'; if (h < 24) return Math.round(h) + ' hour' + (Math.round(h) === 1 ? '' : 's') + ' ago'; const d = Math.floor(h / 24); return d + ' day' + (d === 1 ? '' : 's') + ' ago'; }
+function propsCard() {
+  const where = 'OneDrive > ' + (localStorage.getItem('ae.packFolder') || 'Phone Inspections (in the same folder as Audit Engine)').split(/[\\/]+/).filter(Boolean).join(' > ');
+  const h = packHours(), old = h > OLD_H;
+  return `<div class="card props${PACK && !old ? '' : ' old'}"><h3>Your properties</h3>
+    <div>${PACK ? `<b>${PACK.properties.length} properties</b> · list made ${new Date(PACK.made).toLocaleString('en-NZ', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })} (${ago(h)})` : '<b>Not loaded yet.</b> Inspections and Follow-ups need it to choose a property.'}</div>
+    ${PACK && old ? '<div class="small" style="color:#8a5300;margin-top:4px">Over 12 hours old: update it so it has the latest from your computer.</div>' : ''}
+    <button class="pbtn" id="upd">Update properties</button>
+    <div class="small muted">Tap it, then choose <b>Inspection pack.json</b>. The first time: <b>Browse</b> &gt; <b>${esc(where)}</b>. After that it's at the top of <b>Recents</b>. Audit Engine on your computer keeps that file up to date by itself whenever something changes, so update here before you head out (and any time you like). Every app uses it.</div></div>`;
+}
+$('packFile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const p = JSON.parse(await f.text());
+    if (!p.properties) throw new Error('That isn\u2019t the property list (Inspection pack.json)');
+    await packSet(p); PACK = p; folders(p);
+    for (const fr of Object.values(frames)) { try { fr.contentWindow.postMessage({ ae: 'pack' }, location.origin); } catch (er) {} }
+    toast(`Updated: ${p.properties.length} properties`); drawHome(); drawNav();
+  } catch (err) { toast('Couldn\u2019t read that file: ' + err.message); }
+};
+
 function drawHome() {
   const fu = localStorage.getItem('fu.folder'), sc = localStorage.getItem('sm.folder');
   const path = v => 'OneDrive > ' + v.split(/[\\/]+/).filter(Boolean).join(' > ');
   $('home').innerHTML = `<div class="hero"><img src="logo.png" alt="Pukeko Rental Managers"></div>
     <h2>Your apps</h2><div class="tiles">${APPS.map(a => `<button class="tile" data-a="${a.id}"><img src="${a.icon}" alt=""><span><b>${esc(a.name)}</b><span class="s">${esc(a.what)}</span>${BADGE[a.id] ? `<br><span class="s" style="color:var(--red);font-weight:700">${esc(NOTE[a.id](BADGE[a.id]))}</span>` : frames[a.id] ? '<br><span class="s">Open: tap to go back to it</span>' : ''}</span><span class="go">›</span></button>`).join('')}</div>
+    ${propsCard()}
     <h2>Coming next</h2><div class="tiles">${SOON.map(([n, i, w]) => `<div class="tile soon"><img src="${i}" alt=""><span><b>${esc(n)}</b><span class="s">${esc(w)}</span></span></div>`).join('')}</div>
     <div class="card tip"><b>Switch any time.</b> Tap an app along the top to go to it. The others stay just as you left them, half-done inspections included.</div>
     <div class="card"><b>Deleting.</b> Swipe a follow-up, an inspection, a room or a feature to the left and tap the red button, like deleting on an iPhone. It only comes off this phone: anything already in OneDrive or Audit Engine stays. Tap <b>Undo</b> straight after if you didn't mean it.</div>
-    <div class="card"><b>Where things go.</b> Each app saves its work into OneDrive with <b>Save to Files</b> (iPhone) or <b>OneDrive</b> (Android), and Audit Engine on your computer takes it from there.${fu ? `<br>Follow-ups: <b>${esc(path(fu))}</b>` : ''}${sc ? `<br>Receipts: <b>${esc(path(sc))}</b>` : ''}<br>Inspections: <b>OneDrive > Phone Inspections</b></div>
+    <div class="card"><b>Where things go.</b> Each app saves its work into OneDrive with <b>Save to Files</b> (iPhone) or <b>OneDrive</b> (Android), and Audit Engine on your computer takes it from there.${fu ? `<br>Follow-ups: <b>${esc(path(fu))}</b>` : ''}${sc ? `<br>Receipts: <b>${esc(path(sc))}</b>` : ''}<br>Inspections: <b>${esc(path(localStorage.getItem('ae.packFolder') || 'Phone Inspections (in the same folder as Audit Engine)'))}</b></div>
     <div class="card"><b>Moving over from the separate apps?</b> On an iPhone each app on the Home Screen keeps its own work, so this app can't see inspections or scans you started in the separate <b>Inspections</b> or <b>Scan Man</b> app. Finish and save anything in progress there first, then you can take those icons off your Home Screen (press and hold, Remove App). On the phone they still work as before.</div>
     <p class="small muted" style="text-align:center">Audit Engine phone app ${APPV} · Inspections, Scan Man and Follow-ups in one</p>`;
   $('home').querySelectorAll('.tile[data-a]').forEach(t => t.onclick = () => show(t.dataset.a));
+  $('upd').onclick = () => $('packFile').click();
 }
 
 // the apps tell this page how much work they're holding (shown as a red number on their button)
 window.addEventListener('message', e => {
+  if (e.origin === location.origin && e.data && e.data.ae === 'go') { show(e.data.app === 'home' || !APPS.some(a => a.id === e.data.app) ? 'home' : e.data.app); return; } // 1.1: "update it on Home"
   if (e.origin !== location.origin || !e.data || e.data.ae !== 'badge') return;
   BADGE[e.data.app] = +e.data.n || 0; drawNav(); if (CUR === 'home') drawHome();
 });
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 const last = localStorage.getItem('ae.last');
-show(APPS.some(a => a.id === last) ? last : 'home');
+packGet().then(p => { PACK = p || null; folders(PACK); }).finally(() => {
+  // the list is old (or not loaded): open on Home so "Update properties" is the first thing seen
+  show(packHours() > OLD_H || !APPS.some(a => a.id === last) ? 'home' : last);
+});
 </script>
 </body>
 </html>

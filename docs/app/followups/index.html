@@ -26,6 +26,7 @@ label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1px solid var(--line);background:#fff;border-radius:18px;padding:8px 12px;font-size:15px}
 .chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+#when{align-items:center}.chip.pick{position:relative;overflow:hidden}.chip.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;border:0;padding:0;margin:0;font-size:16px}
 .prop{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 12px;font-size:16px}
 .prop span{flex:1}.prop .x{flex:none;color:var(--muted)}
 .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
@@ -68,7 +69,11 @@ h3{color:var(--navy);font-size:16px;margin:18px 2px 8px;display:flex;align-items
 // (followup.json + photos) into the Follow-ups folder in OneDrive (Share > Save to Files). Audit Engine on the
 // computer checks that folder by itself while it's open and adds each one to your follow-ups.
 // Works offline. Everything stays on this phone until you send it; nothing is sent anywhere else.
-const APPV = '1.2';
+const APPV = '1.3';
+// 1.3: inside the one phone app the property list is updated once, on its Home page, for every app
+const INAPP = (() => { try { return parent !== window && parent.location.pathname.includes('/app/'); } catch (e) { return false; } })();
+const goHome = () => parent.postMessage({ ae: 'go', app: 'home' }, location.origin);
+window.addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.ae === 'pack' && !document.querySelector('.modal')) home(); });
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const toast = (m, ms) => { document.querySelectorAll('.toast').forEach(t => t.remove()); const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), ms || 3200); };
@@ -107,7 +112,7 @@ const urls = [];
 const clearUrls = () => { while (urls.length) URL.revokeObjectURL(urls.pop()); };
 async function draftSave() { DRAFT.updated = new Date().toISOString(); await fuPut(DRAFT); }
 function newDraft() { return { id: uid(), draft: true, text: '', photos: [], propertyId: '', address: '', when: localStorage.getItem('fu.when') || 'today', created: new Date().toISOString() }; }
-function dueOf(when, from) { const d = new Date(from); if (when === 'none') return ''; if (when === 'tomorrow') d.setDate(d.getDate() + 1); if (when === 'week') d.setDate(d.getDate() + 7); return isoDay(d); }
+function dueOf(when, from) { const d = new Date(from); if (when === 'none') return ''; if (/^date:\d{4}-\d\d-\d\d$/.test(when)) return when.slice(5); /* 1.3: a day picked from the calendar */ if (when === 'tomorrow') d.setDate(d.getDate() + 1); if (when === 'week') d.setDate(d.getDate() + 7); return isoDay(d); }
 const WHEN = [['today', 'Today'], ['tomorrow', 'Tomorrow'], ['week', 'Next week'], ['none', 'No date']];
 const received = () => new Set((PACK && PACK.followupsReceived) || []);
 function status(f, got) { return got.has(f.id) ? ['got', 'Audit Engine has it ✓'] : f.sentAt ? ['sent', 'Saved ' + whenTxt(f.sentAt)] : ['wait', 'Waiting to send']; }
@@ -117,7 +122,7 @@ function tell(n) { try { if (parent !== window) parent.postMessage({ ae: 'badge'
 async function home() {
   clearUrls();
   PACK = await packGet();
-  if (PACK && PACK.phoneFolders) { if (PACK.phoneFolders.fu) localStorage.setItem('fu.folder', PACK.phoneFolders.fu); if (PACK.phoneFolders.scan) localStorage.setItem('sm.folder', PACK.phoneFolders.scan); }
+  if (PACK && PACK.phoneFolders) { if (PACK.phoneFolders.fu) localStorage.setItem('fu.folder', PACK.phoneFolders.fu); if (PACK.phoneFolders.scan) localStorage.setItem('sm.folder', PACK.phoneFolders.scan);  if (PACK.phoneFolders.inspect) localStorage.setItem('ae.packFolder', PACK.phoneFolders.inspect); }
   const all = await fuAll();
   DRAFT = all.find(f => f.draft) || newDraft();
   const got = received();
@@ -133,15 +138,15 @@ async function home() {
     <label>Property (you can leave this out)</label>
     <button class="prop" id="prop"><span>${DRAFT.address ? '🏠 ' + esc(DRAFT.address) : '<span class="muted">No property</span>'}</span>${DRAFT.address ? '<b class="x" id="propX" aria-label="No property">✕</b>' : '<b class="x">›</b>'}</button>
     <label>When to do it</label>
-    <div class="chips" id="when">${WHEN.map(([k, l]) => `<button class="chip ${DRAFT.when === k ? 'on' : ''}" data-w="${k}">${l}</button>`).join('')}</div>
+    <div class="chips" id="when">${WHEN.map(([k, l]) => `<button class="chip ${DRAFT.when === k ? 'on' : ''}" data-w="${k}">${l}</button>`).join('')}<label class="chip pick ${DRAFT.when.startsWith('date:') ? 'on' : ''}" id="pickLbl">📅 ${DRAFT.when.startsWith('date:') ? esc(new Date(DRAFT.when.slice(5) + 'T12:00').toLocaleDateString('en-NZ', { weekday: 'short', day: 'numeric', month: 'short' })) : 'Pick a date'}<input type="date" id="pickDate" aria-label="Pick a date" min="${isoDay(new Date())}" value="${DRAFT.when.startsWith('date:') ? DRAFT.when.slice(5) : ''}"></label></div>
     <button class="btn primary full big" id="send" style="margin-top:14px">Send to Audit Engine</button>
     <div style="text-align:center"><button class="btn link" id="later">Keep it on the phone and send later</button></div></div>`;
   if (waiting.length) h += `<h3><span>Waiting to send (${waiting.length})</span></h3><div class="card">${(await rows(waiting, got)).join('')}<button class="btn primary full" id="sendAll" style="margin-top:8px">Send ${waiting.length === 1 ? 'it' : 'all ' + waiting.length} now</button></div>`;
   if (sent.length) h += `<h3><span>Sent lately</span></h3><div class="card">${(await rows(sent.slice(0, 25), got)).join('')}
     <p class="small muted" style="margin:8px 2px 0"><b>Saved</b> means the phone handed it over to be saved, so check you chose <b>${esc(folderPath())}</b>. <b>Audit Engine has it ✓</b> shows once you load a newer property list (it lists what came in).</p></div>`;
   h += `<p class="small muted" style="margin:8px 2px">Saves to: <b>${esc(folderPath())}</b></p>
-    <div class="card"><div class="small muted">${PACK ? `Property list: ${PACK.properties.length} properties, made ${new Date(PACK.made).toLocaleDateString('en-NZ')}` : 'No property list yet. Load it to choose a property (the same list the Inspections app uses).'}</div>
-    <button class="btn full" id="load">${PACK ? 'Load a newer property list' : 'Load properties'}</button></div>
+    <div class="card"><div class="small muted">${PACK ? `Property list: ${PACK.properties.length} properties, made ${new Date(PACK.made).toLocaleDateString('en-NZ')}` : 'No property list yet. Load it to choose a property: Inspection pack.json in <b>' + esc('OneDrive > ' + (localStorage.getItem('ae.packFolder') || 'Phone Inspections (in the same folder as Audit Engine)').split(/[\\/]+/).filter(Boolean).join(' > ')) + '</b>.'}</div>
+    ${INAPP ? '<button class="btn full" id="toHome">Update properties on Home</button>' : `<button class="btn full" id="load">${PACK ? 'Load a newer property list' : 'Load properties'}</button>`}</div>
     <p class="small muted" style="text-align:center">Follow-ups ${APPV} · part of Audit Engine</p>`;
   $('main').innerHTML = h;
   drawThumbs();
@@ -149,11 +154,14 @@ async function home() {
   $('cam').onclick = multiCam;
   $('lib').onclick = () => $('library').click();
   $('prop').onclick = e => { if (e.target.id === 'propX') { DRAFT.propertyId = ''; DRAFT.address = ''; draftSave().then(home); } else pickProperty(); };
-  $('when').onclick = async e => { const w = e.target.dataset.w; if (!w) return; DRAFT.when = w; localStorage.setItem('fu.when', w); await draftSave(); $('when').querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.w === w)); };
+  // 1.3 (Liam): any day, from the phone's own calendar, without leaving the follow-up
+  $('pickDate').onchange = async () => { const v = $('pickDate').value; if (!v) return; DRAFT.when = 'date:' + v; await draftSave(); home(); };
+  $('when').onclick = async e => { const w = e.target.dataset.w; if (!w) return; DRAFT.when = w; localStorage.setItem('fu.when', w); await draftSave(); $('when').querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.w === w)); const pl = $('pickLbl'); pl.firstChild.textContent = '📅 Pick a date'; $('pickDate').value = ''; };
   $('send').onclick = () => keep(true);
   $('later').onclick = () => keep(false);
   if ($('sendAll')) $('sendAll').onclick = () => send(waiting);
-  $('load').onclick = () => $('packFile').click();
+  if ($('load')) $('load').onclick = () => $('packFile').click();
+  if ($('toHome')) $('toHome').onclick = goHome;
   document.querySelectorAll('.item[data-id]').forEach(el => {
     const f = list.find(x => x.id === el.dataset.id);
     el.onclick = () => openOne(f);
@@ -202,7 +210,7 @@ async function keep(andSend) {
 
 // ---------- choose a property (optional) ----------
 function pickProperty() {
-  if (!PACK) { if (confirm('Load your property list first? (the Inspection pack.json file in OneDrive > Phone Inspections)')) $('packFile').click(); return; }
+  if (!PACK) { if (confirm(INAPP ? 'Your property list isn\u2019t loaded yet. Go to Home to update it?' : 'Load your property list first? (Inspection pack.json in OneDrive > ' + (localStorage.getItem('ae.packFolder') || 'Phone Inspections').split(/[\\/]+/).filter(Boolean).join(' > ') + ')')) { if (INAPP) goHome(); else $('packFile').click(); } return; }
   const recent = JSON.parse(localStorage.getItem('fu.recent') || '[]');
   const props = PACK.properties.slice().sort((a, b) => { const ra = recent.indexOf(a.id), rb = recent.indexOf(b.id); return (ra < 0 ? 99 : ra) - (rb < 0 ? 99 : rb) || a.address.localeCompare(b.address); });
   const m = document.createElement('div'); m.className = 'modal';
@@ -341,7 +349,7 @@ $('helpBtn').onclick = () => {
   <p>Jot down anything you need to do the moment you think of it: a few words, a photo, or both. Audit Engine on your computer picks it up by itself and adds it to your follow-ups.</p>
   <ol><li>Type a few words, or tap <b>📷 Photo</b> (a photo on its own is fine).</li>
   <li>Choose the property if it's about one (you can leave it out and choose it on the computer).</li>
-  <li>Choose when to do it (<b>Today</b> unless you change it), then tap <b>Send to Audit Engine</b>.</li>
+  <li>Choose when to do it (<b>Today</b> unless you change it), or tap <b>📅 Pick a date</b> for any day from the calendar, then tap <b>Send to Audit Engine</b>.</li>
   <li>The first time: on an <b>iPhone</b> choose <b>Save to Files</b>, then <b>${esc(folderPath())}</b> and tap <b>Save</b> (it remembers the folder next time). On <b>Android</b> choose <b>OneDrive</b>, then that folder.</li></ol>
   <p class="small"><b>What the labels mean:</b> <b>Waiting to send</b>: still only on this phone. <b>Saved</b>: the phone handed it over to be saved (the app can't see inside OneDrive, so it can't promise it arrived). <b>Audit Engine has it ✓</b>: Audit Engine says it came in (shown after you load a newer property list).</p>
   <p class="small"><b>Deleting:</b> swipe a follow-up to the left and tap <b>Delete</b> (or open it and tap <b>Delete from this phone</b>). It only comes off this phone: anything already in OneDrive or Audit Engine stays. Tap <b>Undo</b> if you didn't mean it.</p>

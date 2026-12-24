@@ -1,6 +1,6 @@
 // Audit Engine phone app (the home page and Follow-ups): works offline. Bump the version to update phones.
 // Inspections (../inspect/) and Scan Man (../scan/) keep their own offline copies, as before.
-const V = 'aeapp-1.2';
+const V = 'aeapp-1.3';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './logo.png', './swipe.js', './followups/', './followups/index.html', './followups/logo.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('aeapp-') && k !== V).map(k => caches.delete(k))))); self.clients.claim(); });

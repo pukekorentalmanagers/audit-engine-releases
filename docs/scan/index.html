@@ -75,7 +75,7 @@ input[type=text]{width:100%;font-size:16px;padding:10px;border:1px solid var(--l
 // Scan Man (Audit Engine): scan receipts with the phone camera into a PDF and save it into the
 // Receipts folder in OneDrive (Share > Save to Files). Audit Engine on the computer reads it (OCR) and files it.
 // Works offline. Everything stays on the phone until you save it; nothing is sent anywhere else.
-const APPV = '1.2';
+const APPV = '1.3';
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let toastT;
@@ -85,8 +85,8 @@ const pause = () => new Promise(r => setTimeout(r, 30));
 
 // The folder in OneDrive to save into: Audit Engine's link passes it (?folder=Documents/PUKEKO/Audit Engine/Input/Receipts).
 (function () { const f = new URLSearchParams(location.search).get('folder'); if (f) { localStorage.setItem('sm.folder', f); history.replaceState(null, '', location.pathname); } })();
-const folder = () => localStorage.getItem('sm.folder') || 'Input/Receipts in your Audit Engine folder';
-const folderPath = () => 'OneDrive > ' + folder().split(/[\\/]+/).filter(Boolean).join(' > ');
+const folder = () => localStorage.getItem('sm.folder') || '';
+const folderPath = () => folder() ? 'OneDrive > ' + folder().split(/[\\/]+/).filter(Boolean).join(' > ') : 'OneDrive > … > Input > Receipts (in the same folder as your PORTFOLIO folder)'; // 1.3: the real folder comes from Audit Engine's link or the property list
 const opt = (k, d) => localStorage.getItem('sm.' + k) || d;
 const setOpt = (k, v) => localStorage.setItem('sm.' + k, v);
 
@@ -484,7 +484,7 @@ function help() {
   <h2>Set up once</h2>
   <ol><li>Put Scan Man on your home screen. iPhone (Safari): <b>Share</b> (the square with the arrow) &gt; <b>Add to Home Screen</b>. Android (Chrome): <b>⋮</b> &gt; <b>Add to Home screen</b>.</li>
   <li>Install the <b>OneDrive</b> app and sign in with your work account. iPhone: in the <b>Files</b> app tap <b>Browse</b> &gt; <b>…</b> &gt; <b>Edit</b> and turn on <b>OneDrive</b>.</li>
-  <li>The first time you save: on an <b>iPhone</b> choose <b>Save to Files</b> &gt; <b>OneDrive</b> &gt; <b>${esc(folder().split(/[\\/]+/).filter(Boolean).join(' > '))}</b> and tap <b>Save</b> (it remembers the folder next time). On <b>Android</b> choose <b>OneDrive</b> in the share list, then that same folder.</li></ol>
+  <li>The first time you save: on an <b>iPhone</b> choose <b>Save to Files</b>, then <b>${esc(folderPath())}</b> and tap <b>Save</b> (it remembers the folder next time). On <b>Android</b> choose <b>OneDrive</b> in the share list, then that same folder.</li></ol>
   <h2>Scanning</h2>
   <ol><li>Tap <b>Scan a receipt</b>. Put the receipt on a darker table and hold the phone above it.</li>
   <li>When the outline turns <b>green</b>, hold still: with <b>Auto on</b> it takes the scan for you, or tap the white button.</li>
