@@ -1,6 +1,6 @@
 {
- "version": "3.57",
- "notes": "3.57: every box in a property's Tenancy section (and in Tenants and contact details) now says where to find that detail. Rest the mouse on the box's name, such as Bond number, to see where it comes from (the tenancy agreement, the bond receipt, a rent increase letter, an appraisal). Small blue links beside the name open that place or document. Where Audit Engine already has the answer somewhere else, a 'use …' link fills the box in for you; click Save details to keep it. Training mode: open a tenanted practice property's Tenancy section and try it.",
+ "version": "3.58",
+ "notes": "3.58: the 'where to find it' tips now cover the rest of the property page and the windows you use most. Rest the mouse on a box's name in the Owner and Property sections (owner details, bank account, insurer, key number, take-over date, smoke alarms tested) to see where that detail comes from. Small blue links open the place or document (the management agreement, the insurance certificate, the last inspection, the key register). Where Audit Engine already knows the answer, 'use …' fills the box in: click Save details to keep it. A work order's window links to its invoice, quote and job folder and can fill in the invoice number and amount; a bond record links to Bond Hub; Settings boxes such as the trust account, MBIE key and GST number say where to find them. Training mode: open the practice property being set up and click 'use …' beside Name after Hi.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
