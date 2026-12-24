@@ -1,6 +1,6 @@
 {
-  "version": "4.16",
-  "notes": "The bond now has one home. In each property's Tenancy section, the Bond line shows everything about the bond: the amount, the day it came in, the receipt, the day it was lodged, the bond number and whether proof of lodgement is saved. Anything missing is said in blue. A pet bond has its own line. To change anything, click Bonds… at the end of the line: each bond shows its steps in order (received, receipt, lodged, bond number, proof) and only the next step's button is dark blue. The lodgement evidence (drop box, Ctrl+V, Choose files, Snip) is now in that window, and the bond and pet bond each keep their own proof. The separate evidence box and the Bond boxes lower down are gone; nothing recorded was lost.",
+  "version": "4.17",
+  "notes": "The Tenancy section is now a summary. Each part of the tenancy has one line: the tenants, Dates and rent, the bond, the household and pets. Anything missing or to look at shows in blue (red if it needs fixing), and the button at the end of each line opens the window where you type or change it. The start date, fixed term, rent, how often it's inspected and the rent review dates are in the new Dates and rent window. Rent review and Rent appraisal are under More > Rent. The blue links in Housekeeping and Take me there open the right window with the box shown in yellow.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
