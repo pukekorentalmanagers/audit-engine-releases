@@ -1,17 +1,17 @@
 {
-  "version": "3.51",
-  "notes": "Adding a pet is quicker. The Pets window (Pets… in a property's Tenancy section) now has an Add a pet row: choose the type (dog, cat, bird or other), a name if you know it, how many, and where it's up to: the tenant is asking now (21 days to reply), allowed in the tenancy agreement (the date is filled in from the tenancy start), already allowed, allowed before 1.12.2025, or an assist dog. Then click Add. A pet allowed before 1.12.2025 follows the old rules (no pet bond). The full pet form also picks the type from a list now. Help, the manual and Training mode are updated.",
-  "exe": "Audit Engine.exe",
-  "mac": "Audit Engine Mac",
-  "revoked": [],
-  "coming": [
-    "3D Walkthrough, compatible with TradeMe",
-    "Phone app: work orders on the spot (with photos, their own number sequence) and the calendar (mark done or move), in the one Audit Engine phone app",
-    "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
-    "An Owner's Portal",
-    "A Tenant's Portal (Request maintenance, etc)",
-    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
-    "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
-    "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)"
-  ]
+ "version": "3.52",
+ "notes": "3.52: your property folders stay where they are. The first-time set-up now recommends Use them where they are, so OneDrive links you've shared with owners or tenants keep working; copying them into the Audit Engine folder is still there but warns you first that shared links would keep pointing at the old folders. Training mode now always keeps its practice folder (Audit Engine Training) inside your Audit Engine folder, with no folder to choose; a training folder from before is moved there with your practice work. Practice files are never counted as real properties, backed up with real files or copied in by the set-up.",
+ "exe": "Audit Engine.exe",
+ "mac": "Audit Engine Mac",
+ "revoked": [],
+ "coming": [
+  "3D Walkthrough, compatible with TradeMe",
+  "Phone app: work orders on the spot (with photos, their own number sequence) and the calendar (mark done or move), in the one Audit Engine phone app",
+  "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
+  "An Owner's Portal",
+  "A Tenant's Portal (Request maintenance, etc)",
+  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
+  "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
+  "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)"
+ ]
 }
