@@ -1,6 +1,6 @@
 {
-  "version": "4.12",
-  "notes": "Make scans searchable. Properties > Make scans searchable finds every scanned PDF in your property folders (a picture of the paper, with no words a computer can find) and adds the words Windows reads from each page, hidden behind it. Then Audit Engine's checks, Windows search and OneDrive can find what is in them. The pages look exactly the same, the file keeps its name, folder, date and sharing, and a copy of every original is kept (Put back the original… undoes one). The first time, only one file is ticked so you can try it. Signed and password-protected PDFs are left alone. Windows only.",
+  "version": "4.13",
+  "notes": "Symbols now explain themselves. Rest the mouse on a symbol such as ★ (main contact), ⚑ (flagged), 📌 (important note), 📱 (from the phone) or ⠿ (drag to move), on a coloured strip down the left of a section or card, or on a folder's dot, and a help box says what it means. Buttons that are only a ✕ or ⋯ say what they do too.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
