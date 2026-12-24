@@ -1,6 +1,6 @@
 {
  "version": "3.82",
- "notes": "The Listing snip icon is now exactly the drawing you chose: a yellow square with a dashed blue frame, a house and scissors. Everything else is the same as 3.81.",
+ "notes": "The Listing snip icon is now exactly the drawing you chose: a yellow square with a dashed blue frame, a house and scissors. Also in this update (3.81): finish lines on the property checklists. Every step of the older property checklists now says in green what \"Done means\", and steps that end in a document have an optional Attach the proof button that files it through the filing cabinet.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
