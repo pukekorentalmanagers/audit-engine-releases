@@ -1,6 +1,6 @@
 {
- "version": "3.44",
- "notes": "3.44: folders open in front on the screen. When Audit Engine opens a folder (Open folder on a property, the Inspections and Work orders sections, the filing cabinet, reports and letters), File Explorer now comes up in front of Audit Engine instead of waiting in the taskbar flashing. Files it opens (PDFs, spreadsheets, emails) are brought to the front too. Help > Ask \"folder opens behind\" explains it; Training mode has a practice tip.",
+ "version": "3.45",
+ "notes": "3.45: fewer buttons on the property page. At the top, Folder tree and + Note or call show, and a new More button holds the Summary report, Reports, Property photo and Flag property. The Tenancy section works the same way: Tenants and contact details shows, and its More holds the notices and letters, the agreement and the records. The three dots at the end of button names are gone: a small square (like a little window) means the button opens a window, and › means it goes to another page. Words on the property page, in its help and in its tips that name a button or section are now blue links: click one and it takes you there with the yellow box. This is on the property page only for now, so you can try it before the rest of the program changes.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
