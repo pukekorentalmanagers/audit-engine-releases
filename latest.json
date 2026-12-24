@@ -1,20 +1,20 @@
 {
-  "version": "3.92",
-  "notes": "A behind-the-scenes update that better protects Audit Engine's own work. Nothing changes in how you use it.",
-  "exe": "Audit Engine.exe",
-  "mac": "Audit Engine Mac",
-  "revoked": [],
-  "coming": [
-    "3D Walkthrough, compatible with TradeMe",
-    "Phone app: the calendar (mark things done or move them on the phone), in the one Audit Engine phone app",
-    "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
-    "An Owner's Portal",
-    "A Tenant's Portal (Request maintenance, etc)",
-    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
-    "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
-    "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)",
-    "Workflow rules throughout Audit Engine: follow-ups grouped by property",
-    "An optional Send to Xero button: email a receipt or bill straight to the office's Xero inbox, for offices that run Xero themselves"
-  ],
-  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
+ "version": "3.92",
+ "notes": "New: Company documents (Help > Company documents). One place for your company's latest documents, such as the owner's guide, the training manual and office policies. Click + Add a document or new version… and choose the file: only the newest version of each document shows, and older ones move into an Old versions folder (nothing is deleted). Open or Show in folder on each one. On the Owner's guide, Add to all properties… gives the new version to every property you tick. The folder is Company documents inside your Audit Engine folder (or choose another, for example one head office shares). Your documents stay in your own folder and are never sent anywhere. Training mode has practice documents to try it on. Also has everything in 3.91: a behind-the-scenes update that better protects Audit Engine's own work. Nothing changes in how you use it.",
+ "exe": "Audit Engine.exe",
+ "mac": "Audit Engine Mac",
+ "revoked": [],
+ "coming": [
+  "3D Walkthrough, compatible with TradeMe",
+  "Phone app: the calendar (mark things done or move them on the phone), in the one Audit Engine phone app",
+  "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
+  "An Owner's Portal",
+  "A Tenant's Portal (Request maintenance, etc)",
+  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
+  "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
+  "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)",
+  "Workflow rules throughout Audit Engine: follow-ups grouped by property",
+  "An optional Send to Xero button: email a receipt or bill straight to the office's Xero inbox, for offices that run Xero themselves"
+ ],
+ "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
 }
