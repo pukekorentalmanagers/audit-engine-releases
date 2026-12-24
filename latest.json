@@ -1,12 +1,13 @@
 {
- "version": "3.42",
- "notes": "3.42: the property's Activity section is now called the Activity Log. Its lines are grouped by month and then by day, like a camera roll: click a month or a day to open or shut it (Open all / Shut all does them all). There's a search box at the top of it: type a name, a WO number, a month or a date and only those lines show, highlighted. The monthly activity report no longer has dates and times running into the What column. An owner's Timeline… now lists their owner statements too. 3.41: names under the toolbar icons.",
+ "version": "3.43",
+ "notes": "3.43: one phone app for everything. Phone Apps (the phone icon) now has the Audit Engine phone app first: Inspections, Scan Man and the new Follow-ups in one app, with a home page. Tap along the top to switch between them while you work: each stays just as you left it. Follow-ups: when you think of something you need to do, type a few words or take a photo (or both), choose the property if it's about one, and tap Send to Audit Engine (Save to Files > OneDrive > Input > Follow-ups). Audit Engine checks that folder every minute while it's open and adds each one by itself: you get a 📱 message, it goes onto the property's follow-ups with its photo, or waits under Today > Follow-ups from your phone for you to choose the property. The app shows Waiting to send, Saved, and Audit Engine has it ✓. On an iPhone, finish anything you started in the separate Inspections or Scan Man app before you move to the new one (they still work). Work orders and the calendar come to the phone app next.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [
   "3D Walkthrough, compatible with TradeMe",
-  "Phone app for Audit Engine (an Audit Engine inspection app is already available)",
+  "Phone app: work orders on the spot (with photos, their own number sequence) and the calendar (mark done or move), in the one Audit Engine phone app",
+  "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
   "An Owner's Portal",
   "A Tenant's Portal (Request maintenance, etc)",
   "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
