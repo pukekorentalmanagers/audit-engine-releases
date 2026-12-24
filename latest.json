@@ -1,17 +1,18 @@
 {
- "version": "3.62",
- "notes": "Scan Man scans any document now, not just receipts. After scanning, choose what it is from the list (receipt, tax invoice, quote, management agreement, tenancy agreement, Healthy Homes, meth test, insurance, letters... or Other) and check the details it read from the page, then save. Audit Engine sends it to the right place: receipts and invoices arrive filled in, documents for a property are filed into its folder by themselves, and Other waits on the filing cabinet's blue top drawer. New Scan Man icon. Also fixed: the Receipts page showed nothing to process.",
- "exe": "Audit Engine.exe",
- "mac": "Audit Engine Mac",
- "revoked": [],
- "coming": [
-  "3D Walkthrough, compatible with TradeMe",
-  "Phone app: work orders on the spot (with photos, their own number sequence) and the calendar (mark done or move), in the one Audit Engine phone app",
-  "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
-  "An Owner's Portal",
-  "A Tenant's Portal (Request maintenance, etc)",
-  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
-  "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
-  "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)"
- ]
+  "version": "3.63",
+  "notes": "Checklists now take you through one step at a time. The next step to do is highlighted, and the list opens where you got to. Every step says what \"done\" looks like, so you know when to tick it. Click Take me there on a step: a blue bar at the top of that page shows the step. When it's finished, click Done, next step: it's ticked and you go straight to the next step's page, with no hunting back for the list. Back to the list goes back without ticking. This follows Audit Engine's new workflow rules (finish one thing before the next, never lose your place).",
+  "exe": "Audit Engine.exe",
+  "mac": "Audit Engine Mac",
+  "revoked": [],
+  "coming": [
+    "3D Walkthrough, compatible with TradeMe",
+    "Phone app: work orders on the spot (with photos, their own number sequence) and the calendar (mark done or move), in the one Audit Engine phone app",
+    "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
+    "An Owner's Portal",
+    "A Tenant's Portal (Request maintenance, etc)",
+    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
+    "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
+    "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)",
+    "Workflow rules throughout Audit Engine: an Unfinished list of work started but not finished, nothing popping up over your work, and the most important job first on Home"
+  ]
 }
