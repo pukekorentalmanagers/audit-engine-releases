@@ -1,6 +1,6 @@
 {
- "version": "3.40",
- "notes": "3.40: new menus along the top, in the order the work happens: Today, Properties, Compliance, Letting, Tenancies, Maintenance, Money, Settings and Help. Click a word to open its menu (or hold Alt and press its letter, e.g. Alt+Y for Money). Audit, Follow-ups, Diary, New property and Backup are now inside these menus. The toolbar icons are grouped by your day: calendar and checklists, filing cabinet and snip, Inspections and a new Work orders hard hat, then Phone Apps. Also new (3.39): Checklists for the office's daily, weekly, monthly and yearly work and for each process. The Checklists icon opens today's daily checklist in one click; each menu ends with its own checklists. Tick each step, mark problems (needs fixing or could be better), and see every run and the problems found.",
+ "version": "3.42",
+ "notes": "3.42: the property's Activity section is now called the Activity Log. Its lines are grouped by month and then by day, like a camera roll: click a month or a day to open or shut it (Open all / Shut all does them all). There's a search box at the top of it: type a name, a WO number, a month or a date and only those lines show, highlighted. The monthly activity report no longer has dates and times running into the What column. An owner's Timeline… now lists their owner statements too. 3.41: names under the toolbar icons.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
