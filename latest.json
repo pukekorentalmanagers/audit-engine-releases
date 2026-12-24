@@ -1,17 +1,17 @@
 {
-  "version": "3.56",
-  "notes": "3.56: proof of bond lodgement. Bond Hub sometimes says a bond wasn't lodged when it was, so each tenancy now keeps the proof. On a property's Tenancy section, under the Bond line: type the day the bond was lodged with Tenancy Services (it's the same date as in Bonds…), then drop the evidence into the box below it: the Tenancy Services email, a PDF or a screenshot. Or click the box and press Ctrl+V to paste a snip or an email's text. Quickest: click the green bond Snip icon beside the date and drag a box around the Bond Hub page. It's a different icon from the Trade Me snip, and saves into the tenant's own folder: 01 Tenant > Bond > Lodgement evidence - (tenants' names). A note there reminds you to keep evidence every time. Training mode has a practice Bond Hub picture in Downloads to try it with.\n\n3.55: the small window icon is now on every page. In 3.45 the property page buttons lost their \"…\" (which looked like words cut off) and got a small square instead. Now every button, window, menu and right-click menu in Audit Engine does the same: a small square means the button opens a window, and › means it goes to another page. The help, tips and manual show the same square after a button's name, so the words match what you see. While Audit Engine is busy (\"Filing…\", \"Reading…\") the dots stay, because there they mean please wait. Help > Buttons: the small window icon explains it.",
-  "exe": "Audit Engine.exe",
-  "mac": "Audit Engine Mac",
-  "revoked": [],
-  "coming": [
-    "3D Walkthrough, compatible with TradeMe",
-    "Phone app: work orders on the spot (with photos, their own number sequence) and the calendar (mark done or move), in the one Audit Engine phone app",
-    "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
-    "An Owner's Portal",
-    "A Tenant's Portal (Request maintenance, etc)",
-    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
-    "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
-    "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)"
-  ]
+ "version": "3.57",
+ "notes": "3.57: every box in a property's Tenancy section (and in Tenants and contact details) now says where to find that detail. Rest the mouse on the box's name, such as Bond number, to see where it comes from (the tenancy agreement, the bond receipt, a rent increase letter, an appraisal). Small blue links beside the name open that place or document. Where Audit Engine already has the answer somewhere else, a 'use …' link fills the box in for you; click Save details to keep it. Training mode: open a tenanted practice property's Tenancy section and try it.",
+ "exe": "Audit Engine.exe",
+ "mac": "Audit Engine Mac",
+ "revoked": [],
+ "coming": [
+  "3D Walkthrough, compatible with TradeMe",
+  "Phone app: work orders on the spot (with photos, their own number sequence) and the calendar (mark done or move), in the one Audit Engine phone app",
+  "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
+  "An Owner's Portal",
+  "A Tenant's Portal (Request maintenance, etc)",
+  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
+  "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
+  "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)"
+ ]
 }
