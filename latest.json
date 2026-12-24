@@ -1,6 +1,6 @@
 {
-  "version": "4.13",
-  "notes": "Symbols now explain themselves. Rest the mouse on a symbol such as ★ (main contact), ⚑ (flagged), 📌 (important note), 📱 (from the phone) or ⠿ (drag to move), on a coloured strip down the left of a section or card, or on a folder's dot, and a help box says what it means. Buttons that are only a ✕ or ⋯ say what they do too.",
+  "version": "4.14",
+  "notes": "Each missing tenant detail is now a blue link. Under \"Audit Engine still expects\" (on the Tenants page, in a property's Tenancy section and on Housekeeping), click the blue words, for example \"place these tenants\" or \"email\": the window where that detail is typed opens with its box in yellow. Save it and you're back at the list, showing what's left. Came from the Tenants page? Back to Tenants takes you back with that household open.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
