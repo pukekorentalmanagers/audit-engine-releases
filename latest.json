@@ -1,6 +1,6 @@
 {
-  "version": "4.02",
-  "notes": "Put off an overdue inspection you can't book yet. On Compliance > Inspections coming up, click Put off… on one (or Put off several… under the list), choose roughly when to rebook it (such as the week of 11 January) and why. It shows blue as \"put off, to be rebooked\" instead of overdue (on Home, the Inspections icon, the Diary and the phone app), keeps the day it was due, and comes back red on that day if it still isn't booked. Booking it ends the put off, and each property keeps a record of every put off.",
+  "version": "4.03",
+  "notes": "Occupants and vehicles now reads the tenancy agreement. Open the property's Tenancy section and click Occupants and vehicles…: under Most people and Most vehicles it shows what the agreement says (click Use to take the number), lists anyone living there and any vehicle in the agreement that isn't recorded yet (Add), and gives you Open the agreement when it can't be read or the number isn't there. If the agreement doesn't give a number, tick Not stated in the agreement: that's saved as your answer, so Housekeeping stops asking. Anything taken from the agreement shows blue until you click Confirm. Fill in from the agreement… lists them too.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
