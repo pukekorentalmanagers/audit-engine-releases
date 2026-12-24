@@ -1,6 +1,6 @@
 {
-  "version": "3.99",
-  "notes": "One line per inspection on Unfinished. If an inspection was sent from the phone more than once (sent again, or brought in twice), Today > Unfinished showed it once for every time. Now it shows once, the number beside Unfinished and on Home matches, and one email to the owner or one ✓ Owner already told clears it.",
+  "version": "4.00",
+  "notes": "Close off work that isn't needed. On Today > Unfinished every line now has Close off…: choose why (not needed any more, only trying it out or testing, started by mistake, or done another way). A checklist is closed, a work order or Bond Hub job is cancelled, a phone follow-up is marked done, so it comes off every list at once. Nothing is deleted: Show closed off ones and Bring it back put it back. Legal deadlines and red checks still show. Checklists also have Close off, not needed….",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
