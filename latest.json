@@ -1,6 +1,6 @@
 {
- "version": "3.36",
- "notes": "3.36: Bank reconciliation (trial beside Palace). Money book > Bank reconciliation… checks that the bank balance, the money book and the money held for everyone agree, and says in plain words what doesn't match and where to look (money still on its way, something in the bank not in the book, a bill recorded but not paid). Save it as a signed PDF each month end. Also: month-end sums leave out bills dated after pay day, record bills on the day they were paid, and can record our fees going to the business account; bank statement balances are read day by day. Practice in Training Mode.",
+ "version": "3.37",
+ "notes": "3.37: The calendar. A new calendar icon in the toolbar (it shows today's date) opens the Diary as a month, with rent reviews, inspections, follow-ups, work orders, viewings, fixed terms, notice dates, your own entries and public holidays, including your region's anniversary day (choose your region in Settings > Your details). Drag an inspection, follow-up, viewing, work order, rent review or your own entry to another day (or open it and click Move to another day…): the new date is saved once and changes everywhere in Audit Engine. Before it moves, the law is checked (48 hours' notice for an inspection, 8 am to 7 pm, once every 4 weeks; the tenants' permission for a viewing; the 12-month rent rule), then a window asks whether to tell the people who need to know, with the emails ready as drafts for you to send. Dates set by a document or the law, like a fixed term's end, can't be dragged: it tells you where to change them. Help, the manual and training mode are updated.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
