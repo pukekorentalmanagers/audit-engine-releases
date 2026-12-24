@@ -1,6 +1,6 @@
 {
- "version": "3.85",
- "notes": "My to-do list (your own copy only) can now hold jobs that come back by themselves. Once ticked, a job marked with ↻ comes back unticked after an update that changes the help, for example refreshing the help file in your shared AI notebook. It says when you last did it. Also in this update (3.84): the Properties page is now the List view of Your portfolio. (3.83): the built-in help says how to use Audit Engine, without the inner workings.",
+ "version": "3.86",
+ "notes": "The Listing snip icon now has proper scissors: both blades the same length, lying along the bottom of the dashed frame like a \"cut here\" line. Also in this update (3.85): My to-do list jobs that come back by themselves after an update that changes the help.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
