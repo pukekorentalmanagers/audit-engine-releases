@@ -38,6 +38,8 @@ label{display:block;font-size:13px;color:var(--muted);margin:8px 0 3px}
 .feat{padding:10px 0;border-top:1px solid var(--line)}.feat:first-of-type{border-top:0}
 .feat b{font-size:16px}
 .last{font-size:12px;color:var(--muted)}.wobox{margin-top:8px;padding:8px;border-radius:10px;background:#fff6e5;border:1px solid #f0c36d}.wobox label{margin-top:0}
+.chip.icam.on{background:#eaf1fa;border-color:var(--blue);color:var(--blue)}.ithumbs{grid-template-columns:repeat(4,1fr)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:flex;align-items:flex-end}.sheetbox{background:#fff;width:100%;padding:16px 16px calc(16px + env(safe-area-inset-bottom));border-radius:16px 16px 0 0}
 .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
 .thumbs div{position:relative}.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
 .thumbs button{position:absolute;top:3px;right:3px;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:50%;width:26px;height:26px}
@@ -78,7 +80,8 @@ h3{color:var(--navy);font-size:16px;margin:18px 2px 8px}h3::after{content:"";dis
 <script src="../app/swipe.js"></script>
 <script>
 'use strict';
-const APPVER = '1.14';
+const APPVER = '1.15';
+// 1.15 (Liam): an optional photo of each item in a room (📷 beside it), sent with the item's name; renamed items and rooms send the name they had (was)
 // 1.13 (Liam): the full OneDrive path of the Phone Inspections folder, from Audit Engine's link or the property list
 const PKF = () => 'OneDrive > ' + (localStorage.getItem('ae.packFolder') || '… > Audit Engine > Input > Phone App').split(/[\\/]+/).filter(Boolean).join(' > ');
 // 1.13: inside the one phone app the property list is updated once, on its Home page, for every app
@@ -292,7 +295,7 @@ function startFor(p) {
       inspector: $('who').value.trim(), started: new Date().toISOString(), lat: pos ? pos.lat : 0, lon: pos ? pos.lon : 0, general: '',
       rooms: [], checks: (p.checks || []).map(c => ({ id: c.id, kind: c.kind, text: c.text, more: c.more || '', done: false, note: '' })) }; // 1.14: Before you leave
     const x = src(CUR.type, p), pre = x && x.prefill;
-    CUR.rooms = (x ? x.rooms : PACK.template).map(r => ({ name: r.room, notes: '', photos: [], items: r.features.map(f => ({ feature: f.feature, status: pre ? (f.status || '') : '', comment: pre ? (f.comment || '') : '', wo: false, lastStatus: f.status || '', lastComment: f.comment || '' })) }));
+    CUR.rooms = (x ? x.rooms : PACK.template).map(r => ({ name: r.room, orig: r.room, notes: '', photos: [], items: r.features.map(f => ({ id: uid(), feature: f.feature, orig: f.feature, status: pre ? (f.status || '') : '', comment: pre ? (f.comment || '') : '', wo: false, lastStatus: f.status || '', lastComment: f.comment || '' })) }));
     await save(); overview();
   };
 }
@@ -332,7 +335,8 @@ async function room(ri) {
   setTitle(r.name, overview);
   const pp = (PACK.properties || []).find(x => x.id === CUR.propertyId), lim = pp && pp.spendLimit ? '$' + Math.round(pp.spendLimit) : ''; // 1.9: owner's spending limit
   const sts = PACK.statuses || ['Excellent Condition', 'Good Condition', 'Fair Condition', 'Needs Work', 'Needing Repair', 'N/A'];
-  const feat = (it, k) => `<div class="feat" data-k="${k}"><div class="row" style="justify-content:space-between"><b data-fn="${k}" style="flex:1">${esc(it.feature)}</b><button class="chip wo ${it.wo ? 'on' : ''}" data-wo="${k}" title="Work order: a supplier does the job">WO</button><button class="chip wt ${it.wt ? 'on' : ''}" data-wt="${k}" title="Work task: you do the job yourself">WT</button><button class="chip ao ${it.ao ? 'on' : ''}" data-ao="${k}" title="Ask owner: a question for the owner (goes in the owner's email and the report)">AO</button><button class="chip" data-fx="${k}" aria-label="Remove feature" title="Remove feature">✕</button></div>
+  const feat = (it, k) => `<div class="feat" data-k="${k}"><div class="row" style="justify-content:space-between"><b data-fn="${k}" style="flex:1">${esc(it.feature)}</b><button class="chip wo ${it.wo ? 'on' : ''}" data-wo="${k}" title="Work order: a supplier does the job">WO</button><button class="chip wt ${it.wt ? 'on' : ''}" data-wt="${k}" title="Work task: you do the job yourself">WT</button><button class="chip ao ${it.ao ? 'on' : ''}" data-ao="${k}" title="Ask owner: a question for the owner (goes in the owner's email and the report)">AO</button><button class="chip icam" data-fc="${k}" aria-label="Photo of this item" title="Photo of this item (optional)">📷${itemPhotoN(r, it) ? ' ' + itemPhotoN(r, it) : ''}</button><button class="chip" data-fx="${k}" aria-label="Remove feature" title="Remove feature">✕</button></div>
+      <div class="thumbs ithumbs" data-it="${k}"></div>
       ${it.lastStatus || it.lastComment ? `<div class="last">Last time: ${esc(short(it.lastStatus))}${it.lastComment ? ' · ' + esc(it.lastComment) : ''}</div>` : ''}
       <div class="chips">${sts.map(s => `<button class="chip ${it.status === s ? 'on ' + sev(s) : ''}" data-s="${esc(s)}" data-k="${k}">${esc(short(s))}</button>`).join('')}</div>
       <textarea data-c="${k}" rows="1" placeholder="Comment">${esc(it.comment)}</textarea>
@@ -340,7 +344,7 @@ async function room(ri) {
         <input data-ws="${k}" list="suplist" placeholder="Supplier (optional)" value="${esc(it.woSupplier || '')}">${lim ? `<div class="small muted" style="margin-top:4px">The owner's limit is ${lim} without asking. If it could cost more, tap AO too.</div>` : ''}</div>` : ''}
       ${it.ao ? `<div class="aobox"><label>Ask owner: your question for the owner</label><textarea data-an="${k}" rows="2" placeholder="e.g. The fence is old. Would you like a quote to replace it?">${esc(it.aoNote || '')}</textarea></div>` : ''}
       ${it.wt ? `<div class="wobox"><label>Work task: what you'll do yourself</label><textarea data-tn="${k}" rows="2" placeholder="e.g. Replace the hallway light bulb.">${esc(it.wtNote || '')}</textarea></div>` : ''}</div>`;
-  $('main').innerHTML = `<div class="card"><div class="row"><button class="btn" id="cam" style="flex:1">📷 Take photos</button><button class="btn" id="lib">Add from photos</button></div><div class="thumbs" id="thumbs"></div></div>
+  $('main').innerHTML = `<div class="card"><div class="row"><button class="btn" id="cam" style="flex:1">📷 Take photos</button><button class="btn" id="lib">Add from photos</button></div><div class="small muted" style="margin-top:6px">Photos of the room. For one item (e.g. the clothesline), tap 📷 beside it.</div><div class="thumbs" id="thumbs"></div></div>
     <div class="card">${r.items.map(feat).join('')}</div>
     <div class="row"><button class="btn" id="asLast">Same as last time for the rest</button><button class="btn" id="addF">+ Feature</button></div>
     <label>Notes for this room</label><textarea id="notes">${esc(r.notes || '')}</textarea>
@@ -366,12 +370,14 @@ async function room(ri) {
   };
   document.querySelectorAll('[data-fx]').forEach(b => b.onclick = () => delFeat(+b.dataset.fx));
   if (window.AESwipe) document.querySelectorAll('.feat[data-k]').forEach(el => AESwipe.add(el, { label: 'Remove', onDelete: () => delFeat(+el.dataset.k) }));
-  document.querySelectorAll('[data-fn]').forEach(b => b.onclick = async () => { const it = r.items[+b.dataset.fn]; const n = prompt('Feature name', it.feature); if (!n || !n.trim()) return; it.feature = n.trim(); await save(); room(ri); });
-  $('addF').onclick = async () => { const f = prompt('Feature (e.g. Heat pump, Smoke alarm)'); if (!f) return; r.items.push({ feature: f.trim(), status: '', comment: '', wo: false, lastStatus: '', lastComment: '' }); await save(); room(ri); };
-  $('ren').onclick = async () => { const n = prompt('Room name', r.name); if (!n) return; r.name = n.trim(); await save(); room(ri); };
+  document.querySelectorAll('[data-fn]').forEach(b => b.onclick = async () => { const it = r.items[+b.dataset.fn]; const n = prompt('Feature name', it.feature); if (!n || !n.trim()) return; if (it.orig === undefined && it.lastStatus !== undefined && (it.lastStatus || it.lastComment)) it.orig = it.feature; it.feature = n.trim(); await save(); room(ri); });
+  $('addF').onclick = async () => { const f = prompt('Feature (e.g. Heat pump, Smoke alarm)'); if (!f) return; r.items.push({ id: uid(), feature: f.trim(), status: '', comment: '', wo: false, lastStatus: '', lastComment: '' }); await save(); room(ri); };
+  $('ren').onclick = async () => { const n = prompt('Room name', r.name); if (!n) return; if (r.orig === undefined) r.orig = r.name; r.name = n.trim(); await save(); room(ri); };
   $('rm').onclick = () => delRoom(ri);
-  $('cam').onclick = multiCam;
-  $('lib').onclick = () => $('library').click();
+  $('cam').onclick = () => { CAMIT = null; multiCam(); };
+  $('lib').onclick = () => { CAMIT = null; $('library').click(); };
+  // 1.15 (Liam): a photo of one item, optional (routine and full inspections): camera, or from the phone's photos
+  document.querySelectorAll('[data-fc]').forEach(b => b.onclick = () => { const it = r.items[+b.dataset.fc]; if (!it.id) it.id = uid(); CAMIT = it.id; itemCam(it); });
   const next = CUR.rooms[ri + 1];
   bar(`<button class="btn" id="bk">Rooms</button>${next ? `<button class="btn primary" id="nx">Next: ${esc(next.name)}</button>` : '<button class="btn primary" id="nx">Done</button>'}`);
   $('bk').onclick = overview; $('nx').onclick = () => next ? room(ri + 1) : overview();
@@ -379,15 +385,34 @@ async function room(ri) {
 async function drawThumbs() {
   const r = CUR.rooms[CR], el = $('thumbs'); if (!el) return;
   clearUrls();
-  let h = '';
+  const box = { '': '' };
   for (let i = 0; i < r.photos.length; i++) {
     const p = await photoGet(r.photos[i].id);
     if (!p) continue;
     const u = URL.createObjectURL(p.blob); urls.push(u);
-    h += `<div><img src="${u}"><button data-x="${i}">×</button></div>`;
+    const k = r.photos[i].item ? r.items.findIndex(x => x.id === r.photos[i].item) : -1; // 1.15: under its item (a removed item's photos stay with the room)
+    const key = k >= 0 ? String(k) : '';
+    box[key] = (box[key] || '') + `<div><img src="${u}"><button data-x="${i}">×</button></div>`;
   }
-  el.innerHTML = h;
-  el.querySelectorAll('[data-x]').forEach(b => b.onclick = async () => { if (!confirm('Delete this photo?')) return; const ph = r.photos.splice(+b.dataset.x, 1)[0]; await photoDel(ph.id); await save(); drawThumbs(); });
+  el.innerHTML = box[''];
+  document.querySelectorAll('.ithumbs[data-it]').forEach(t => { t.innerHTML = box[t.dataset.it] || ''; t.style.display = box[t.dataset.it] ? '' : 'none'; });
+  document.querySelectorAll('[data-fc]').forEach(b => { const n = itemPhotoN(r, r.items[+b.dataset.fc]); b.textContent = '📷' + (n ? ' ' + n : ''); b.classList.toggle('on', !!n); });
+  document.querySelectorAll('#thumbs [data-x], .ithumbs [data-x]').forEach(b => b.onclick = async () => { if (!confirm('Delete this photo?')) return; const ph = r.photos.splice(+b.dataset.x, 1)[0]; await photoDel(ph.id); await save(); drawThumbs(); });
+}
+const itemPhotoN = (r, it) => it && it.id ? r.photos.filter(p => p.item === it.id).length : 0;
+let CAMIT = null; // 1.15: the item the next photos are of (null = the room)
+// 1.15: photo of one item: the camera, or the phone's own photos
+async function itemCam(it) {
+  const go = await choose(it.feature, [['cam', '📷 Take photos'], ['lib', 'Add from photos']]);
+  if (go === 'cam') multiCam(it.feature); else if (go === 'lib') $('library').click();
+}
+function choose(title, opts) {
+  return new Promise(res => {
+    const ov = document.createElement('div'); ov.className = 'sheet';
+    ov.innerHTML = `<div class="sheetbox"><div class="small muted" style="margin-bottom:8px">Photo of: <b>${esc(title)}</b></div>${opts.map(o => `<button class="btn" data-o="${o[0]}" style="width:100%;margin-bottom:8px">${esc(o[1])}</button>`).join('')}<button class="btn" data-o="" style="width:100%">Cancel</button></div>`;
+    document.body.appendChild(ov);
+    ov.onclick = e => { const b = e.target.closest('[data-o]'); if (!b && e.target !== ov) return; ov.remove(); res(b ? b.dataset.o : ''); };
+  });
 }
 async function shrink(file) {
   const bmp = await createImageBitmap(file).catch(() => null);
@@ -407,20 +432,20 @@ async function addPhotos(files) {
     const blob = await shrink(f);
     const id = uid();
     await photoPut({ id, blob });
-    r.photos.push({ id, time: new Date(f.lastModified && Date.now() - f.lastModified > 120000 ? f.lastModified : Date.now()).toISOString(), lat: pos ? pos.lat : 0, lon: pos ? pos.lon : 0 });
+    r.photos.push({ id, item: CAMIT || undefined, time: new Date(f.lastModified && Date.now() - f.lastModified > 120000 ? f.lastModified : Date.now()).toISOString(), lat: pos ? pos.lat : 0, lon: pos ? pos.lon : 0 });
   }
-  await save(); drawThumbs(); toast(files.length + ' photo(s) added');
+  await save(); drawThumbs(); toast(files.length + ' photo(s) added' + (CAMIT ? ' to ' + ((r.items.find(x => x.id === CAMIT) || {}).feature || 'the item') : ''));
 }
 // 1.9 (Liam): take several photos in a row, then "Use these photos". Live camera inside the app;
 // falls back to the phone's own camera (one photo at a time) if the camera can't be opened here.
-async function multiCam() {
+async function multiCam(label) {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $('camera').click(); return; }
   let stream;
   try { stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 4032 }, height: { ideal: 3024 } } }); }
   catch (e) { toast('Camera not allowed here, using the phone camera (one photo at a time)'); $('camera').click(); return; }
   const shots = [], thumbs = [];
   const ov = document.createElement('div'); ov.className = 'cam';
-  ov.innerHTML = `<div class="top"><span>${esc(CUR.rooms[CR].name)}</span><span id="camN">Tap the white button for each photo</span></div><video playsinline autoplay muted></video><div class="flash"></div><div class="strip" id="camStrip"></div><div class="ctl"><button class="x" id="camX">Cancel</button><button class="shut" id="camS" aria-label="Take photo"></button><button class="use" id="camU" disabled>Use photos</button></div>`;
+  ov.innerHTML = `<div class="top"><span>${esc(CUR.rooms[CR].name)}${typeof label === 'string' && label ? ': ' + esc(label) : ''}</span><span id="camN">Tap the white button for each photo</span></div><video playsinline autoplay muted></video><div class="flash"></div><div class="strip" id="camStrip"></div><div class="ctl"><button class="x" id="camX">Cancel</button><button class="shut" id="camS" aria-label="Take photo"></button><button class="use" id="camU" disabled>Use photos</button></div>`;
   document.body.appendChild(ov);
   const v = ov.querySelector('video'); v.srcObject = stream;
   const close = () => { stream.getTracks().forEach(t => t.stop()); thumbs.forEach(u => URL.revokeObjectURL(u)); ov.remove(); window.removeEventListener('message', hid); };
@@ -524,12 +549,14 @@ async function finish(pastLeave) {
   const files = [], out = JSON.parse(JSON.stringify(CUR));
   let n = 0;
   for (let ri = 0; ri < CUR.rooms.length; ri++) {
-    out.rooms[ri].items = out.rooms[ri].items.map(({ feature, status, comment, wo, woMessage, woSupplier, wt, wtNote, ao, aoNote }) => Object.assign(wo ? { feature, status, comment, wo, woMessage: woMessage || '', woSupplier: woSupplier || '' } : { feature, status, comment, wo }, wt ? { wt: true, wtNote: wtNote || '' } : {}, ao ? { ao: true, aoNote: aoNote || '' } : {}));
+    out.rooms[ri].items = out.rooms[ri].items.map(({ feature, status, comment, wo, woMessage, woSupplier, wt, wtNote, ao, aoNote, orig }) => Object.assign(wo ? { feature, status, comment, wo, woMessage: woMessage || '', woSupplier: woSupplier || '' } : { feature, status, comment, wo }, wt ? { wt: true, wtNote: wtNote || '' } : {}, ao ? { ao: true, aoNote: aoNote || '' } : {}, orig && orig !== feature ? { was: orig } : {}));
+    const ro = CUR.rooms[ri].orig; delete out.rooms[ri].orig; if (ro && ro !== CUR.rooms[ri].name) out.rooms[ri].was = ro; // 1.15: a renamed room keeps its items' photo history
     for (let k = 0; k < CUR.rooms[ri].photos.length; k++) {
       const p = await photoGet(CUR.rooms[ri].photos[k].id); if (!p) continue;
       const name = `p${String(++n).padStart(3, '0')}.jpg`;
       files.push({ name, data: new Uint8Array(await p.blob.arrayBuffer()) });
-      out.rooms[ri].photos[k] = { file: name, time: CUR.rooms[ri].photos[k].time, lat: CUR.rooms[ri].photos[k].lat, lon: CUR.rooms[ri].photos[k].lon };
+      const itm = CUR.rooms[ri].photos[k].item && CUR.rooms[ri].items.find(x => x.id === CUR.rooms[ri].photos[k].item);
+      out.rooms[ri].photos[k] = Object.assign({ file: name, time: CUR.rooms[ri].photos[k].time, lat: CUR.rooms[ri].photos[k].lat, lon: CUR.rooms[ri].photos[k].lon }, itm ? { feature: itm.feature } : {}); // 1.15: a photo of one item
     }
   }
   out.checks = (CUR.checks || []).map(c => Object.assign({ id: c.id, kind: c.kind, text: c.text, more: c.more || '', done: !!c.done, note: c.note || '' }, c.added ? { added: true } : {})); // 1.14: private, kept out of the report
