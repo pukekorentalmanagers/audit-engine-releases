@@ -1,6 +1,6 @@
 {
- "version": "3.80",
- "notes": "A tidier Home. Home now shows only the top level: your shortcuts beside the greeting, Do next (the one most important job), At a glance (one box for each menu, with what's waiting there: click any line to open that list) and Your portfolio. The full lists that used to be on Home (work orders, Work Tasks, rent reviews, fixed terms, compliance jobs to sign off, late rent) each have their own page in their menu, with all their buttons. Click ⚙ Shortcuts to choose the buttons beside your greeting; everything else is in the menus along the top.",
+ "version": "3.81",
+ "notes": "Finish lines on the property checklists. Every step of the older property checklists (New property, New owner, New tenant, Inheriting a tenant, Taking over, Handing over, Tenant leaving, Meth testing and the rent guarantee lists) now says in green what \"Done means\", so you know exactly when to tick it. Steps that end in a document (the signed management agreement, the Healthy Homes report, the tenancy agreement and bond lodgement, the lab results, the final statement and others) have a new button, Attach the proof. It's optional: choose the document, the filing cabinet files it in the right folder with the right name, and the step is ticked with the document kept on it. Click the file's name on the step to open it later. Also in 3.80: a tidier Home.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
@@ -13,7 +13,7 @@
   "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
   "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
   "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)",
-  "Workflow rules throughout Audit Engine: finish lines on the older property lists, fix a date or number right on the check, and follow-ups grouped by property",
+  "Workflow rules throughout Audit Engine: fix a date or number right on the check, and follow-ups grouped by property",
   "An optional Send to Xero button: email a receipt or bill straight to the office's Xero inbox, for offices that run Xero themselves"
  ]
 }
