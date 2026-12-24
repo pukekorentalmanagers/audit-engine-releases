@@ -1,6 +1,6 @@
 {
-  "version": "4.17",
-  "notes": "The Tenancy section is now a summary. Each part of the tenancy has one line: the tenants, Dates and rent, the bond, the household and pets. Anything missing or to look at shows in blue (red if it needs fixing), and the button at the end of each line opens the window where you type or change it. The start date, fixed term, rent, how often it's inspected and the rent review dates are in the new Dates and rent window. Rent review and Rent appraisal are under More > Rent. The blue links in Housekeeping and Take me there open the right window with the box shown in yellow.",
+  "version": "4.18",
+  "notes": "One click to confirm. Every window with blue (to check) details now has a dark blue \"All correct: confirm and save\" button, so you don't have to confirm each one: Tenants and contact details, Dates and rent, Occupants and vehicles, Fill in from the agreement, Check and confirm, and Pets. Anything empty, different from the agreement or looking misread stays blue, and you're told which. Misreads are flagged: a value that doesn't look like a phone number, email, date, rego or amount gets a red box and a note, and Save or Cancel asks once what to do: Fix it now, Clear it, It's right, or Leave for later. Something written on the agreement that couldn't be read (like \"||||\") is no longer filled in: the window says so, with Open the agreement.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
