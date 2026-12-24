@@ -1,6 +1,6 @@
 {
- "version": "3.43",
- "notes": "3.43: one phone app for everything. Phone Apps (the phone icon) now has the Audit Engine phone app first: Inspections, Scan Man and the new Follow-ups in one app, with a home page. Tap along the top to switch between them while you work: each stays just as you left it. Follow-ups: when you think of something you need to do, type a few words or take a photo (or both), choose the property if it's about one, and tap Send to Audit Engine (Save to Files > OneDrive > Input > Follow-ups). Audit Engine checks that folder every minute while it's open and adds each one by itself: you get a 📱 message, it goes onto the property's follow-ups with its photo, or waits under Today > Follow-ups from your phone for you to choose the property. The app shows Waiting to send, Saved, and Audit Engine has it ✓. On an iPhone, finish anything you started in the separate Inspections or Scan Man app before you move to the new one (they still work). Work orders and the calendar come to the phone app next.",
+ "version": "3.44",
+ "notes": "3.44: folders open in front on the screen. When Audit Engine opens a folder (Open folder on a property, the Inspections and Work orders sections, the filing cabinet, reports and letters), File Explorer now comes up in front of Audit Engine instead of waiting in the taskbar flashing. Files it opens (PDFs, spreadsheets, emails) are brought to the front too. Help > Ask \"folder opens behind\" explains it; Training mode has a practice tip.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
