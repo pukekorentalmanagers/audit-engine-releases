@@ -1,5 +1,5 @@
 // Scan Man: works offline. Bump the version to update phones.
-const V = 'aescan-2.0'; // 2.0: the text reader in ocr/ is kept here once used (and its language data in IndexedDB)
+const V = 'aescan-2.1'; // 2.0: the text reader in ocr/ is kept here once used (and its language data in IndexedDB)
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './logo.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('aescan-') && k !== V).map(k => caches.delete(k))))); self.clients.claim(); });

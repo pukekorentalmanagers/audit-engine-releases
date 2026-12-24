@@ -83,7 +83,7 @@ input[type=date]{min-height:44px}
 // details (2.0: read on the phone with Tesseract, in ocr/), and save it into the Phone App folder in OneDrive
 // (Share > Save to Files). The details travel inside the PDF (/AEScan), so Audit Engine knows where it goes.
 // Works offline. Everything stays on the phone until you save it; nothing is sent anywhere else.
-const APPV = '2.0';
+const APPV = '2.1';
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let toastT;
@@ -117,6 +117,10 @@ let PAGES = [], URLS = [];
 const TYPES = [
   { k: 'receipt', l: 'Receipt (business expense)', f: ['supplier', 'date', 'amount', 'gst', 'gstNo', 'category', 'paidBy', 'prop', 'job', 'notes'], req: ['supplier', 'date', 'amount', 'category'],
     L: { supplier: 'Store', prop: 'For a property job? Choose the property (or leave it)', notes: 'Notes (a meal: who with and why)' }, go: 'Receipts page on the computer (business receipts), all filled in' },
+  // 2.1 (Liam): a job you paid for yourself, e.g. keys cut for several houses: one Work Task per property, already done
+  { k: 'paidjob', l: 'Receipt for a property job I paid for', f: ['supplier', 'what', 'date', 'number', 'amount', 'gst', 'gstNo', 'paidBy', 'splits', 'notes'], req: ['supplier', 'what', 'date', 'amount', 'splits'],
+    L: { supplier: 'Shop or tradesperson you paid', what: 'What was done (e.g. Keys cut)', number: 'Invoice or receipt number', amount: 'Total paid incl GST ($)', splits: 'Which properties, and each one\u2019s share' },
+    go: 'Invoices and receipts inbox: File it makes a Work Task for each property, already done, to charge each owner at month end' },
   { k: 'invoice', l: 'Tax invoice or bill', f: ['supplier', 'number', 'date', 'amount', 'gst', 'prop', 'job', 'notes'], req: ['supplier', 'date', 'amount'],
     L: { supplier: 'Supplier', number: 'Invoice number' }, go: 'Invoices and receipts inbox, filled in, matched to the property and job' },
   { k: 'quote', l: 'Quote', f: ['supplier', 'number', 'date', 'amount', 'prop', 'job', 'notes'], req: ['supplier', 'amount', 'prop'],
@@ -155,8 +159,10 @@ const CATS = [['meal', 'Business meal (with a client, owner or contact)'], ['tra
   ['phone', 'Phone and internet'], ['computer', 'Computer, software and subscriptions'], ['tools', 'Tools and equipment'], ['advertising', 'Advertising, marketing and branded gifts'], ['training', 'Training, courses, memberships and licences'],
   ['postage', 'Postage and courier'], ['cleaning', 'Cleaning and supplies for the office'], ['other', 'Other business expense'], ['personal', 'Personal (not claimable)']];
 const LABELS = { supplier: 'Who it\u2019s from', number: 'Number on it', date: 'Date on it', amount: 'Total including GST ($)', gst: 'GST ($)', gstNo: 'GST number', category: 'What was it for?', paidBy: 'Paid with',
-  prop: 'Property', job: 'Work order or Work Task number (WO- or WT-), if it\u2019s for a job', people: 'Names on it', result: 'Result', term: 'Fixed term or periodic?', ends: 'End date', options: 'What the owner chose', what: 'What is it? (a few words, goes in the name)', notes: 'Notes' };
+  prop: 'Property', splits: 'Properties', job: 'Work order or Work Task number (WO- or WT-), if it\u2019s for a job', people: 'Names on it', result: 'Result', term: 'Fixed term or periodic?', ends: 'End date', options: 'What the owner chose', what: 'What is it? (a few words, goes in the name)', notes: 'Notes' };
 const label = (t, f) => (t && t.L && t.L[f]) || LABELS[f];
+// 2.1: the properties on a "job I paid for" receipt, kept in the draft as JSON text
+function splitsOf(f) { try { const v = JSON.parse((f && f.splits) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
 
 // the draft: what's been chosen and typed (kept on the phone with the pages until saved)
 function draftGet() { try { return JSON.parse(localStorage.getItem('sm.draft') || '{}'); } catch (e) { return {}; } }
@@ -256,7 +262,7 @@ function guessCat(t) {
 function guessSupplier(t, type) {
   const sups = (PACK && PACK.suppliers) || []; const n = ' ' + norm(t.slice(0, 1500)) + ' ';
   for (const s of sups) { const k = norm(s); if (k.length > 3 && n.includes(' ' + k + ' ')) return s; }
-  if (/^(hh|meth|insurance|smoke|letter|other|invoice|quote|receipt)$/.test(type)) {
+  if (/^(hh|meth|insurance|smoke|letter|other|invoice|quote|receipt|paidjob)$/.test(type)) {
     for (let ln of t.split(/\n/).slice(0, 6)) { ln = ln.replace(/[^\w&'.,\- ]+/g, ' ').replace(/\s+/g, ' ').trim();
       if ((ln.match(/[A-Za-z]/g) || []).length >= 4 && !/^(tax\s+)?invoice|receipt|quote|statement|date|page|gst|total/i.test(ln) && !/\d{3,}/.test(ln)) return ln.slice(0, 40).replace(/\b(\w)(\w*)/g, (a, b, c) => b.toUpperCase() + c.toLowerCase()); }
   }
@@ -265,12 +271,13 @@ function guessSupplier(t, type) {
 // what can be read for each detail; the person's own typing is never changed
 function readDetails(t, type) {
   const v = {}; if (!t.trim()) return v;
-  const p = guessProp(t); if (p) v.prop = p.id;
+  const p = guessProp(t); if (p) { v.prop = p.id; if (type === 'paidjob') v.splits = JSON.stringify([{ prop: p.id, amount: '' }]); }
+  if (type === 'paidjob') { const w = /\b(keys?\s+cut|key\s+cutting|locks?\s+(changed|replaced)|re-?key(ed|ing)?|light\s*bulbs?|smoke\s+alarms?|batter(y|ies))\b/i.exec(t); if (w) v.what = w[0].replace(/^\w/, c => c.toUpperCase()); }
   const ds = datesIn(t);
   if (type === 'insurance') v.ends = dateAfter(t, /(expiry|expires|expiring|renewal\s+date|period\s+of\s+(insurance|cover)|insured\s+(until|to)|until|to\b)/i);
   if (type === 'tenancy') { v.term = /fixed[\s-]*term|\bfixed\b/i.test(t) ? 'fixed' : /\bperiodic\b/i.test(t) ? 'periodic' : ''; if (v.term === 'fixed') v.ends = dateAfter(t, /(end\s+date|ending\s+on|ends\s+on|expires|until|to\b)/i); }
   v.date = dateAfter(t, /(invoice\s+date|issue\s+date|date\s+issued|date\s+of\s+(issue|assessment|inspection|test|sampling)|tested\s+on|signed|date)\s*[:\-]?/i) || (ds[0] && ds[0].d) || '';
-  if (/^(receipt|invoice|quote|bond)$/.test(type)) {
+  if (/^(receipt|paidjob|invoice|quote|bond)$/.test(type)) {
     const tot = amountsAfter(t, /(grand\s+total|total\s+due|amount\s+due|balance\s+due|total\s+(incl|inc)[a-z.]*\s*gst|invoice\s+total|total\s+amount|amount\s+paid|\btotal\b|bond\s+amount|\bbond\b)/gi);
     const all = [...t.matchAll(/\$\s?(\d{1,3}(?:,\d{3})+|\d{1,7})\.(\d{2})\b/g)].map(m => money(m[1] + '.' + m[2]));
     const a = tot.length ? Math.max(...tot) : all.length ? Math.max(...all) : 0; if (a) v.amount = a.toFixed(2);
@@ -355,6 +362,11 @@ function fieldHtml(t, f, val, missing) {
     case 'options': { const on = (val || '').split(',');
       x = [['meth', 'Owner chose meth testing'], ['optout', 'Owner opted out of meth testing'], ['plus', 'Pukeko Plus guarantee']].map(([k, l]) => `<label class="chk"><input type="checkbox" data-opt="${k}" ${on.includes(k) ? 'checked' : ''}> ${l}</label>`).join(''); break; }
     case 'notes': x = `<textarea data-f="notes" rows="2">${esc(val || '')}</textarea>`; break;
+    case 'splits': { // 2.1: one line per property, each with its share (one property: its share is the total)
+      const ps = props(), rows = splitsOf({ splits: val }); if (!rows.length) rows.push({});
+      x = `<div class="splits${missing ? ' miss' : ''}">${rows.map((r, n) => `<div class="sprow" data-n="${n}" style="display:flex;gap:6px;margin:4px 0">${ps.length ? `<select data-sp="prop" style="flex:1;min-width:0"><option value="">Choose the property…</option>${ps.map(p => `<option value="${esc(p.id)}" ${p.id === r.prop ? 'selected' : ''}>${esc(p.address)}</option>`).join('')}</select>` : `<input type="text" data-sp="prop" value="${esc(r.prop || '')}" placeholder="Type the address" style="flex:1;min-width:0">`}
+        <input type="text" data-sp="amount" inputmode="decimal" placeholder="$ share" value="${esc(r.amount || '')}" style="width:90px">${rows.length > 1 ? `<button type="button" class="btn" data-spdel="${n}" aria-label="Take this property off" style="padding:6px 10px">✕</button>` : ''}</div>`).join('')}
+        <button type="button" class="btn full" data-spadd="1" style="margin-top:4px">➕ Another property</button><div class="small muted" id="spsum" style="margin:4px 2px 0">${rows.length > 1 ? 'One receipt covering several properties? Put each one\u2019s share. Separate receipts? Scan each one on its own.' : 'Just one property? Leave the share empty: it\u2019s the whole total.'}</div></div>`; break; }
     default: x = inp('text', f === 'job' ? 'placeholder="e.g. WO-0042" autocapitalize="characters"' : '');
   }
   return `<div class="fld" data-w="${f}"><label class="lbl">${lb}</label>${x}</div>`;
@@ -373,6 +385,10 @@ function drawDetails() {
   el.querySelectorAll('[data-f]').forEach(i => { i.oninput = i.onchange = () => { set(i.dataset.f, i.value.trim()); i.classList.remove('miss');
     if (i.dataset.f === 'amount' && t.k !== 'bond') { const x = draftGet(); if (!x.typed.gst && +i.value) { x.f.gst = (+i.value * 3 / 23).toFixed(2); draftSet(x); const g = el.querySelector('[data-f=gst]'); if (g) g.value = x.f.gst; } }
     if (i.dataset.f === 'prop') { const x = draftGet(), p = props().find(q => q.id === i.value); if (p && !x.typed.people && (p.tenants || p.owner)) { const who = t.k === 'mgmt' ? p.owner : p.tenants; if (who && t.f.includes('people')) { x.f.people = who; draftSet(x); const pe = el.querySelector('[data-f=people]'); if (pe) pe.value = who; } } } }; });
+  const spSave = () => { const rows = [...el.querySelectorAll('.sprow')].map(r => ({ prop: r.querySelector('[data-sp=prop]').value.trim(), amount: r.querySelector('[data-sp=amount]').value.trim() })); set('splits', JSON.stringify(rows)); };
+  el.querySelectorAll('[data-sp]').forEach(i => { i.oninput = i.onchange = () => { spSave(); const b = el.querySelector('.splits'); if (b) b.classList.remove('miss'); }; });
+  el.querySelectorAll('[data-spdel]').forEach(b => b.onclick = () => { const rows = splitsOf(draftGet().f); rows.splice(+b.dataset.spdel, 1); set('splits', JSON.stringify(rows)); drawDetails(); });
+  el.querySelectorAll('[data-spadd]').forEach(b => b.onclick = () => { spSave(); const rows = splitsOf(draftGet().f); if (!rows.length) rows.push({}); rows.push({}); set('splits', JSON.stringify(rows)); drawDetails(); });
   el.querySelectorAll('[data-seg]').forEach(sg => sg.onclick = e => { const v = e.target.dataset.v; if (!v) return; set(sg.dataset.seg, v); drawDetails(); });
   el.querySelectorAll('[data-opt]').forEach(c => c.onchange = () => { let on = [...el.querySelectorAll('[data-opt]')].filter(x => x.checked).map(x => x.dataset.opt);
     if (c.checked && c.dataset.opt === 'meth') on = on.filter(x => x !== 'optout'); if (c.checked && c.dataset.opt === 'optout') on = on.filter(x => x !== 'meth'); set('options', on.join(',')); drawDetails(); });
@@ -704,7 +720,10 @@ function metaOf(d, pages) {
   const put = (k, v) => { if (v !== undefined && v !== null && String(v).trim() !== '') m[k] = typeof v === 'string' ? v.trim() : v; };
   put('what', f.what); put('date', f.date); put('supplier', f.supplier); put('number', f.number); put('job', f.job); put('gstNo', f.gstNo); put('category', f.category);
   put('people', f.people); put('result', f.result); put('term', f.term); put('ends', d.type === 'tenancy' && f.term !== 'fixed' ? '' : f.ends); put('notes', f.notes);
-  if (d.type === 'receipt') put('paidBy', f.paidBy || 'Business card');
+  if (d.type === 'receipt' || d.type === 'paidjob') put('paidBy', f.paidBy || 'Business card');
+  if (d.type === 'paidjob') { const sp = splitsOf(f).filter(x => x.prop);
+    m.jobs = sp.map(x => { const p = ps.find(q => q.id === x.prop), j = p ? { propId: p.id, address: p.address } : { address: x.prop }; const a = sp.length === 1 && !+x.amount ? +f.amount : +x.amount; if (a) j.amount = Math.round(a * 100) / 100; return j; });
+    if (m.jobs.length === 1 && m.jobs[0].propId) { m.propId = m.jobs[0].propId; m.address = m.jobs[0].address; } }
   if (+f.amount) m.amount = Math.round(+f.amount * 100) / 100; if (+f.gst) m.gst = Math.round(+f.gst * 100) / 100;
   if (f.options) m.options = f.options.split(',').filter(Boolean);
   if (p) { m.propId = p.id; m.address = p.address; } else if (f.prop && !ps.length) m.address = f.prop;
@@ -712,7 +731,7 @@ function metaOf(d, pages) {
 }
 // the file's name: what it is, the main details, the date (Liam's naming), and the time it was scanned
 function nameOf(m) {
-  const t = typeOf(m.type) || {}, words = { receipt: 'Receipt', invoice: 'Tax Invoice', quote: 'Quote', mgmt: 'Management Agreement', tenancy: 'Tenancy Agreement', variation: 'Tenancy Variation', application: 'Tenancy Application', bond: 'Bond Lodgement',
+  const t = typeOf(m.type) || {}, words = { receipt: 'Receipt', paidjob: 'Receipt', invoice: 'Tax Invoice', quote: 'Quote', mgmt: 'Management Agreement', tenancy: 'Tenancy Agreement', variation: 'Tenancy Variation', application: 'Tenancy Application', bond: 'Bond Lodgement',
     ingoing: 'Ingoing Inspection', inspections: 'Routine Inspection', hh: 'Healthy Homes', meth: 'Meth Test', insurance: 'Insurance Policy', smoke: 'Smoke Alarm Check', notice: 'Tenant Notice', letter: 'Letter', other: m.what || 'Document' };
   const dmy = x => /^\d{4}-\d\d-\d\d$/.test(x || '') ? x.slice(8, 10) + '.' + x.slice(5, 7) + '.' + x.slice(0, 4) : '';
   const short = a => String(a || '').split(',')[0];
@@ -721,7 +740,8 @@ function nameOf(m) {
   if (m.type === 'hh' || m.type === 'meth') add({ pass: 'Pass', fail: 'Fail' }[m.result]);
   if (m.type === 'tenancy') { add({ fixed: 'Fixed', periodic: 'Periodic' }[m.term]); if (m.ends) add('ends ' + dmy(m.ends)); }
   if (m.type === 'insurance' && m.ends) add('expires ' + dmy(m.ends));
-  if (/^(receipt|invoice|quote|letter|other)$/.test(m.type)) add(m.supplier);
+  if (/^(receipt|paidjob|invoice|quote|letter|other)$/.test(m.type)) add(m.supplier);
+  if (m.type === 'paidjob') { add(m.what); if ((m.jobs || []).length > 1) add(m.jobs.length + ' properties'); }
   if (/^(invoice|quote)$/.test(m.type)) add(m.number);
   if (m.amount) add('$' + m.amount.toFixed(2));
   add(short(m.address));
@@ -733,7 +753,11 @@ async function savePDF() {
   const pages = await pagesAll(); if (!pages.length) return;
   const d = draftGet(), t = typeOf(d.type);
   if (!t) { SHOWMISS = true; $('ty').classList.add('miss'); $('ty').scrollIntoView({ behavior: 'smooth', block: 'center' }); toast('First choose what it is'); return; }
-  const f = d.f || {}, miss = t.req.filter(k => !f[k] && !(k === 'ends' && t.k === 'tenancy' && f.term !== 'fixed'));
+  const f = d.f || {}, miss = t.req.filter(k => (k === 'splits' ? !splitsOf(f).some(x => x.prop) : !f[k]) && !(k === 'ends' && t.k === 'tenancy' && f.term !== 'fixed') && !(k === 'category' && t.k === 'receipt' && (f.prop || f.job)));
+  if (t.k === 'paidjob') { const sp = splitsOf(f).filter(x => x.prop), sum = sp.reduce((n, x) => n + (+x.amount || 0), 0);
+    if (new Set(sp.map(x => x.prop)).size < sp.length) { toast('A property is on the list twice: put its whole share on one line'); return; }
+    if (sp.length > 1 && +f.amount && Math.abs(sum - +f.amount) >= 0.01 && !confirm(`The shares add up to $${sum.toFixed(2)}, but the total is $${(+f.amount).toFixed(2)}.\n\nSave it anyway? (Cancel to fix them.)`)) return;
+    if (!confirm('Check the amounts against the receipts before saving: handwriting is often read wrongly.\n\n' + sp.map(x => '• ' + ((props().find(p => p.id === x.prop) || {}).address || x.prop) + ': $' + (sp.length === 1 && !+x.amount ? (+f.amount || 0) : (+x.amount || 0)).toFixed(2)).join('\n') + '\n\nAll correct?')) return; }
   if (miss.length) { SHOWMISS = true; drawDetails(); if (!confirm('Not filled in yet: ' + miss.map(k => label(t, k)).join(', ') + '.\n\nThe computer needs these to file it properly. Save it anyway? (Cancel to fill them in.)')) return; }
   const done = busy('Making the PDF…'); await pause();
   const meta = metaOf(d, pages.length), fname = nameOf(meta);
@@ -770,7 +794,7 @@ function help() {
   <li>Under <b>What is it?</b> choose the type (Scan Man often chooses it for you). Check each detail it filled in, fix anything wrong and add what's missing (red).</li>
   <li>Tap <b>Save to Audit Engine</b>.</li></ol>
   <h2>What happens on the computer</h2>
-  <p>Business receipts go to the Receipts page, filled in. Tax invoices and quotes go to the Invoices and receipts inbox, filled in and matched to the property and job. Agreements, reports, certificates and letters for a property are filed straight into that property's folder and the check reads them. Anything else (Other) waits on the filing cabinet's blue top drawer for you to choose the folder.</p>
+  <p>Business receipts go to the Receipts page, filled in. A <b>receipt for a property job you paid for</b> (keys cut, a light bulb) goes to the Invoices and receipts inbox: say what was done and which properties, with each one's share, and filing it makes a Work Task for each property, already done, to charge each owner at month end. Tax invoices and quotes go to the Invoices and receipts inbox, filled in and matched to the property and job. Agreements, reports, certificates and letters for a property are filed straight into that property's folder and the check reads them. Anything else (Other) waits on the filing cabinet's blue top drawer for you to choose the folder.</p>
   <p class="muted small">Everything stays on this phone until you save it. The words are read on the phone itself (the reader is downloaded once, about 7 MB); nothing is sent anywhere except where you save it.</p>
   <button class="btn primary full" id="hOk">OK</button></div>`;
   document.body.appendChild(m);
