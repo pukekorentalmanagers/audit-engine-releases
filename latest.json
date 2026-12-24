@@ -1,17 +1,17 @@
 {
- "version": "3.50",
- "notes": "3.50: one folder for the phone app. The property list and everything the phone sends (inspections, follow-ups, Scan Man receipts) now go in Audit Engine > Input > Phone App, and Audit Engine sends each thing on to its place. Input and Output now live inside the Audit Engine folder; anything in the old Input folder, and anything still saved to the old Phone Inspections folder, is moved across safely (nothing is overwritten or deleted). On the phone, every place you save says exactly which folder to save in, and a follow-up that hasn't arrived says Not received yet, with what to check.",
- "exe": "Audit Engine.exe",
- "mac": "Audit Engine Mac",
- "revoked": [],
- "coming": [
-  "3D Walkthrough, compatible with TradeMe",
-  "Phone app: work orders on the spot (with photos, their own number sequence) and the calendar (mark done or move), in the one Audit Engine phone app",
-  "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
-  "An Owner's Portal",
-  "A Tenant's Portal (Request maintenance, etc)",
-  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
-  "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
-  "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)"
- ]
+  "version": "3.51",
+  "notes": "Adding a pet is quicker. The Pets window (Pets… in a property's Tenancy section) now has an Add a pet row: choose the type (dog, cat, bird or other), a name if you know it, how many, and where it's up to: the tenant is asking now (21 days to reply), allowed in the tenancy agreement (the date is filled in from the tenancy start), already allowed, allowed before 1.12.2025, or an assist dog. Then click Add. A pet allowed before 1.12.2025 follows the old rules (no pet bond). The full pet form also picks the type from a list now. Help, the manual and Training mode are updated.",
+  "exe": "Audit Engine.exe",
+  "mac": "Audit Engine Mac",
+  "revoked": [],
+  "coming": [
+    "3D Walkthrough, compatible with TradeMe",
+    "Phone app: work orders on the spot (with photos, their own number sequence) and the calendar (mark done or move), in the one Audit Engine phone app",
+    "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
+    "An Owner's Portal",
+    "A Tenant's Portal (Request maintenance, etc)",
+    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
+    "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
+    "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)"
+  ]
 }
