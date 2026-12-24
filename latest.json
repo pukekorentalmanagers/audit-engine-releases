@@ -1,6 +1,6 @@
 {
   "version": "3.73",
-  "notes": "New: a Work orders app in the Audit Engine phone app. A tenant rang, or you spotted something at a visit? Tap Work orders, take a photo and the property is found from where it was taken (one tap changes it). Say what's wrong, then Send it now: the supplier is suggested, the email opens ready with the photos, and it gets a phone number (WO-P0002 and on). It's recorded on the property here by itself, so nothing asks you to send it again. If it can't go now, tap Audit Engine to finish: it becomes a follow-up on the property with a Work order button, everything filled in and the photos attached. To practise: training mode has two phone jobs waiting in Due now and on the Work orders list.",
+  "notes": "New: a Work orders app in the Audit Engine phone app. A tenant rang, or you spotted something at a visit? Tap Work orders, take a photo and the property is found from where it was taken (one tap changes it). Say what's wrong, then Send it now: the supplier is suggested, the email opens ready with the photos, and it gets its own phone number (WO-P…, the same run as inspections). It's recorded on the property here by itself, so nothing asks you to send it again. If it can't go now, tap Audit Engine to finish: it becomes a follow-up on the property with a Work order button, everything filled in and the photos attached. To practise: training mode has two phone jobs waiting in Due now and on the Work orders list.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
