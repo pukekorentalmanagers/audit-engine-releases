@@ -1,24 +1,9 @@
 {
-  "version": "4.75",
-  "notes": "A tidy-up behind the scenes: old pieces of the program that were no longer used have been taken out, and more checks now run before every new version goes out. Nothing looks or works differently.",
+  "version": "4.76",
+  "notes": "Your own copy only: a new Developers page (Help > Developers page, or the tabs at the top of your to-do list). It has your to-do list, every idea for later versions, the whole property management process drawn as a map showing what Audit Engine already covers, your rules and ideas, and the modules. The scrolling \"Coming next\" list has gone from the tips, the Help page and the Help menu.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
-  "coming": [
-    "A free ready-made Gemini helper for screenshots, opened from Help",
-    "Post ads straight to Trade Me from Audit Engine (looking into Trade Me's approval first)",
-    "3D Walkthrough, compatible with TradeMe",
-    "Phone app: the calendar (mark things done or move them on the phone), in the one Audit Engine phone app",
-    "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
-    "An Owner's Portal",
-    "A Tenant's Portal (Request maintenance, etc)",
-    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
-    "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
-    "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)",
-    "An optional Send to Xero button: email a receipt or bill straight to the office's Xero inbox, for offices that run Xero themselves",
-    "A phone app for tenants and owners: owners see inspections, documents, reports and photos; tenants send requests and see their papers",
-    "A full letting practice run in Training Mode: a practice listing, applications sent and returned, credit and reference checks, viewings, the owner's report and the tenancy agreement",
-    "Phone app: scan the ID number with the camera at a viewing, instead of typing it"
-  ],
+  "coming": [],
   "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
 }
