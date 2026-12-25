@@ -1,6 +1,6 @@
 {
-  "version": "4.81",
-  "notes": "Safer on two computers: when Audit Engine saves a property, its tenancies, bonds or owners, it now keeps any details a newer version added instead of wiping them. Nothing looks or works differently.",
+  "version": "4.82",
+  "notes": "For the program's owner only: the private Developers page has a new Rollout tab. Nothing changes for anyone else.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
