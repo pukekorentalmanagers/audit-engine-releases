@@ -1,6 +1,6 @@
 {
-  "version": "4.66",
-  "notes": "The tenant details mark counts everything: the line at the top of a property's Tenancy section no longer says \"Complete\" or \"Nothing is missing\" while a line below still asks for something. It now says, for example, \"1 thing to do. The tenant details are all there. Still to do below: Bond: no receipt given yet\". Click the blue words to go straight to that step. It counts anything a line shows in blue or red (a bond receipt, a bond not lodged, a missing bond number, a pet request waiting for a reply, a fixed term that has ended). Grey details, such as an old bond's dates or an emergency contact, are optional and aren't counted. Mark as checked still ticks just the names, phones and emails. The Tenants page shows the same.",
+  "version": "4.67",
+  "notes": "Worth a second look: Audit Engine now spots tenant details that look a little odd, like an email a letter or two out from the tenant's name, two tenants with the same phone number, one tenant's backup email that is the other tenant's, or someone with two different numbers. They show in blue on Housekeeping, the Tenants page and the Tenancy section. Click the blue words to go straight to the box. If it's right (for example, the couple share a phone), click ✓ It's right and it won't ask again unless that detail changes. Nothing is ever changed for you.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
