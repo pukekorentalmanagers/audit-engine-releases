@@ -1,6 +1,6 @@
 {
-  "version": "4.82",
-  "notes": "For the program's owner only: the private Developers page has a new Rollout tab. Nothing changes for anyone else.",
+  "version": "4.83",
+  "notes": "Behind-the-scenes tidy-up of the filing cabinet and its folder rolodexes, with new safety tests on how it moves, copies and puts back your files. Nothing looks or works differently.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
