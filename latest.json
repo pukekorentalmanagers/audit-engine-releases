@@ -1,6 +1,6 @@
 {
-  "version": "4.29",
-  "notes": "A short list report for the owner. On Choose the tenant, Ask the owner to choose… now attaches a confidential PDF with one page for each short-listed applicant: their own few words about themselves, how many people, pets, vehicles, move-in day and other requests, what each reference said to your questions, the Tribunal search, each credit check with its score and anything of concern, the risks in one place, your notes, and a short \"How to decide\" for the owner. No contact details, ID or photos. When you record a credit check you can now type the score and anything of concern for the owner. The application form now tells applicants the owner gets this report, and has a new optional box for a few words about themselves. If an owner's answer gives a reason the law doesn't allow, ready-made words to reply with appear.",
+  "version": "4.30",
+  "notes": "Anything shown in red or blue is now a button, on every page and window. Rest the mouse on it to see what's wrong and how to fix it; click it to go straight there. A yellow bar then guides you: fill in the boxes with a yellow box, click the dark blue button, and the bar turns green with \"Fixed\" once Audit Engine has checked it again. Waiting on someone? Click \"That's all I can do for now…\" to put a reminder on Follow-ups. Either way, \"Back to where you started\" takes you back. Try it: Maintenance > Work orders, click a blue \"invoice not marked paid\".",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
