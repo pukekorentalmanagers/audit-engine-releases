@@ -1,6 +1,6 @@
 {
   "version": "4.48",
-  "notes": "Each tenant's Address for service now has a \"Same as the rental address\" tick box (Tenants and contact details, and New tenancy). Tick it and the rental's full address (street, suburb, town and postcode) goes in for you; untick it to type another address. New tenants start ticked. If the property has no town recorded yet, it asks for the town and postcode right there and adds them to the property, so only half an address never goes in.",
+  "notes": "Each tenant's Address for service now has a \"Same as the rental address\" tick box (Tenants and contact details, and New tenancy). Tick it and the rental's full address (street, suburb, town and postcode) goes in for you; untick it to type another address. New tenants start ticked. If the property has no town recorded yet, it asks for the town and postcode right there and adds them to the property, so half an address never goes in.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
