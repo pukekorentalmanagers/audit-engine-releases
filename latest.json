@@ -1,6 +1,6 @@
 {
-  "version": "4.79",
-  "notes": "Small fixes to the audit: a fixed term that ended yesterday now says it has ended (not \"ends today\"); exactly 21 days before a fixed term ends is still in time to give notice; \"in N days\" is no longer a day short around the daylight saving change in September; a company or trust owner is greeted \"Hi there\" until you type a name; a maintenance job with a date that can't be read now shows blue; and a few small wording tidy-ups.",
+  "version": "4.80",
+  "notes": "Behind the scenes: the help is now kept with each part of Audit Engine, so future updates are quicker and safer. Nothing looks or works differently.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
