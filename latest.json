@@ -1,6 +1,6 @@
 {
-  "version": "4.53",
-  "notes": "A different management fee for one owner: most owners pay your standard fee (Settings > Market rent > Management fee, the one you advertise). If you agreed a different fee with an owner, open Properties > Owners, click their name, then Management fee…, and save the fee with the day it starts. If it's only for a set time (for example matching their previous manager for 6 months), tick Agreed for a set time and choose the day it ends: you get a follow-up 30 days before, and the agreed fee carries on until you save the next one (it never changes by itself). The month-end sums, owner statements and bank payment file use it for that owner only; if the fee changes during a month, each rent payment uses the fee on the day it came in. Everyone on the standard fee gets exactly the same figures as before, and rent appraisals always show your standard fee. Training mode has a practice owner on 10% for 6 months.",
+  "version": "4.54",
+  "notes": "A pet with no pet bond: a pet bond is allowed, never required. In the property's Tenancy section click Pets…. When a pet is allowed, the Pet bond line asks whether a pet bond was asked for: click No pet bond asked for and it's saved. The Tenancy section then shows Pet bond: No pet bond asked for, and nothing asks about it again. If a pet bond is taken later, click Change… beside it and record it. In the Add a pet row, typing 0 in Pet bond paid records the same answer (left empty, the Pet bond line asks instead). Pets allowed before 1.12.2025 and assist dogs are never asked, because they can't have a pet bond. The Pets window now has only one dark blue button: the next step.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
