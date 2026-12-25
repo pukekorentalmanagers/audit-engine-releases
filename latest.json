@@ -1,6 +1,6 @@
 {
-  "version": "4.31",
-  "notes": "Applicants' privacy is now part of the first-time set-up. After the Palace imports, Audit Engine looks in every property's folders shared with owners and tenants for applicants' files (applications, ID, credit checks, emails to applicants), shows where each one will go, and moves them all into the Admin folder with one click. Nothing is deleted. Every audit keeps checking this afterwards. You can also do it any time: Compliance > Applicants' files kept private.",
+  "version": "4.32",
+  "notes": "Running an audit with only some checks ticked no longer makes a property look better than it is. The other checks switched on in Settings still run, so a property shows OK only when everything is OK: anything else that needs attention is listed under \"Not chosen for this audit\", and the counts, the Home page and the saved report always show the full result. \"Show only problems\" now leaves out properties that are fully OK.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
