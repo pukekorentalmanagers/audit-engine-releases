@@ -1,6 +1,6 @@
 {
-  "version": "4.28",
-  "notes": "Applicants' personal details are now kept away from owners and tenants. New applications, paper applications and emails to applicants are kept in the property's Admin folder (Admin > Tenant Selection), not in the Owner folder you share with owners. A new check, Applicants' files kept private, turns red if any applications, ID, credit checks or emails to applicants are in the folder shared with the owner or tenant: click Move them… to see each file and where it will go, then move them on one click (this property, or every property at once). Nothing is deleted, and each application still opens its files.",
+  "version": "4.29",
+  "notes": "A short list report for the owner. On Choose the tenant, Ask the owner to choose… now attaches a confidential PDF with one page for each short-listed applicant: their own few words about themselves, how many people, pets, vehicles, move-in day and other requests, what each reference said to your questions, the Tribunal search, each credit check with its score and anything of concern, the risks in one place, your notes, and a short \"How to decide\" for the owner. No contact details, ID or photos. When you record a credit check you can now type the score and anything of concern for the owner. The application form now tells applicants the owner gets this report, and has a new optional box for a few words about themselves. If an owner's answer gives a reason the law doesn't allow, ready-made words to reply with appear.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
