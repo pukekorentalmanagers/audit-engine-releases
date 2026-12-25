@@ -1,6 +1,6 @@
 {
-  "version": "4.49",
-  "notes": "The \"How it was signed and the copies\" window now has an Open the agreement button at the bottom, so you can check how and when the agreement was signed without closing the window or losing what you've typed. If a BoldSign signing record was saved, Open the signing record is there too. Rename tenancy agreement and Record a bond also have Open the agreement now.",
+  "version": "4.50",
+  "notes": "Fill in from the agreement: a tenant named twice in an agreement (for example a bond lodgement form at the back) is now one tenant, not a new one. Someone whose name is nearly the same as a tenant you already have, or who has their email or phone, is shown as \"looks like the same person\" and isn't ticked. Agreements that use labels like Mobile Number, Email Address, Address for service of documents, Bond Amount and Weekly Rent Amount are now read properly, and small scan mistakes in emails are fixed. Occupants and vehicles: when there are more people than allowed, the warning names everyone counted (tenants included), points out two tenants who look like the same person, and has a Tenants and contact details… button.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
