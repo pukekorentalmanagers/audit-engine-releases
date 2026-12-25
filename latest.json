@@ -1,6 +1,6 @@
 {
-  "version": "4.57",
-  "notes": "Clearing out old applicants: Housekeeping (the broom) has a new step 8, Unsuccessful applicants' details. Once applicants who didn't get the home have been kept for the time you set on To let > Application form (3 months unless you change it), it reminds you, one item per property. Recorded applications link to Clear out old applications…. Older applicant folders are listed one per line with an Open the folder button, so you can check them and delete what you no longer need yourself: Audit Engine never deletes them. Your tenants' own files are never listed. It also reminds you to delete the application emails and not to keep ID pictures once checked.",
+  "version": "4.58",
+  "notes": "ID numbers only on the application form: applicants now choose Driver licence or Passport. For a licence they type the licence number and its version number; for a passport, the passport number. The form asks them not to send a photo or copy. Short-listed applicants' viewing invitation asks them to bring that same ID. After the viewing, How did it go… shows each person's ID number with a tick, ID seen and matches the application (the same tick is in Checks…). Only look at the ID: don't take a copy. Help, the manual and Training Mode are updated (practise it on the training viewing).",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
