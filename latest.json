@@ -1,6 +1,6 @@
 {
-  "version": "4.83",
-  "notes": "Behind-the-scenes tidy-up of the filing cabinet and its folder rolodexes, with new safety tests on how it moves, copies and puts back your files. Nothing looks or works differently.",
+  "version": "4.84",
+  "notes": "Behind-the-scenes tidy-up: every part of Audit Engine now looks up an owner's, tenants' and bond details in one place, the first step toward each detail having a single home. Nothing looks or works differently.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
