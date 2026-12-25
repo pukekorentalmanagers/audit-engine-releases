@@ -1,6 +1,6 @@
 {
-  "version": "4.65",
-  "notes": "Smoke alarms on the Before you leave list: when a property's smoke alarm details are incomplete, its next inspection's Before you leave list asks for what's missing: an alarm's expiry date, whether there's an alarm on every storey and within 3 m of every bedroom, testing every alarm, or noting the alarms if none are recorded. Type the expiry date or tick the line on the phone: when the inspection is filed, the answer goes into the property details (only where they're still empty), and the line goes by itself. Phone Inspections 1.20.",
+  "version": "4.66",
+  "notes": "The tenant details mark counts everything: the line at the top of a property's Tenancy section no longer says \"Complete\" or \"Nothing is missing\" while a line below still asks for something. It now says, for example, \"1 thing to do. The tenant details are all there. Still to do below: Bond: no receipt given yet\". Click the blue words to go straight to that step. It counts anything a line shows in blue or red (a bond receipt, a bond not lodged, a missing bond number, a pet request waiting for a reply, a fixed term that has ended). Grey details, such as an old bond's dates or an emergency contact, are optional and aren't counted. Mark as checked still ticks just the names, phones and emails. The Tenants page shows the same.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
