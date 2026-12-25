@@ -1,10 +1,11 @@
 {
-  "version": "4.22",
-  "notes": "Sent an inspection report to the owner without Audit Engine, for example from Outlook or your phone? On Today > Unfinished, under Inspections not finished, click ✓ Already sent… on its line. Choose how it went (emailed, posted, handed over, or another way), fill in the day it went and click ✓ Record it as sent. The day goes in the property's Activity Log, so its history shows when the owner got the report, and the line comes off the list. Nothing is sent to the owner. Undo (or Ctrl+Z) takes it back out the same day.",
+  "version": "4.23",
+  "notes": "New List it… window on Letting > To let: it takes you through putting a home's ad on each place you advertise, one step at a time. For Trade Me: open Trade Me, copy the headline, copy the ad, drag in the photos, then record the listing number and the day it went up. rentahome needs no copying: set it up once for the office, then check each home is showing. The dark blue button is always the next step, it remembers where you got to, and a listing you started but haven't recorded shows on Today > Unfinished.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
   "coming": [
+    "Post ads straight to Trade Me from Audit Engine (looking into Trade Me's approval first)",
     "3D Walkthrough, compatible with TradeMe",
     "Phone app: the calendar (mark things done or move them on the phone), in the one Audit Engine phone app",
     "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
