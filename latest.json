@@ -1,6 +1,6 @@
 {
-  "version": "4.23",
-  "notes": "New List it… window on Letting > To let: it takes you through putting a home's ad on each place you advertise, one step at a time. For Trade Me: open Trade Me, copy the headline, copy the ad, drag in the photos, then record the listing number and the day it went up. rentahome needs no copying: set it up once for the office, then check each home is showing. The dark blue button is always the next step, it remembers where you got to, and a listing you started but haven't recorded shows on Today > Unfinished.",
+  "version": "4.24",
+  "notes": "Emails to tenants now fill in the To box with each tenant's email. The bond number email, the bond receipt email, the agreement emails and the reply to a pet request use the tenant's email for service, or their ordinary email if they haven't got one. Before, a tenant with only an ordinary email (no email for service) left the To box empty. Legal notices still go only to an email for service, as the law requires.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
