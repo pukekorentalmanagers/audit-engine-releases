@@ -1,6 +1,6 @@
 {
-  "version": "4.86",
-  "notes": "The phone inspection's Before you leave list no longer shows who looks after the lawns, weeding and trees. That's something to mention at a viewing, and the viewing Talking points already say it.",
+  "version": "4.87",
+  "notes": "New in the phone app: Before you leave (Leave list along the top, or the button on the Inspections front page). At any visit, without starting an inspection, it shows the home you're at from the phone's location (or type the address, or scroll A to Z). Tick things off, swipe them off, add new ones, then Send to Audit Engine.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
