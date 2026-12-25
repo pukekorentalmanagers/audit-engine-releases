@@ -1,6 +1,6 @@
 {
-  "version": "4.76",
-  "notes": "Your own copy only: a new Developers page (Help > Developers page, or the tabs at the top of your to-do list). It has your to-do list, every idea for later versions, the whole property management process drawn as a map showing what Audit Engine already covers, your rules and ideas, and the modules. The scrolling \"Coming next\" list has gone from the tips, the Help page and the Help menu.",
+  "version": "4.77",
+  "notes": "Your own copy only, for now: free screenshot help with Gemini. Under Help > Ask your own AI, \"Download the Gemini helper\" gives a ready-made helper you upload into Gemini once (free with a personal Google account). Then paste a snip with the names hidden and ask. Audit Engine says when the helper is out of date. Other offices see it once you have tested it.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
