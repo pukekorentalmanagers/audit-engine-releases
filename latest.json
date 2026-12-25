@@ -1,6 +1,6 @@
 {
-  "version": "4.50",
-  "notes": "Fill in from the agreement: a tenant named twice in an agreement (for example a bond lodgement form at the back) is now one tenant, not a new one. Someone whose name is nearly the same as a tenant you already have, or who has their email or phone, is shown as \"looks like the same person\" and isn't ticked. Agreements that use labels like Mobile Number, Email Address, Address for service of documents, Bond Amount and Weekly Rent Amount are now read properly, and small scan mistakes in emails are fixed. Occupants and vehicles: when there are more people than allowed, the warning names everyone counted (tenants included), points out two tenants who look like the same person, and has a Tenants and contact details… button.",
+  "version": "4.51",
+  "notes": "Meth tests: when a report gives a result and a reading, such as \"NEGATIVE RESULT. 1.08\", the Meth Test check now shows the word, the reading and your limit, for example \"The report says Negative: highest reading 1.08 µg, below your 1.5 µg limit\". If the report says where positive starts (for example \"1.5 and over is classed as Positive\") and that is your limit, a reading of exactly that level fails. Negative is not the same as meth free: if some was detected, the Meth free line stays grey.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
