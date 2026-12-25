@@ -1,6 +1,6 @@
 {
-  "version": "4.67",
-  "notes": "Worth a second look: Audit Engine now spots tenant details that look a little odd, like an email a letter or two out from the tenant's name, two tenants with the same phone number, one tenant's backup email that is the other tenant's, or someone with two different numbers. They show in blue on Housekeeping, the Tenants page and the Tenancy section. Click the blue words to go straight to the box. If it's right (for example, the couple share a phone), click ✓ It's right and it won't ask again unless that detail changes. Nothing is ever changed for you.",
+  "version": "4.68",
+  "notes": "No need to keep copies of ID: Housekeeping has a new step 9 that lists copies of the tenants' driver licence, passport, payslips, bank statements and credit reports still in the property folders. Click Record ID seen… to write down the ID's number and the day you saw the original (it's saved with a dated note), then open the folder and delete the copies yourself. Audit Engine never deletes anything for you. Step 8 now also reminds you about unsuccessful applicants' payslips, bank statements and credit reports, and the takeover checklist asks the previous manager for the tenants' ID details, not a copy.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
