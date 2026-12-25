@@ -1,6 +1,6 @@
 {
-  "version": "4.80",
-  "notes": "Behind the scenes: the help is now kept with each part of Audit Engine, so future updates are quicker and safer. Nothing looks or works differently.",
+  "version": "4.81",
+  "notes": "Safer on two computers: when Audit Engine saves a property, its tenancies, bonds or owners, it now keeps any details a newer version added instead of wiping them. Nothing looks or works differently.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
