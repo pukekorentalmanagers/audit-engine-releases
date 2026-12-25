@@ -1,6 +1,6 @@
 {
-  "version": "4.47",
-  "notes": "Routine inspections now turn red only after 13 weeks since the last one. Your 12 weeks is your own target: once an inspection is past it, or misses the date brought forward for the Christmas break, it shows blue with the last day to do it. It is red straight away if it's booked or put off for a day after the 13 weeks, and the Put off window warns you first. Change the 13 in Settings > Audit checks > Inspections coming up, and when they turn red.",
+  "version": "4.48",
+  "notes": "Each tenant's Address for service now has a \"Same as the rental address\" tick box (Tenants and contact details, and New tenancy). Tick it and the rental's full address (street, suburb, town and postcode) goes in for you; untick it to type another address. New tenants start ticked. If the property has no town recorded yet, it asks for the town and postcode right there and adds them to the property, so only half an address never goes in.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
