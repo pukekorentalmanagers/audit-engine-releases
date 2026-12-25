@@ -1,19 +1,19 @@
 {
- "version": "4.21",
- "notes": "The ad writer is easier to fill in. Heating is a list where you tick each kind (heat pump, fireplace, gas, under floor, electric, or Other). Toilets have their own box, so an ad can say \"1 bathroom, 2 toilets\". The suburb, bedrooms, bathrooms, toilets and parking are filled in from the property's newest rent appraisal. A headline with something missing shows a blank (___) instead of just \"Home\", and the ad changes as soon as you change a box. The property page has a new \"The home\" area (bedrooms, bathrooms, toilets, storeys, parking, heating), typed once and used by the ad writer and appraisals. Fixed: saving a property's details erased its bedrooms and storeys. Where another record still knows the number, it shows under the empty box with a Use button.",
- "exe": "Audit Engine.exe",
- "mac": "Audit Engine Mac",
- "revoked": [],
- "coming": [
-  "3D Walkthrough, compatible with TradeMe",
-  "Phone app: the calendar (mark things done or move them on the phone), in the one Audit Engine phone app",
-  "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
-  "An Owner's Portal",
-  "A Tenant's Portal (Request maintenance, etc)",
-  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
-  "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
-  "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)",
-  "An optional Send to Xero button: email a receipt or bill straight to the office's Xero inbox, for offices that run Xero themselves"
- ],
- "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
+  "version": "4.22",
+  "notes": "Sent an inspection report to the owner without Audit Engine, for example from Outlook or your phone? On Today > Unfinished, under Inspections not finished, click ✓ Already sent… on its line. Choose how it went (emailed, posted, handed over, or another way), fill in the day it went and click ✓ Record it as sent. The day goes in the property's Activity Log, so its history shows when the owner got the report, and the line comes off the list. Nothing is sent to the owner. Undo (or Ctrl+Z) takes it back out the same day.",
+  "exe": "Audit Engine.exe",
+  "mac": "Audit Engine Mac",
+  "revoked": [],
+  "coming": [
+    "3D Walkthrough, compatible with TradeMe",
+    "Phone app: the calendar (mark things done or move them on the phone), in the one Audit Engine phone app",
+    "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
+    "An Owner's Portal",
+    "A Tenant's Portal (Request maintenance, etc)",
+    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
+    "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
+    "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)",
+    "An optional Send to Xero button: email a receipt or bill straight to the office's Xero inbox, for offices that run Xero themselves"
+  ],
+  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
 }
