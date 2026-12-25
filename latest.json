@@ -1,6 +1,6 @@
 {
-  "version": "4.52",
-  "notes": "Keys on the Before you leave list: if a set of keys is ticked Needed under Keys in the property details but its number is empty (for example the key box), the next inspection's Before you leave list asks, such as \"Key box: how many sets of keys are in it?\". If the key box is needed and has no code, it also says \"Key box: check or get the code\" (the code itself is never shown on the phone or in reports). On the phone, tap a keys line and type the number: when the inspection is filed, it goes into the property details. A 0 counts as an answer. The lines go by themselves once the number or code is filled in, or Needed is unticked. Phone Inspections app 1.19.",
+  "version": "4.53",
+  "notes": "A different management fee for one owner: most owners pay your standard fee (Settings > Market rent > Management fee, the one you advertise). If you agreed a different fee with an owner, open Properties > Owners, click their name, then Management fee…, and save the fee with the day it starts. If it's only for a set time (for example matching their previous manager for 6 months), tick Agreed for a set time and choose the day it ends: you get a follow-up 30 days before, and the agreed fee carries on until you save the next one (it never changes by itself). The month-end sums, owner statements and bank payment file use it for that owner only; if the fee changes during a month, each rent payment uses the fee on the day it came in. Everyone on the standard fee gets exactly the same figures as before, and rent appraisals always show your standard fee. Training mode has a practice owner on 10% for 6 months.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
