@@ -1,6 +1,6 @@
 {
-  "version": "4.54",
-  "notes": "A pet with no pet bond: a pet bond is allowed, never required. In the property's Tenancy section click Pets…. When a pet is allowed, the Pet bond line asks whether a pet bond was asked for: click No pet bond asked for and it's saved. The Tenancy section then shows Pet bond: No pet bond asked for, and nothing asks about it again. If a pet bond is taken later, click Change… beside it and record it. In the Add a pet row, typing 0 in Pet bond paid records the same answer (left empty, the Pet bond line asks instead). Pets allowed before 1.12.2025 and assist dogs are never asked, because they can't have a pet bond. The Pets window now has only one dark blue button: the next step.",
+  "version": "4.55",
+  "notes": "A way out of every window: every window now has a ✕ at the top right, and the Esc key does the same. Closing a window never saves, sends or records anything, and never picks one of its answers for you (for example, on \"When did the money come in?\" the ✕ takes you back to the bond window with what you typed still there). If you typed something, it asks \"Close without saving?\" first: click Go back to keep it. A window opened from another window goes back to the one underneath. The first-time set-up and the Enter your key page say how to stop: click Close program, nothing is lost.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
