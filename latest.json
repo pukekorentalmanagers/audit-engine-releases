@@ -1,6 +1,6 @@
 {
-  "version": "4.34",
-  "notes": "The Tenancy section on each property is tidier: every line lines up in the same columns (the name, the main detail in bold, its status, and its button), with the smaller details folded underneath. Click a line to open it, or Open all at the top (Close all folds them away again); each line stays how you left it. If something folded needs a look, the line says so (such as \"1 to check\"): click it to go straight to the fix. Bond and Pet bond have a line each, the main contact's phone shows on the Tenants line, and Who placed them and Tribunal are now under More > Fees.",
+  "version": "4.35",
+  "notes": "Fill in from the agreement: every detail it found is now in a box you can change before saving. If a name picked up a heading (like \"MAXIMUM RESIDENTS\") or a vehicle came through wrong, just correct it in its box: changing a box ticks that line, and what's in the box is what's saved (and it isn't marked blue to check, because you've corrected it yourself). Vehicles have their own boxes for rego, make and model, colour and whose it is. A heading after a first name is no longer read as part of the name, and a stray mark (like a single \"o\") is no longer shown as a vehicle's make or ticked by itself. The bond line now says \"Bond amount (main bond, not the pet bond)\"; if the agreement also has a pet bond, it tells you to record that with Bonds… > + Pet bond…. Also fixed: an occupant's relationship or a vehicle's owner could be saved with \"||\" on the end; existing records are tidied by themselves.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
