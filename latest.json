@@ -1,6 +1,6 @@
 {
-  "version": "4.46",
-  "notes": "New Upkeep and bills line in each Tenancy section: who mows the lawns, weeds the gardens and looks after the plants and trees, and who pays the power, water and gas (rates are always the owner's). \"Standard\" means the tenancy follows your office standard; click Upkeep and bills… to record anything different, such as a gardener the owner pays, linked to their regular bill. If the agreement on file says something different, the line shows \"1 to check\" (Use it or Keep ours). Make a tenancy agreement now asks lawns, gardens, plants and trees, power, gas and water separately, and the clauses match. Phone inspections show who looks after the lawns and gardens on the Before you leave list.",
+  "version": "4.47",
+  "notes": "Routine inspections now turn red only after 13 weeks since the last one. Your 12 weeks is your own target: once an inspection is past it, or misses the date brought forward for the Christmas break, it shows blue with the last day to do it. It is red straight away if it's booked or put off for a day after the 13 weeks, and the Put off window warns you first. Change the 13 in Settings > Audit checks > Inspections coming up, and when they turn red.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
