@@ -1,6 +1,6 @@
 {
-  "version": "4.62",
-  "notes": "Tenancy applications now come in two stages. Stage one, the application, asks only what you need to choose: it now asks where they work and a number to call, asks people who have never rented to describe their situation, asks periodic or fixed term and how long, and asks how many people will live there (names come later). It never asks gender or date of birth. Stage two is for the owner's choice once they've passed the credit check: on their application click Ask for their tenancy details…. They fill in a short form (what they told you is already there): address for service, an emergency contact, everyone who will live there, vehicles, and which proof of paying the rent they'll show you (never a copy: click Proof seen… once you've looked at it). Paste their reply in with Ctrl+V, and Make them the tenants… fills the new tenancy in from it, each detail blue to check.",
+  "version": "4.63",
+  "notes": "Name after \"Hi\" no longer disagrees between windows. An older version saved the tenants' plain first names as the greeting for all the tenants and marked it to check. Since first names are the default, that old greeting is now never listed as something to check (Check and confirm, blue boxes, counts or Housekeeping), and every window shows the name your letters really use, with a tenant's nickname winning. A greeting you typed yourself is left as it is.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
