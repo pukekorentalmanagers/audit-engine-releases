@@ -1,6 +1,6 @@
 {
-  "version": "4.26",
-  "notes": "Fixing what's flagged is quicker. On each property's Compliance section, every red or blue check says how to fix it (a To fix line), and the names of buttons in its words are blue links that take you to the fix with a yellow box. Rest the mouse on a red Action needed or blue Check label to see what's wrong and how to fix it; click it to go there. When a link takes you further down the page, a yellow bar at the top says what you came to fix and how many are still left on that property: click Back to it. A link from a property page to another page now gives you a way back too. Only one button in each section (and on each list page) is dark blue: the next thing to do. Save details turns dark blue once you've typed something. A blue check with several ticks has All done, and one with several boxes (key sets) has Save all.",
+  "version": "4.27",
+  "notes": "The handwritten part of a scanned tenancy agreement now stays where you type the details in: Tenants and contact details… shows the picture of the handwritten emergency contact (and phone or email, if handwritten) beside its boxes every time you open it, filled in or not, so you can check what's typed against it. A phone box with no numbers in it (for example a name typed in the phone box) now turns red, Save asks you to fix it first, and the tenants table shows \"no numbers: fix it\".",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
