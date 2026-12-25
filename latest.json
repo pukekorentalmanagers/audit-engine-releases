@@ -1,6 +1,6 @@
 {
-  "version": "4.74",
-  "notes": "New: Help > Ask about this screen. Stuck on a screen? Audit Engine takes a picture of it with names, addresses, phone numbers and emails hidden, shows you the picture, and Claude (an AI) answers your question from the Audit Engine help, right in Audit Engine. Nothing is sent until you click Send to Claude. It needs your office's own Claude key, added once on each computer in Settings > This computer > Ask about this screen (the steps are there). About 3 US cents a question, paid by your office. In Training mode with no key you get a practice answer and nothing is sent.",
+  "version": "4.75",
+  "notes": "A tidy-up behind the scenes: old pieces of the program that were no longer used have been taken out, and more checks now run before every new version goes out. Nothing looks or works differently.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
