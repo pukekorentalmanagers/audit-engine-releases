@@ -1,6 +1,6 @@
 {
-  "version": "4.33",
-  "notes": "Fixing anything red or blue now puts a yellow box around every box that needs filling in, not just the first one (for example each tenant's copy date). Days that record something really happened (an invoice paid, work done, a receipt given, an agreement signed) are no longer filled in with a guess: the box starts empty with a Today button. Before you save, a short note says exactly what will be recorded, and the button says it too (for example \"Record as paid on 25.12.2026\"), so one click can't record something that hasn't happened. A day in the future, or before the thing it depends on, is questioned before it saves.",
+  "version": "4.34",
+  "notes": "The Tenancy section on each property is tidier: every line lines up in the same columns (the name, the main detail in bold, its status, and its button), with the smaller details folded underneath. Click a line to open it, or Open all at the top (Close all folds them away again); each line stays how you left it. If something folded needs a look, the line says so (such as \"1 to check\"): click it to go straight to the fix. Bond and Pet bond have a line each, the main contact's phone shows on the Tenants line, and Who placed them and Tribunal are now under More > Fees.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
