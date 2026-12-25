@@ -1,20 +1,20 @@
 {
-  "version": "4.41",
-  "notes": "In Occupants and vehicles, each person living there besides the tenants can now be Adult, Child or Unknown. A new person starts on Unknown, so you only choose Adult or Child when you know. Unknown still counts as one of the people living there and isn't marked as a problem. People read from the tenancy agreement are Adult or Child only when the agreement gives their age; otherwise they're Unknown, and Fill in from the agreement lets you choose before you fill in. People already recorded keep what they had.",
-  "exe": "Audit Engine.exe",
-  "mac": "Audit Engine Mac",
-  "revoked": [],
-  "coming": [
-    "Post ads straight to Trade Me from Audit Engine (looking into Trade Me's approval first)",
-    "3D Walkthrough, compatible with TradeMe",
-    "Phone app: the calendar (mark things done or move them on the phone), in the one Audit Engine phone app",
-    "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
-    "An Owner's Portal",
-    "A Tenant's Portal (Request maintenance, etc)",
-    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
-    "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
-    "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)",
-    "An optional Send to Xero button: email a receipt or bill straight to the office's Xero inbox, for offices that run Xero themselves"
-  ],
-  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
+ "version": "4.42",
+ "notes": "Inherited tenants: Audit Engine no longer asks you to give a bond receipt when the previous manager took the bond. If the tenancy is recorded as inherited, the bond shows \"taken by the previous manager: no receipt from us\". If it isn't recorded yet, the receipt window and the Bonds window have a \"We inherited these tenants\" button, and the yellow bar then says Fixed. A bond that's blue only because of its receipt now says \"Receipt to give\" instead of \"Lodged\".",
+ "exe": "Audit Engine.exe",
+ "mac": "Audit Engine Mac",
+ "revoked": [],
+ "coming": [
+  "Post ads straight to Trade Me from Audit Engine (looking into Trade Me's approval first)",
+  "3D Walkthrough, compatible with TradeMe",
+  "Phone app: the calendar (mark things done or move them on the phone), in the one Audit Engine phone app",
+  "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
+  "An Owner's Portal",
+  "A Tenant's Portal (Request maintenance, etc)",
+  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
+  "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
+  "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)",
+  "An optional Send to Xero button: email a receipt or bill straight to the office's Xero inbox, for offices that run Xero themselves"
+ ],
+ "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
 }
