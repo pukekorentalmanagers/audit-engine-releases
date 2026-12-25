@@ -1,6 +1,6 @@
 {
-  "version": "4.43",
-  "notes": "Answer an ended fixed term: when a fixed term's end date has passed, click the blue \"ended\" words in the Tenancy section's Dates and rent line. Choose It's periodic now (the line then says \"periodic since\" the next day, and the agreement check stops asking) or It was renewed… (opens the renewal). A tenant with no email or phone: Leave it as it is… now also clears those from the Tenants line (they show \"none (checked)\"). The agreement check shown on Dates and rent now takes you straight to the check.",
+  "version": "4.44",
+  "notes": "A tenant's nickname after \"Hi\" now sticks: if a tenancy still had an older Name after \"Hi\" for all the tenants that was just their first name, the tenant's own nickname is now used instead, in emails, letters and the Tenancy section. Emails with no Name after \"Hi\" now start with the tenants' first names rather than their full names.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
