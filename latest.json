@@ -1,6 +1,6 @@
 {
-  "version": "4.39",
-  "notes": "Rent payment reference made clearer: in Settings > Emails > Rent payments, the first two boxes now say they are your own trust account, and the third says it is what each tenant types as their reference when they pay (usually their surname and street number). A line under it shows how tenants will read it, and a blue note appears if it looks like your business or trust account name, with a button to put back the usual wording. The same box in the tenancy agreement and change of manager letter now says it is for that one tenancy.",
+  "version": "4.40",
+  "notes": "Name after \"Hi\" now fills itself in with the tenant's first name in Tenants and contact details, and follows Full name as you type it, also for a new tenant. If they go by a short name or nickname, type it over the first name and it stays. Empty the box to get the first name back. Owners' Name after \"Hi\" boxes work the same way. The box for all the tenants together only shows when there are two or more tenants, filled in with their first names (\"Sarah and Tom\"). A line under + Add another tenant says who goes there: people who signed the tenancy agreement. Children and flatmates go in Occupants and vehicles.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
