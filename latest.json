@@ -1,6 +1,6 @@
 {
-  "version": "4.35",
-  "notes": "Fill in from the agreement: every detail it found is now in a box you can change before saving. If a name picked up a heading (like \"MAXIMUM RESIDENTS\") or a vehicle came through wrong, just correct it in its box: changing a box ticks that line, and what's in the box is what's saved (and it isn't marked blue to check, because you've corrected it yourself). Vehicles have their own boxes for rego, make and model, colour and whose it is. A heading after a first name is no longer read as part of the name, and a stray mark (like a single \"o\") is no longer shown as a vehicle's make or ticked by itself. The bond line now says \"Bond amount (main bond, not the pet bond)\"; if the agreement also has a pet bond, it tells you to record that with Bonds… > + Pet bond…. Also fixed: an occupant's relationship or a vehicle's owner could be saved with \"||\" on the end; existing records are tidied by themselves.",
+  "version": "4.36",
+  "notes": "The Tenants and contact details window is tidier: one line for each tenant (name, phone, main contact, and anything to check), and you click a tenant to open their details in four groups: Contact, Address for service, Emergency contact and Other. Anything that needs looking at opens by itself. Each tenant now has a Main email, where everyday emails go, and a Backup email kept on record (Make this the main email swaps them), so two emails no longer show as misread. If a tenant's Name after \"Hi\" is their emergency contact's name, a blue note says so with a button to use their own first name.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
