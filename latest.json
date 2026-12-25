@@ -1,6 +1,6 @@
 {
-  "version": "4.64",
-  "notes": "Pets: \"By application\" is now a choice under Where it's up to in the Add a pet row, for when the tenancy agreement says the tenant must apply before getting a pet. It's saved with the tenancy and shows on the Pets line, with no pet, no 21-day reply and no pet bond question. Where it's up to now starts with nothing chosen, and Request received on only shows when The tenant is asking now is picked.",
+  "version": "4.65",
+  "notes": "Smoke alarms on the Before you leave list: when a property's smoke alarm details are incomplete, its next inspection's Before you leave list asks for what's missing: an alarm's expiry date, whether there's an alarm on every storey and within 3 m of every bedroom, testing every alarm, or noting the alarms if none are recorded. Type the expiry date or tick the line on the phone: when the inspection is filed, the answer goes into the property details (only where they're still empty), and the line goes by itself. Phone Inspections 1.20.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
