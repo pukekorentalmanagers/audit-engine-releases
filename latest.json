@@ -1,6 +1,6 @@
 {
- "version": "4.19",
- "notes": "Homes already advertised before you used Audit Engine: on Letting > To let, click Already advertised… to record the day it's available, the rent, where it's listed and roughly when it went up, in one window. Writing the ad and choosing photos in Audit Engine is optional. Leave the cost blank if that ad was already paid for.",
+ "version": "4.20",
+ "notes": "Applicants' photos and documents are kept private. Photos… for a listing never offers anything that looks like an applicant's ID, photo or credit, court or background check (in a folder named like applications or vetting, or beside an applicant's documents): a blue box says how many were left out and from where. Before the photos are copied for the ad, you see them once more for a last look. The same files can't become the property photo or an appraisal picture. To see them, open Applications… on the vacancy and click Look at them…, or Their photos and documents… on an applicant. Nothing of yours is moved or renamed.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
