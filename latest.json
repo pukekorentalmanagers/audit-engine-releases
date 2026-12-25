@@ -1,6 +1,6 @@
 {
-  "version": "4.51",
-  "notes": "Meth tests: when a report gives a result and a reading, such as \"NEGATIVE RESULT. 1.08\", the Meth Test check now shows the word, the reading and your limit, for example \"The report says Negative: highest reading 1.08 µg, below your 1.5 µg limit\". If the report says where positive starts (for example \"1.5 and over is classed as Positive\") and that is your limit, a reading of exactly that level fails. Negative is not the same as meth free: if some was detected, the Meth free line stays grey.",
+  "version": "4.52",
+  "notes": "Keys on the Before you leave list: if a set of keys is ticked Needed under Keys in the property details but its number is empty (for example the key box), the next inspection's Before you leave list asks, such as \"Key box: how many sets of keys are in it?\". If the key box is needed and has no code, it also says \"Key box: check or get the code\" (the code itself is never shown on the phone or in reports). On the phone, tap a keys line and type the number: when the inspection is filed, it goes into the property details. A 0 counts as an answer. The lines go by themselves once the number or code is filled in, or Needed is unticked. Phone Inspections app 1.19.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
