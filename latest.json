@@ -1,6 +1,6 @@
 {
-  "version": "4.59",
-  "notes": "New Applicants page (Letting > Applicants): everyone who applied for each home to let, and how far each has got: the application, the background check, the credit checks, the short list, the viewing, sent to the owner, the owner's answer, the agreement and moving in. Click any step to open it; the dark blue button is the next thing to do. Pick your First, Second and Third choice in the box beside each name: Ask the owner to choose… ticks them in that order, and the email and short list report say \"our first choice\" and so on. The owner still makes the final decision. Help, the manual and Training Mode are updated (practise it on the training vacancy).",
+  "version": "4.60",
+  "notes": "Ads now say who looks after the lawns and gardens, for example \"Lawns and gardens: the tenant mows the lawns and weeds the gardens.\" It comes from the Tenancy section's Upkeep and bills (or your office standard), so you don't type it again. The ad writer has Lawns and Gardens boxes if it will be different for the next tenants, and the tenancy agreement for the new tenants starts from what the ad said.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
@@ -14,7 +14,9 @@
     "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
     "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
     "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)",
-    "An optional Send to Xero button: email a receipt or bill straight to the office's Xero inbox, for offices that run Xero themselves"
+    "An optional Send to Xero button: email a receipt or bill straight to the office's Xero inbox, for offices that run Xero themselves",
+    "A phone app for tenants and owners: owners see inspections, documents, reports and photos; tenants send requests and see their papers",
+    "A full letting practice run in Training Mode: a practice listing, applications sent and returned, credit and reference checks, viewings, the owner's report and the tenancy agreement"
   ],
   "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
 }
