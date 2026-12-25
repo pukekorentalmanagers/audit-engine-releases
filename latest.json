@@ -1,19 +1,19 @@
 {
-  "version": "4.18",
-  "notes": "One click to confirm. Every window with blue (to check) details now has a dark blue \"All correct: confirm and save\" button, so you don't have to confirm each one: Tenants and contact details, Dates and rent, Occupants and vehicles, Fill in from the agreement, Check and confirm, and Pets. Anything empty, different from the agreement or looking misread stays blue, and you're told which. Misreads are flagged: a value that doesn't look like a phone number, email, date, rego or amount gets a red box and a note, and Save or Cancel asks once what to do: Fix it now, Clear it, It's right, or Leave for later. Something written on the agreement that couldn't be read (like \"||||\") is no longer filled in: the window says so, with Open the agreement.",
-  "exe": "Audit Engine.exe",
-  "mac": "Audit Engine Mac",
-  "revoked": [],
-  "coming": [
-    "3D Walkthrough, compatible with TradeMe",
-    "Phone app: the calendar (mark things done or move them on the phone), in the one Audit Engine phone app",
-    "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
-    "An Owner's Portal",
-    "A Tenant's Portal (Request maintenance, etc)",
-    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
-    "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
-    "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)",
-    "An optional Send to Xero button: email a receipt or bill straight to the office's Xero inbox, for offices that run Xero themselves"
-  ],
-  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
+ "version": "4.19",
+ "notes": "Homes already advertised before you used Audit Engine: on Letting > To let, click Already advertised… to record the day it's available, the rent, where it's listed and roughly when it went up, in one window. Writing the ad and choosing photos in Audit Engine is optional. Leave the cost blank if that ad was already paid for.",
+ "exe": "Audit Engine.exe",
+ "mac": "Audit Engine Mac",
+ "revoked": [],
+ "coming": [
+  "3D Walkthrough, compatible with TradeMe",
+  "Phone app: the calendar (mark things done or move them on the phone), in the one Audit Engine phone app",
+  "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
+  "An Owner's Portal",
+  "A Tenant's Portal (Request maintenance, etc)",
+  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
+  "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
+  "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)",
+  "An optional Send to Xero button: email a receipt or bill straight to the office's Xero inbox, for offices that run Xero themselves"
+ ],
+ "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
 }
