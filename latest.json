@@ -1,6 +1,6 @@
 {
- "version": "4.69",
- "notes": "Viewings on your phone: the phone app has a new Viewings app with your booked viewings, who's coming, and a list of what to talk about at that home, made from its records (rent and bond, lawns and gardens, bills, pets, smoking, parking, heating, a pool when there is one). Tap Here as people arrive and tick each point as you talk about it, then Send to Audit Engine. Each household gets a one-page record of what was talked about; if they become the tenants it goes in their tenant folder and on their tenancy's timeline. On the computer: Viewings… > Talking points… to see each home's list and add your own points.",
+ "version": "4.70",
+ "notes": "Check documents: you don't need to keep copies of an applicant's ID or payslips. Look at the original and type the number off their driver licence (with its version number) or passport. Audit Engine tells you whether it's the one on their application. Green ticks ID seen with your name and the day; red is never ticked. On the computer: Applications… > Checks… > Check documents…. On the phone: the Viewings app has a Check ID box for each person at the viewing. Once the owner has chosen them, record their proof of income (seen, not kept): Audit Engine works out how much of it the rent would take. Make the report: a one-page PDF for the office (no pictures, no ID numbers), kept in the property's private Tenant Selection folder. Income is never sent to the owner.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
@@ -16,7 +16,8 @@
   "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)",
   "An optional Send to Xero button: email a receipt or bill straight to the office's Xero inbox, for offices that run Xero themselves",
   "A phone app for tenants and owners: owners see inspections, documents, reports and photos; tenants send requests and see their papers",
-  "A full letting practice run in Training Mode: a practice listing, applications sent and returned, credit and reference checks, viewings, the owner's report and the tenancy agreement"
+  "A full letting practice run in Training Mode: a practice listing, applications sent and returned, credit and reference checks, viewings, the owner's report and the tenancy agreement",
+  "Phone app: scan the ID number with the camera at a viewing, instead of typing it"
  ],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
 }
