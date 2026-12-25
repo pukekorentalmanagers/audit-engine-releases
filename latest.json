@@ -1,6 +1,6 @@
 {
-  "version": "4.87",
-  "notes": "New in the phone app: Before you leave (Leave list along the top, or the button on the Inspections front page). At any visit, without starting an inspection, it shows the home you're at from the phone's location (or type the address, or scroll A to Z). Tick things off, swipe them off, add new ones, then Send to Audit Engine.",
+  "version": "4.88",
+  "notes": "Behind the scenes: the checklists (the Checklists page, the Checklists icon and the Checklists lines in each menu) now live in their own part of Audit Engine, with new tests that check every tick, mark, close off and move. Nothing looks or works differently.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
