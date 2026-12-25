@@ -1,6 +1,6 @@
 {
-  "version": "4.84",
-  "notes": "Behind-the-scenes tidy-up: every part of Audit Engine now looks up an owner's, tenants' and bond details in one place, the first step toward each detail having a single home. Nothing looks or works differently.",
+  "version": "4.85",
+  "notes": "Behind-the-scenes tidy-up: the Diary, the calendar and notes and calls are now each a self-contained part of Audit Engine, checked by new tests. Nothing looks or works differently, except one small fix: when the calendar offers to email a supplier about a moved work order, the job number and the address no longer run together.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
