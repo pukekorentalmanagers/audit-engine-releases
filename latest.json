@@ -1,22 +1,22 @@
 {
-  "version": "4.68",
-  "notes": "No need to keep copies of ID: Housekeeping has a new step 9 that lists copies of the tenants' driver licence, passport, payslips, bank statements and credit reports still in the property folders. Click Record ID seen… to write down the ID's number and the day you saw the original (it's saved with a dated note), then open the folder and delete the copies yourself. Audit Engine never deletes anything for you. Step 8 now also reminds you about unsuccessful applicants' payslips, bank statements and credit reports, and the takeover checklist asks the previous manager for the tenants' ID details, not a copy.",
-  "exe": "Audit Engine.exe",
-  "mac": "Audit Engine Mac",
-  "revoked": [],
-  "coming": [
-    "Post ads straight to Trade Me from Audit Engine (looking into Trade Me's approval first)",
-    "3D Walkthrough, compatible with TradeMe",
-    "Phone app: the calendar (mark things done or move them on the phone), in the one Audit Engine phone app",
-    "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
-    "An Owner's Portal",
-    "A Tenant's Portal (Request maintenance, etc)",
-    "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
-    "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
-    "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)",
-    "An optional Send to Xero button: email a receipt or bill straight to the office's Xero inbox, for offices that run Xero themselves",
-    "A phone app for tenants and owners: owners see inspections, documents, reports and photos; tenants send requests and see their papers",
-    "A full letting practice run in Training Mode: a practice listing, applications sent and returned, credit and reference checks, viewings, the owner's report and the tenancy agreement"
-  ],
-  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
+ "version": "4.69",
+ "notes": "Viewings on your phone: the phone app has a new Viewings app with your booked viewings, who's coming, and a list of what to talk about at that home, made from its records (rent and bond, lawns and gardens, bills, pets, smoking, parking, heating, a pool when there is one). Tap Here as people arrive and tick each point as you talk about it, then Send to Audit Engine. Each household gets a one-page record of what was talked about; if they become the tenants it goes in their tenant folder and on their tenancy's timeline. On the computer: Viewings… > Talking points… to see each home's list and add your own points.",
+ "exe": "Audit Engine.exe",
+ "mac": "Audit Engine Mac",
+ "revoked": [],
+ "coming": [
+  "Post ads straight to Trade Me from Audit Engine (looking into Trade Me's approval first)",
+  "3D Walkthrough, compatible with TradeMe",
+  "Phone app: the calendar (mark things done or move them on the phone), in the one Audit Engine phone app",
+  "Phone app: send to OneDrive by itself and show when Audit Engine has received it (needs head office IT to approve a Microsoft 365 sign-in once)",
+  "An Owner's Portal",
+  "A Tenant's Portal (Request maintenance, etc)",
+  "A Help pop-out sidebar so you can follow help instructions without navigating away from them to complete the steps",
+  "Market rent: a chart view (e.g. bar graphs) comparing our listings with the MBIE figures",
+  "A guided tour and step-by-step tutorials in training mode: highlight each step, then you do it yourself (show me again if needed)",
+  "An optional Send to Xero button: email a receipt or bill straight to the office's Xero inbox, for offices that run Xero themselves",
+  "A phone app for tenants and owners: owners see inspections, documents, reports and photos; tenants send requests and see their papers",
+  "A full letting practice run in Training Mode: a practice listing, applications sent and returned, credit and reference checks, viewings, the owner's report and the tenancy agreement"
+ ],
+ "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
 }
