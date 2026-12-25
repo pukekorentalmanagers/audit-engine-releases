@@ -1,6 +1,6 @@
 {
-  "version": "4.55",
-  "notes": "A way out of every window: every window now has a ✕ at the top right, and the Esc key does the same. Closing a window never saves, sends or records anything, and never picks one of its answers for you (for example, on \"When did the money come in?\" the ✕ takes you back to the bond window with what you typed still there). If you typed something, it asks \"Close without saving?\" first: click Go back to keep it. A window opened from another window goes back to the one underneath. The first-time set-up and the Enter your key page say how to stop: click Close program, nothing is lost.",
+  "version": "4.56",
+  "notes": "Past dates start empty: any date for something that has already happened (consent given for a pet, a request received, a tenancy's start, moved out, listed on, paid off, an owner's answer and so on) now starts empty, with a Today button beside it. Type the real day, or click Today only if it happened today. Saving with the date empty never records today: Audit Engine asks for the day, and for a pet allowed long ago you can save it with the day not known. A pet's consent day can now be changed or emptied with Change… in Pets….",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
