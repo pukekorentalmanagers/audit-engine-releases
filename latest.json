@@ -1,6 +1,6 @@
 {
-  "version": "4.60",
-  "notes": "Ads now say who looks after the lawns and gardens, for example \"Lawns and gardens: the tenant mows the lawns and weeds the gardens.\" It comes from the Tenancy section's Upkeep and bills (or your office standard), so you don't type it again. The ad writer has Lawns and Gardens boxes if it will be different for the next tenants, and the tenancy agreement for the new tenants starts from what the ad said.",
+  "version": "4.61",
+  "notes": "The credit check is now done only for the applicant the owner chooses, just before you offer the tenancy (the Privacy Commissioner's advice). The new order: phone the referees for your top two or three, short-list them and do the viewings, then put them to the owner. The owner gives a first, second and third choice. Open Checks… on the owner's first choice: ask for their date of birth (a ready-made email, or phone them), save it, and do the credit check. If it isn't good enough, click Out of the running…: the owner's second choice comes up to be checked, then their third. The tenancy agreement waits until the credit check has passed. The owner's short list report no longer has credit scores. The application form's privacy statement and credit check consent now say this. Applicants already part-way keep what's recorded. Other offices can keep the old order: Letting > To let > Tenant checks > Your checks… > When the credit check is done.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
