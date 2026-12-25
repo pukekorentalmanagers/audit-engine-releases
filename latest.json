@@ -1,6 +1,6 @@
 {
-  "version": "4.77",
-  "notes": "Your own copy only, for now: free screenshot help with Gemini. Under Help > Ask your own AI, \"Download the Gemini helper\" gives a ready-made helper you upload into Gemini once (free with a personal Google account). Then paste a snip with the names hidden and ask. Audit Engine says when the helper is out of date. Other offices see it once you have tested it.",
+  "version": "4.78",
+  "notes": "A behind-the-scenes tidy-up: nothing looks or works differently. The parts already built as their own units (Listing snip, the Developers page, the Gemini helper) now plug in through one shared connection, which makes future features quicker and safer to add.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
