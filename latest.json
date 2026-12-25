@@ -1,6 +1,6 @@
 {
-  "version": "4.56",
-  "notes": "Past dates start empty: any date for something that has already happened (consent given for a pet, a request received, a tenancy's start, moved out, listed on, paid off, an owner's answer and so on) now starts empty, with a Today button beside it. Type the real day, or click Today only if it happened today. Saving with the date empty never records today: Audit Engine asks for the day, and for a pet allowed long ago you can save it with the day not known. A pet's consent day can now be changed or emptied with Change… in Pets….",
+  "version": "4.57",
+  "notes": "Clearing out old applicants: Housekeeping (the broom) has a new step 8, Unsuccessful applicants' details. Once applicants who didn't get the home have been kept for the time you set on To let > Application form (3 months unless you change it), it reminds you, one item per property. Recorded applications link to Clear out old applications…. Older applicant folders are listed one per line with an Open the folder button, so you can check them and delete what you no longer need yourself: Audit Engine never deletes them. Your tenants' own files are never listed. It also reminds you to delete the application emails and not to keep ID pictures once checked.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
