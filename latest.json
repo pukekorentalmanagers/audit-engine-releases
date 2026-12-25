@@ -1,6 +1,6 @@
 {
-  "version": "4.38",
-  "notes": "Sending to a tenant's backup email: if a tenant has a backup email, the email window now shows \"Use their backup email for this email\" under To. Click it to send just that one email to the backup, for when their main email isn't working. Their record keeps the main email, and the copy kept in Emails Sent shows the address it went to. Notices still go only to the email for service.",
+  "version": "4.39",
+  "notes": "Rent payment reference made clearer: in Settings > Emails > Rent payments, the first two boxes now say they are your own trust account, and the third says it is what each tenant types as their reference when they pay (usually their surname and street number). A line under it shows how tenants will read it, and a blue note appears if it looks like your business or trust account name, with a button to put back the usual wording. The same box in the tenancy agreement and change of manager letter now says it is for that one tenancy.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
