@@ -1,6 +1,6 @@
 {
-  "version": "4.63",
-  "notes": "Name after \"Hi\" no longer disagrees between windows. An older version saved the tenants' plain first names as the greeting for all the tenants and marked it to check. Since first names are the default, that old greeting is now never listed as something to check (Check and confirm, blue boxes, counts or Housekeeping), and every window shows the name your letters really use, with a tenant's nickname winning. A greeting you typed yourself is left as it is.",
+  "version": "4.64",
+  "notes": "Pets: \"By application\" is now a choice under Where it's up to in the Add a pet row, for when the tenancy agreement says the tenant must apply before getting a pet. It's saved with the tenancy and shows on the Pets line, with no pet, no 21-day reply and no pet bond question. Where it's up to now starts with nothing chosen, and Request received on only shows when The tenant is asking now is picked.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
