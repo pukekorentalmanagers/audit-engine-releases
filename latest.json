@@ -1,6 +1,6 @@
 {
-  "version": "4.72",
-  "notes": "Audit Engine no longer looks in your Windows Screenshots folder. The \"new\" number beside Market rent (on the Properties menu and the Home page) is gone, along with the New screenshots window and its settings, because it counted every snip you took, listing or not. Use Listing snip beside the filing cabinet (or Ctrl + ~) for your daily listings: it names and files each one by itself. You can still paste a picture you already have on the Market rent page. Nothing in your Screenshots folder is moved or deleted.",
+  "version": "4.73",
+  "notes": "Listing snip now has its own page. Right-click the yellow Listing snip icon (or go to Properties > Listing snip) to see everything about it in one place: Open Trade Me and Take a snip, any snips waiting to be checked, a picture of each listing it filed today (with Fix name… if one went in wrong), where your listings are saved, and its settings (your Trade Me search and the shortcut key, which have moved here from Settings > Market rent). A plain click on the icon still takes a snip straight away.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
