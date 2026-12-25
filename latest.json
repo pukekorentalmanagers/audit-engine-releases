@@ -1,6 +1,6 @@
 {
-  "version": "4.85",
-  "notes": "Behind-the-scenes tidy-up: the Diary, the calendar and notes and calls are now each a self-contained part of Audit Engine, checked by new tests. Nothing looks or works differently, except one small fix: when the calendar offers to email a supplier about a moved work order, the job number and the address no longer run together.",
+  "version": "4.86",
+  "notes": "The phone inspection's Before you leave list no longer shows who looks after the lawns, weeding and trees. That's something to mention at a viewing, and the viewing Talking points already say it.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
