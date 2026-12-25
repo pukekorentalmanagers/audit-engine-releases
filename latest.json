@@ -1,6 +1,6 @@
 {
-  "version": "4.27",
-  "notes": "The handwritten part of a scanned tenancy agreement now stays where you type the details in: Tenants and contact details… shows the picture of the handwritten emergency contact (and phone or email, if handwritten) beside its boxes every time you open it, filled in or not, so you can check what's typed against it. A phone box with no numbers in it (for example a name typed in the phone box) now turns red, Save asks you to fix it first, and the tenants table shows \"no numbers: fix it\".",
+  "version": "4.28",
+  "notes": "Applicants' personal details are now kept away from owners and tenants. New applications, paper applications and emails to applicants are kept in the property's Admin folder (Admin > Tenant Selection), not in the Owner folder you share with owners. A new check, Applicants' files kept private, turns red if any applications, ID, credit checks or emails to applicants are in the folder shared with the owner or tenant: click Move them… to see each file and where it will go, then move them on one click (this property, or every property at once). Nothing is deleted, and each application still opens its files.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
