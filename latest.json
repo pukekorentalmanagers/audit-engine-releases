@@ -1,10 +1,12 @@
 {
- "version": "4.70",
- "notes": "Check documents: you don't need to keep copies of an applicant's ID or payslips. Look at the original and type the number off their driver licence (with its version number) or passport. Audit Engine tells you whether it's the one on their application. Green ticks ID seen with your name and the day; red is never ticked. On the computer: Applications… > Checks… > Check documents…. On the phone: the Viewings app has a Check ID box for each person at the viewing. Once the owner has chosen them, record their proof of income (seen, not kept): Audit Engine works out how much of it the rent would take. Make the report: a one-page PDF for the office (no pictures, no ID numbers), kept in the property's private Tenant Selection folder. Income is never sent to the owner.",
+ "version": "4.71",
+ "notes": "Hide names for a screenshot: before you snip a screen to ask an AI about it, click Help > Hide names for a screenshot (or press Ctrl + Shift + H). Tenants', owners' and applicants' names, addresses, phone numbers and emails on the screen are blanked out, so you can take your snip (Windows key + Shift + S) and paste it into an AI that reads pictures, such as Gemini. Click Show names again (or press Esc) to put them back. Nothing is changed or saved. Help > Ask your own AI shows the steps.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [
+  "Ask about this screen: an AI helper inside Audit Engine that reads the screen (names hidden first) and answers from the Audit Engine help, using your office's own Claude account",
+  "A free ready-made Gemini helper for screenshots, opened from Help",
   "Post ads straight to Trade Me from Audit Engine (looking into Trade Me's approval first)",
   "3D Walkthrough, compatible with TradeMe",
   "Phone app: the calendar (mark things done or move them on the phone), in the one Audit Engine phone app",
