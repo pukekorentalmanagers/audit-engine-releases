@@ -1,6 +1,6 @@
 {
-  "version": "4.30",
-  "notes": "Anything shown in red or blue is now a button, on every page and window. Rest the mouse on it to see what's wrong and how to fix it; click it to go straight there. A yellow bar then guides you: fill in the boxes with a yellow box, click the dark blue button, and the bar turns green with \"Fixed\" once Audit Engine has checked it again. Waiting on someone? Click \"That's all I can do for now…\" to put a reminder on Follow-ups. Either way, \"Back to where you started\" takes you back. Try it: Maintenance > Work orders, click a blue \"invoice not marked paid\".",
+  "version": "4.31",
+  "notes": "Applicants' privacy is now part of the first-time set-up. After the Palace imports, Audit Engine looks in every property's folders shared with owners and tenants for applicants' files (applications, ID, credit checks, emails to applicants), shows where each one will go, and moves them all into the Admin folder with one click. Nothing is deleted. Every audit keeps checking this afterwards. You can also do it any time: Compliance > Applicants' files kept private.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
