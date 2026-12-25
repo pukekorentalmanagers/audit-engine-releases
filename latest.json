@@ -1,6 +1,6 @@
 {
-  "version": "4.24",
-  "notes": "Emails to tenants now fill in the To box with each tenant's email. The bond number email, the bond receipt email, the agreement emails and the reply to a pet request use the tenant's email for service, or their ordinary email if they haven't got one. Before, a tenant with only an ordinary email (no email for service) left the To box empty. Legal notices still go only to an email for service, as the law requires.",
+  "version": "4.25",
+  "notes": "Bonds: proof of payment and lodgement now comes straight after lodging and paying in Bond Hub, before the bond number. Once you click It's lodged… and save the day, the Proof of lodgement with Bond Hub box opens by itself: drop in the Bond Hub confirmation and the card payment receipt. The bond number is the last step, as it comes a couple of days later. The proof box starts open and stays folded or open the way you last left it. A bond that comes in early in the month now says Lodge before month end when waiting for the month-end payments would miss the 23 working days. Anything blue or red on the Bond line (words or the badge) is now a button: rest the mouse on it to see what's wrong and how to fix it, click it to go straight to that step (with the yellow box on the spot), and close the window to come back.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
