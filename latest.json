@@ -1,6 +1,6 @@
 {
-  "version": "4.45",
-  "notes": "Pets: typing 0 in \"most allowed on this tenancy\" (Pets…) is now kept, and the Pets line on the Tenancy section shows \"No pets allowed on the agreement\". It only records what the agreement says, so it never turns anything blue or red. A 0 typed before this version was not saved: type it again. Leave the box empty for no number set.",
+  "version": "4.46",
+  "notes": "New Upkeep and bills line in each Tenancy section: who mows the lawns, weeds the gardens and looks after the plants and trees, and who pays the power, water and gas (rates are always the owner's). \"Standard\" means the tenancy follows your office standard; click Upkeep and bills… to record anything different, such as a gardener the owner pays, linked to their regular bill. If the agreement on file says something different, the line shows \"1 to check\" (Use it or Keep ours). Make a tenancy agreement now asks lawns, gardens, plants and trees, power, gas and water separately, and the clauses match. Phone inspections show who looks after the lawns and gardens on the Before you leave list.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
