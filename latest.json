@@ -1,6 +1,6 @@
 {
- "version": "4.20",
- "notes": "Applicants' photos and documents are kept private. Photos… for a listing never offers anything that looks like an applicant's ID, photo or credit, court or background check (in a folder named like applications or vetting, or beside an applicant's documents): a blue box says how many were left out and from where. Before the photos are copied for the ad, you see them once more for a last look. The same files can't become the property photo or an appraisal picture. To see them, open Applications… on the vacancy and click Look at them…, or Their photos and documents… on an applicant. Nothing of yours is moved or renamed.",
+ "version": "4.21",
+ "notes": "The ad writer is easier to fill in. Heating is a list where you tick each kind (heat pump, fireplace, gas, under floor, electric, or Other). Toilets have their own box, so an ad can say \"1 bathroom, 2 toilets\". The suburb, bedrooms, bathrooms, toilets and parking are filled in from the property's newest rent appraisal. A headline with something missing shows a blank (___) instead of just \"Home\", and the ad changes as soon as you change a box. The property page has a new \"The home\" area (bedrooms, bathrooms, toilets, storeys, parking, heating), typed once and used by the ad writer and appraisals. Fixed: saving a property's details erased its bedrooms and storeys. Where another record still knows the number, it shows under the empty box with a Use button.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
