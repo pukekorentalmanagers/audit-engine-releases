@@ -1,6 +1,6 @@
 {
-  "version": "4.58",
-  "notes": "ID numbers only on the application form: applicants now choose Driver licence or Passport. For a licence they type the licence number and its version number; for a passport, the passport number. The form asks them not to send a photo or copy. Short-listed applicants' viewing invitation asks them to bring that same ID. After the viewing, How did it go… shows each person's ID number with a tick, ID seen and matches the application (the same tick is in Checks…). Only look at the ID: don't take a copy. Help, the manual and Training Mode are updated (practise it on the training viewing).",
+  "version": "4.59",
+  "notes": "New Applicants page (Letting > Applicants): everyone who applied for each home to let, and how far each has got: the application, the background check, the credit checks, the short list, the viewing, sent to the owner, the owner's answer, the agreement and moving in. Click any step to open it; the dark blue button is the next thing to do. Pick your First, Second and Third choice in the box beside each name: Ask the owner to choose… ticks them in that order, and the email and short list report say \"our first choice\" and so on. The owner still makes the final decision. Help, the manual and Training Mode are updated (practise it on the training vacancy).",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
