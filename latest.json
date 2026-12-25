@@ -1,6 +1,6 @@
 {
-  "version": "4.32",
-  "notes": "Running an audit with only some checks ticked no longer makes a property look better than it is. The other checks switched on in Settings still run, so a property shows OK only when everything is OK: anything else that needs attention is listed under \"Not chosen for this audit\", and the counts, the Home page and the saved report always show the full result. \"Show only problems\" now leaves out properties that are fully OK.",
+  "version": "4.33",
+  "notes": "Fixing anything red or blue now puts a yellow box around every box that needs filling in, not just the first one (for example each tenant's copy date). Days that record something really happened (an invoice paid, work done, a receipt given, an agreement signed) are no longer filled in with a guess: the box starts empty with a Today button. Before you save, a short note says exactly what will be recorded, and the button says it too (for example \"Record as paid on 25.12.2026\"), so one click can't record something that hasn't happened. A day in the future, or before the thing it depends on, is questioned before it saves.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
