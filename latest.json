@@ -1,6 +1,6 @@
 {
-  "version": "4.37",
-  "notes": "Each property's address now has its own Suburb, Town or city and Postcode boxes (Property section), and letters, notices, receipts, tenancy agreements and each tenant's address for service use the full address. Where the town or postcode is missing, what Audit Engine already holds (the tenancy agreement, a rent appraisal, another property in the same street) is offered with one click, and Housekeeping can do every property at once. Tenants whose address for service is only the street are flagged, with the full address offered to confirm.",
+  "version": "4.38",
+  "notes": "Sending to a tenant's backup email: if a tenant has a backup email, the email window now shows \"Use their backup email for this email\" under To. Click it to send just that one email to the backup, for when their main email isn't working. Their record keeps the main email, and the copy kept in Emails Sent shows the address it went to. Notices still go only to the email for service.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
