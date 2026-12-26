@@ -1,6 +1,6 @@
 {
-  "version": "5.13",
-  "notes": "Behind-the-scenes tidy-up: the Report buttons on a property's Inspections, Work orders and Checklists sections now come from the same part of Audit Engine as their sections. Nothing looks or works differently.",
+  "version": "5.14",
+  "notes": "New: before you take over a property, the Healthy Homes check (when it's red or blue) now says to book the assessment straight away, as assessors can be booked out for weeks, and who lets the assessor in. A key in the key box, or a manager's key, counts as access sorted. Otherwise it asks the current manager (or the owner) to arrange it. The tenants still need at least 24 hours' notice either way.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
