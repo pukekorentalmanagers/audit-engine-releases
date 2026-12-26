@@ -1,6 +1,6 @@
 {
-  "version": "5.33",
-  "notes": "Click a menu line with a red number (for example Compliance > Properties needing action) and a small Jobs to do window opens in the corner. It lists each job and its property, takes you straight to the first one (the exact check, not the whole portfolio), and ticks each job off once it's done. Then Next job takes you to the next. It stays until they're all done or you close it. Resting the mouse on a red number now names the jobs.",
+  "version": "5.34",
+  "notes": "The pūkeko now stretches its leg out in front, bending the way a real bird's leg does, and its egg drops out behind it. Everything else it does is the same. Press Ctrl+Alt+P to see each movement in turn.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
