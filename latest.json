@@ -1,6 +1,6 @@
 {
-  "version": "5.34",
-  "notes": "The pūkeko now stretches its leg out in front, bending the way a real bird's leg does, and its egg drops out behind it. Everything else it does is the same. Press Ctrl+Alt+P to see each movement in turn.",
+  "version": "5.35",
+  "notes": "All the longer ? help now starts with the short answer: what it is and what to click, with any small print underneath. Everything else is still there under All the details. Where the help says how to take a screenshot, it now gives the Print Screen key first. On the To let page, the advertising tick now says plainly who pays the bill.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
