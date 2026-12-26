@@ -1,6 +1,6 @@
 {
-  "version": "5.19",
-  "notes": "New: our own invoices (Money > Our invoices). Invoice an owner, tenants or anyone else for a cost we paid (its receipt goes with it) or for our own extra work, such as lawn mowing. Set up regular invoices, like a monthly fee, and they fill themselves in for you to check and send. The GST number and bank account can be typed right in the invoice window, the accountant gets a copy of each invoice in their month folder, and At a glance shows invoices that are overdue or waiting to be sent.",
+  "version": "5.20",
+  "notes": "Another behind-the-scenes tidy-up: updates, licence keys, first-time set-up, training mode, backups, two computers and a few small parts now each live in their own place in the program. Nothing looks or works differently.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
