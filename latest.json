@@ -1,6 +1,6 @@
 {
-  "version": "4.98",
-  "notes": "Bond receipts for tenants already living in a home: if the bond is lodged and has a bond number, click \"Established tenancy: no receipt\" (or do them all at once on Tenancies > Bonds > Receipts to give) and it stops asking. New tenants still get a receipt. The New tenant checklist now says keys are handed over only once the bond and first rent are in. Recording a bond for inherited tenants now asks only for the amount and the bond number. The receipt window says its big box is the preview.",
+  "version": "4.99",
+  "notes": "A tidy-up behind the scenes: the trust account money pages (Rent received, Late rent and arrears, Tenant debts, the Money book, Month-end sums, Owner statements, the Bank payment file, the Bank reconciliation and Our fees) now look after themselves in their own part of Audit Engine. Nothing changes on screen and every amount is the same. More safety checks were added for the money pages, invoices, business receipts and the Accountant page.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
