@@ -1,6 +1,6 @@
 {
-  "version": "5.10",
-  "notes": "Do next on Home now counts days late correctly: a job that was due yesterday shows as 1 day late, in red. Moving a diary entry or a rent review reminder to an earlier day in the calendar now moves it by the full number of days.",
+  "version": "5.11",
+  "notes": "Changed: in the Inherited tenants window, who managed the property before you is now chosen from a list: a property manager or agency (with their company, name and email), the owner who managed it themselves, or not known yet. It's the same answer as Who manages it now? in Taking over…, so changing one changes the other, and it decides the steps, checklists and emails. Anything typed there before is kept in the Activity Log. Also: No bond recorded now opens Bonds…, and a take-over that hasn't happened yet says Taking over on.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
