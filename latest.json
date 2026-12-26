@@ -1,6 +1,6 @@
 {
-  "version": "5.17",
-  "notes": "Audit Engine now watches for tenancy law changes. About once a week it looks at legislation.govt.nz: if the Residential Tenancies Act or the Healthy Homes, smoke alarm or meth regulations have a newer version than the one its rules were checked against, a red warning shows on Notice dates and in every legal letter window, so you check the rule before relying on it. It also warns if the law was last checked more than 3 months ago, or if it couldn't look for more than 3 weeks. See Checking for law changes under Notice dates > Rules and where they come from. It never changes a rule by itself.",
+  "version": "5.18",
+  "notes": "A behind-the-scenes tidy-up: the parts that handle photos, market rent and appraisals, reading scans, and property folders now each live in their own place in the program. Nothing looks or works differently.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
