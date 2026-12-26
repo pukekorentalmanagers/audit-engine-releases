@@ -1,6 +1,6 @@
 {
-  "version": "4.93",
-  "notes": "Behind-the-scenes tidy-up of how settings are kept: each part of Audit Engine (inspections, checklists, work orders, tenancy agreements, the Diary, Listing snip) now looks after its own settings, so they are easier to look after and safer to change. Your settings stay exactly as they are, on every computer. Nothing looks or works differently.",
+  "version": "4.94",
+  "notes": "Letting checks: new safety tests now check the whole letting process, from To let to the new tenants, including the privacy rules for applicants and the credit check order. One fix they found: if an owner changed their answer about who to choose, the applicant they first picked could stay marked as the owner's choice beside the new one. Now only the owner's new first choice can be credit checked and offered the tenancy; the earlier one goes back to the short list.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
