@@ -1,6 +1,6 @@
 {
-  "version": "4.94",
-  "notes": "Letting checks: new safety tests now check the whole letting process, from To let to the new tenants, including the privacy rules for applicants and the credit check order. One fix they found: if an owner changed their answer about who to choose, the applicant they first picked could stay marked as the owner's choice beside the new one. Now only the owner's new first choice can be credit checked and offered the tenancy; the earlier one goes back to the short list.",
+  "version": "4.95",
+  "notes": "Name after \"Hi\" in one place: every email, letter and notice now takes each tenant's Name after \"Hi\" from their tenant details, so an inspection notice and a letter always greet them the same way. The first time it opens on your main computer it makes a backup of your records first. If emails and letters had greeted a tenancy differently, it is listed on Housekeeping as worth a second look. To go back to the old way, untick the box in Settings > This computer > Two computers.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
