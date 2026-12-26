@@ -1,6 +1,6 @@
 {
-  "version": "4.89",
-  "notes": "Money fixes. When a tenancy ended partway through a rent week (or fortnight or month), the rent still owed is now worked out by the day: a $700 week where they left on day 4 shows $400 owed, not $700. Monthly rent due on the 29th, 30th or 31st now goes back to its own day after February (it was moving to the 1st for good). A council rates instalment notice now reads the instalment due, not the whole year's rates. Typed amounts like \"12abc\" are no longer read as a number.",
+  "version": "4.90",
+  "notes": "Behind-the-scenes tidy-up of inspections, so they are easier to look after and safer to change. Nothing looks or works differently, and the phone Inspections app works exactly as before.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
