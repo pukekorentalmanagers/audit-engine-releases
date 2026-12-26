@@ -1,6 +1,6 @@
 {
-  "version": "5.32",
-  "notes": "The ? help on the busiest sections (Tenancy, Bonds, Owners, Tenants, Inspections, Work orders, To let, Market rent, the filing cabinet and more) now starts with the short answer: what it is and what to click. Any small print is underneath, and everything else is still there under All the details.",
+  "version": "5.33",
+  "notes": "Click a menu line with a red number (for example Compliance > Properties needing action) and a small Jobs to do window opens in the corner. It lists each job and its property, takes you straight to the first one (the exact check, not the whole portfolio), and ticks each job off once it's done. Then Next job takes you to the next. It stays until they're all done or you close it. Resting the mouse on a red number now names the jobs.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
