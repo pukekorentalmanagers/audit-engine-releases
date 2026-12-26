@@ -1,6 +1,6 @@
 {
-  "version": "5.27",
-  "notes": "Each owner's details are now kept in one place: their record on the Owners page. Every letter, email and report takes the owner's name, Name after \"Hi\", email, phone, postal address and bank account from there, so all of an owner's properties always say the same. Changing them in a property's Owner section still works: it changes the owner's record. Before it starts, Audit Engine makes a backup copy of your records. If a property said something different, nothing is overwritten: it is listed under Details that differ on the Owners page for you to choose. To go back to the old way, untick Keep owner details in one place in Settings > This computer > Two computers.",
+  "version": "5.28",
+  "notes": "Scan Man (the phone scanner) is easier to use: it finds the page's corners more exactly, even on a light table. After each page tap Next page to scan another page of the same document, or Done. After saving it says where the document went, with a button to scan the next document. The ? page now starts with a short list of where each kind of scan goes. Scan Man updates itself the next time you open it with signal.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
