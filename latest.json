@@ -1,6 +1,6 @@
 {
-  "version": "5.08",
-  "notes": "A tidy-up behind the scenes: Housekeeping, Unfinished, Do next, At a glance and the search box now each sit in their own part of Audit Engine, so later changes to them are quicker and safer. Nothing looks or works differently.",
+  "version": "5.09",
+  "notes": "Behind-the-scenes tidy-up: the Inspections, Work orders, Other expenses, Checklists and Activity Log sections of a property's page now each come from their own part of Audit Engine. Nothing looks or works differently.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
