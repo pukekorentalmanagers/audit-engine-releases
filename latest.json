@@ -1,6 +1,6 @@
 {
-  "version": "4.95",
-  "notes": "Name after \"Hi\" in one place: every email, letter and notice now takes each tenant's Name after \"Hi\" from their tenant details, so an inspection notice and a letter always greet them the same way. The first time it opens on your main computer it makes a backup of your records first. If emails and letters had greeted a tenancy differently, it is listed on Housekeeping as worth a second look. To go back to the old way, untick the box in Settings > This computer > Two computers.",
+  "version": "4.96",
+  "notes": "Behind-the-scenes tidy-up of letting: the To let and Applicants pages, the application form, checks, viewings and choosing the tenant now live in their own part of Audit Engine, so later changes to letting can't upset anything else. Nothing looks or works differently.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
