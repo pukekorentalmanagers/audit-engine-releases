@@ -1,6 +1,6 @@
 {
-  "version": "5.06",
-  "notes": "Fixes: a tenancy whose bond has been refunded while the tenants are still recorded as living there now shows blue \"No bond held\" (End this tenancy… if they've moved out). The Bond Hub helper won't take a future day for when a job was submitted or its result. Marking money owed as paid off tells you if it was already removed on another computer. Pet records keep details from a newer version of Audit Engine.",
+  "version": "5.07",
+  "notes": "Online take-over forms: when you take over a property, Taking over… now has Send the online form… for the tenants, the owner or the current manager. It makes a link to a short form they fill in on their phone, with a ready email or text message. Their answers come back by their own email: press Ctrl+V anywhere in Audit Engine (or drop the email's file on the filing cabinet) and they're saved with the take-over to check. Nothing changes in the property's details until you click Use this. Nothing is stored online and the link holds no one's name.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
