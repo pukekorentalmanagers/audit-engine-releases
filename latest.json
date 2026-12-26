@@ -1,6 +1,6 @@
 {
-  "version": "5.23",
-  "notes": "Another behind-the-scenes tidy-up: emails to owners about the checks, the monthly activity report, and the key and supplier list imports now live in their own places in the program. Nothing looks or works differently.",
+  "version": "5.24",
+  "notes": "Invoices are now kept against who they went to: on the Owners page and the Tenants page, anyone you've invoiced has an Invoices… button showing every invoice, and what's paid or still owing. A property's summary report can list them too: tick \"Our invoices to the owner\" (or \"to the tenants\"). An owner only ever sees invoices about their own property. Every payment on an invoice is now written in the property's Activity Log.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
