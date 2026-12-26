@@ -1,6 +1,6 @@
 {
-  "version": "5.03",
-  "notes": "Another tidy-up behind the scenes: Invoices and receipts, Invoices to pay, Business receipts and the Accountant page now live in the same part of Audit Engine as the rest of the money pages, along with their practice data in Training mode. Nothing changes on screen and every amount is the same.",
+  "version": "5.04",
+  "notes": "New: Palace entry sheets (Properties menu). For each property, everything Palace asks for when you add the owner, the owner's bank account, the property and the tenants, in the same order as Palace's screens, with a Copy button beside each box. Boxes Audit Engine has nothing for are marked Not recorded, and boxes Palace fills in itself (today's date, its default commission, 0.00 rent) are pointed out so you change them. Tick each part once it's entered in Palace; if a detail changes in Audit Engine afterwards, the property moves to the top of the list with the boxes to update marked. Try it in Training Mode.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
