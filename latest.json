@@ -1,6 +1,6 @@
 {
-  "version": "5.22",
-  "notes": "Another behind-the-scenes tidy-up: the audit, the Compliance checks and their buttons now live in their own place in the program. Nothing looks or works differently.",
+  "version": "5.23",
+  "notes": "Another behind-the-scenes tidy-up: emails to owners about the checks, the monthly activity report, and the key and supplier list imports now live in their own places in the program. Nothing looks or works differently.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
