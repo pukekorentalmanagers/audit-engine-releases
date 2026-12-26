@@ -1,6 +1,6 @@
 {
-  "version": "5.37",
-  "notes": "Who pays advertising bills: Letting > To let > Usual wording now has three choices: the owner pays it directly (the usual one), we pay it then invoice the owner, or from the rent. Each bill can be changed by itself, for example when a property is empty and Trade Me's bill is overdue: choose We pay it, then invoice the owner, pay it from the business account, and Make our invoice charges the owner with the bill attached. Audit Engine stops a change that could charge the owner twice, and tells you when there's no rent yet to take a bill from.",
+  "version": "5.38",
+  "notes": "Trusted tenancies in one list: Tenancies > Trusted tenancies shows every current tenancy with a Trusted tick and the grace days (2 = 48 hours). Tick the ones that get grace and click Save. Each property's Tenancy section now shows it too: open the Dates and rent line and look at Late rent (click it to change). Also: the links on your to-do list that said Tenancy section now ask which property and open the exact window (Bonds, Pets, Occupants and vehicles, Agreement, Overdue rent or breach).",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
