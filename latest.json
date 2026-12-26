@@ -1,6 +1,6 @@
 {
-  "version": "5.35",
-  "notes": "All the longer ? help now starts with the short answer: what it is and what to click, with any small print underneath. Everything else is still there under All the details. Where the help says how to take a screenshot, it now gives the Print Screen key first. On the To let page, the advertising tick now says plainly who pays the bill.",
+  "version": "5.36",
+  "notes": "Rent reviews: when you review a rent and decide not to increase it, click No increase this time. That no longer restarts the 12 months: the property comes back for another review in 6 months (a note goes in the owner's monthly report). Audit Engine now watches the market in each town for properties due a review and tells you if rents have moved enough to look at again. Each rent review reminder says how much rents in the town have moved since the last increase and what that is in dollars a week on this rent, or says there aren't enough listings to tell. Set it up in Settings > Market rent > Watching the market, where you can also say which town each suburb belongs to.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
