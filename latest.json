@@ -1,6 +1,6 @@
 {
-  "version": "5.02",
-  "notes": "Rent day and paid up to: each tenancy can now record the day the rent is paid and the date it is paid up to (Tenancy section > Dates and rent…). Audit Engine says how many weeks in advance or behind that was, and about how much is owed when behind. For tenants taken over from another manager, Not known yet is an answer until their report comes. A paid-to date that has passed turns blue to remind you to check Palace.",
+  "version": "5.03",
+  "notes": "Another tidy-up behind the scenes: Invoices and receipts, Invoices to pay, Business receipts and the Accountant page now live in the same part of Audit Engine as the rest of the money pages, along with their practice data in Training mode. Nothing changes on screen and every amount is the same.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
