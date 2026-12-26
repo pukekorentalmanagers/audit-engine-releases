@@ -1,6 +1,6 @@
 {
-  "version": "5.09",
-  "notes": "Behind-the-scenes tidy-up: the Inspections, Work orders, Other expenses, Checklists and Activity Log sections of a property's page now each come from their own part of Audit Engine. Nothing looks or works differently.",
+  "version": "5.10",
+  "notes": "Do next on Home now counts days late correctly: a job that was due yesterday shows as 1 day late, in red. Moving a diary entry or a rent review reminder to an earlier day in the calendar now moves it by the full number of days.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
