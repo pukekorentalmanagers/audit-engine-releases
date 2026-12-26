@@ -1,6 +1,6 @@
 {
-  "version": "5.01",
-  "notes": "Behind the scenes: each part of Audit Engine now brings its own practice examples for Training mode. Nothing changes on screen, and Training mode gives you exactly the same practice properties and examples as before.",
+  "version": "5.02",
+  "notes": "Rent day and paid up to: each tenancy can now record the day the rent is paid and the date it is paid up to (Tenancy section > Dates and rent…). Audit Engine says how many weeks in advance or behind that was, and about how much is owed when behind. For tenants taken over from another manager, Not known yet is an answer until their report comes. A paid-to date that has passed turns blue to remind you to check Palace.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
