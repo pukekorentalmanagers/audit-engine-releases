@@ -1,6 +1,6 @@
 {
-  "version": "5.31",
-  "notes": "My to-do list: under each item there's now ⏸ Set aside for now, for a job you can't do any more on yet. One click moves it to the bottom of the list without ticking it, it isn't counted in the red number, and it comes back by itself in two weeks (Change the day or note… picks another day). And where Audit Engine can see a job is already done, such as the trust account name and number being filled in, the item says Already done and offers Tick it off.",
+  "version": "5.32",
+  "notes": "The ? help on the busiest sections (Tenancy, Bonds, Owners, Tenants, Inspections, Work orders, To let, Market rent, the filing cabinet and more) now starts with the short answer: what it is and what to click. Any small print is underneath, and everything else is still there under All the details.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
