@@ -1,6 +1,6 @@
 {
-  "version": "5.20",
-  "notes": "Another behind-the-scenes tidy-up: updates, licence keys, first-time set-up, training mode, backups, two computers and a few small parts now each live in their own place in the program. Nothing looks or works differently.",
+  "version": "5.21",
+  "notes": "Red numbers on the menus: a small red number beside a menu (for example Tenancies 2) means jobs there are overdue or due today, and the same number is beside the line to click. The line under the page you're on is now dark blue. Do next now also lists your diary's office jobs and reminders, Bond Hub jobs, overdue invoices and certificates that have run out, and says \"Nothing urgent is left today\" once you've cleared them. Turn the numbers off in Settings > Help tips.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
