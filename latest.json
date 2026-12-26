@@ -1,6 +1,6 @@
 {
-  "version": "5.30",
-  "notes": "Help > Ask your own AI now gets straight to the point: got a question? Click Open the help notebook and type it in. Want to show an AI a screenshot? The notebook can't read pictures, so download the full help file, add it to a chat in ChatGPT, Claude or Gemini, paste your screenshot and ask. The longer explanations are still there under All the details, with the small print at the bottom.",
+  "version": "5.31",
+  "notes": "My to-do list: under each item there's now ⏸ Set aside for now, for a job you can't do any more on yet. One click moves it to the bottom of the list without ticking it, it isn't counted in the red number, and it comes back by itself in two weeks (Change the day or note… picks another day). And where Audit Engine can see a job is already done, such as the trust account name and number being filled in, the item says Already done and offers Tick it off.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
