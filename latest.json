@@ -1,6 +1,6 @@
 {
-  "version": "5.04",
-  "notes": "New: Palace entry sheets (Properties menu). For each property, everything Palace asks for when you add the owner, the owner's bank account, the property and the tenants, in the same order as Palace's screens, with a Copy button beside each box. Boxes Audit Engine has nothing for are marked Not recorded, and boxes Palace fills in itself (today's date, its default commission, 0.00 rent) are pointed out so you change them. Tick each part once it's entered in Palace; if a detail changes in Audit Engine afterwards, the property moves to the top of the list with the boxes to update marked. Try it in Training Mode.",
+  "version": "5.05",
+  "notes": "New: Taking over a property. Under Management handover, Taking over… asks whether a tenant lives there and whether there's a property manager now, then lists the steps in order: a ready-written notice for the owner to send their manager (Notice given… sets the take-over day), the questions for the owner, the manager and the tenants (print a copy to fill in with them, or type their answers in once: who, how and the day), the change of manager letter, and a check that the first rent came in. Answers fill the bond number, keys and more only when you click Use this, and answers that differ are shown side by side. Your office can change the questions. The change of manager letter can now include your Work and Income supplier number. Set up a new property asks the two questions too. Try it in Training Mode.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
