@@ -1,6 +1,6 @@
 {
-  "version": "5.07",
-  "notes": "Online take-over forms: when you take over a property, Taking over… now has Send the online form… for the tenants, the owner or the current manager. It makes a link to a short form they fill in on their phone, with a ready email or text message. Their answers come back by their own email: press Ctrl+V anywhere in Audit Engine (or drop the email's file on the filing cabinet) and they're saved with the take-over to check. Nothing changes in the property's details until you click Use this. Nothing is stored online and the link holds no one's name.",
+  "version": "5.08",
+  "notes": "A tidy-up behind the scenes: Housekeeping, Unfinished, Do next, At a glance and the search box now each sit in their own part of Audit Engine, so later changes to them are quicker and safer. Nothing looks or works differently.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
