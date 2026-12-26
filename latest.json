@@ -1,6 +1,6 @@
 {
-  "version": "5.38",
-  "notes": "Trusted tenancies in one list: Tenancies > Trusted tenancies shows every current tenancy with a Trusted tick and the grace days (2 = 48 hours). Tick the ones that get grace and click Save. Each property's Tenancy section now shows it too: open the Dates and rent line and look at Late rent (click it to change). Also: the links on your to-do list that said Tenancy section now ask which property and open the exact window (Bonds, Pets, Occupants and vehicles, Agreement, Overdue rent or breach).",
+  "version": "5.39",
+  "notes": "GST number in Settings > Your details: a new heading, GST and business bank account, holds the business's GST number and its own bank account (never the trust account). They're the same ones owner statements and our invoices use, so typing them once fills them in everywhere. Email settings moved out of Region: Open emails in, your sign-off and the follow-up days are now in Settings > Emails > Sending emails. Nothing you saved has changed.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
