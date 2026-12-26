@@ -1,6 +1,6 @@
 {
-  "version": "5.15",
-  "notes": "A tidy-up behind the scenes: Follow-ups, Records and reporting, and the Compliance score have been reorganised so they are easier to look after. Nothing looks or works differently.",
+  "version": "5.16",
+  "notes": "New bonds are now followed step by step. Each new bond has one line at the top of Do next and in the Diary (receipt, lodge, proof, bond number, email the number) until the tenants have the number. The receipt email now says the full bond (with the amount) is in your trust account, that you are lodging it through Bond Hub, and that the bond number will follow. When you add the bond number, the email to the tenants opens by itself, ready to send. The receipt window has a Today button and offers the day from the money book to check, and \"Established tenancy: no receipt\" is offered for tenants who have been there a long time.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
