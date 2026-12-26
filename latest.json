@@ -1,6 +1,6 @@
 {
-  "version": "5.24",
-  "notes": "Invoices are now kept against who they went to: on the Owners page and the Tenants page, anyone you've invoiced has an Invoices… button showing every invoice, and what's paid or still owing. A property's summary report can list them too: tick \"Our invoices to the owner\" (or \"to the tenants\"). An owner only ever sees invoices about their own property. Every payment on an invoice is now written in the property's Activity Log.",
+  "version": "5.25",
+  "notes": "Finding an invoice is easier. On Money > Our invoices, the list now has a Dated box: this month, last month, this tax year, last tax year, or your own from and to dates. Show has Overdue as its own choice. Show, Dated and Look for (name, address or number) work together, and a line above the list adds up what's shown and what's still owed.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
