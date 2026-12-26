@@ -1,6 +1,6 @@
 {
-  "version": "4.96",
-  "notes": "Behind-the-scenes tidy-up of letting: the To let and Applicants pages, the application form, checks, viewings and choosing the tenant now live in their own part of Audit Engine, so later changes to letting can't upset anything else. Nothing looks or works differently.",
+  "version": "4.97",
+  "notes": "Tenants with no email: tick No email beside their email in Tenants and contact details…, and it isn't flagged as missing any more. Typing \"No email\" in the box does the same. When you email the other tenants, the email window reminds you who needs a copy another way.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
