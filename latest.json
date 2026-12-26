@@ -1,9 +1,9 @@
 {
- "version": "5.18",
- "notes": "A behind-the-scenes tidy-up: the parts that handle photos, market rent and appraisals, reading scans, and property folders now each live in their own place in the program. Nothing looks or works differently.",
- "exe": "Audit Engine.exe",
- "mac": "Audit Engine Mac",
- "revoked": [],
- "coming": [],
- "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
+  "version": "5.18",
+  "notes": "A behind-the-scenes tidy-up: the parts that handle photos, market rent and appraisals, reading scans, and property folders now each live in their own place in the program. Nothing looks or works differently.",
+  "exe": "Audit Engine.exe",
+  "mac": "Audit Engine Mac",
+  "revoked": [],
+  "coming": [],
+  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
 }
