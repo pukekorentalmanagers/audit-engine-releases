@@ -1,6 +1,6 @@
 {
-  "version": "5.25",
-  "notes": "Finding an invoice is easier. On Money > Our invoices, the list now has a Dated box: this month, last month, this tax year, last tax year, or your own from and to dates. Show has Overdue as its own choice. Show, Dated and Look for (name, address or number) work together, and a line above the list adds up what's shown and what's still owed.",
+  "version": "5.26",
+  "notes": "The pūkeko in the top left corner has come to life. Now and then it blinks, ruffles its feathers, stretches a leg or, once in a long while, lays an egg that hatches and the chick runs off. If nobody uses the mouse or keyboard for 15 minutes, it does something every 5 minutes. Press Ctrl+Alt+P to see each one in turn. It stays still with your office's own logo.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
