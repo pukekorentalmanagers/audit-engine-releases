@@ -1,6 +1,6 @@
 {
-  "version": "5.36",
-  "notes": "Rent reviews: when you review a rent and decide not to increase it, click No increase this time. That no longer restarts the 12 months: the property comes back for another review in 6 months (a note goes in the owner's monthly report). Audit Engine now watches the market in each town for properties due a review and tells you if rents have moved enough to look at again. Each rent review reminder says how much rents in the town have moved since the last increase and what that is in dollars a week on this rent, or says there aren't enough listings to tell. Set it up in Settings > Market rent > Watching the market, where you can also say which town each suburb belongs to.",
+  "version": "5.37",
+  "notes": "Who pays advertising bills: Letting > To let > Usual wording now has three choices: the owner pays it directly (the usual one), we pay it then invoice the owner, or from the rent. Each bill can be changed by itself, for example when a property is empty and Trade Me's bill is overdue: choose We pay it, then invoice the owner, pay it from the business account, and Make our invoice charges the owner with the bill attached. Audit Engine stops a change that could charge the owner twice, and tells you when there's no rent yet to take a bill from.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
