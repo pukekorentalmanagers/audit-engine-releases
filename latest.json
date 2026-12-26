@@ -1,6 +1,6 @@
 {
-  "version": "4.99",
-  "notes": "A tidy-up behind the scenes: the trust account money pages (Rent received, Late rent and arrears, Tenant debts, the Money book, Month-end sums, Owner statements, the Bank payment file, the Bank reconciliation and Our fees) now look after themselves in their own part of Audit Engine. Nothing changes on screen and every amount is the same. More safety checks were added for the money pages, invoices, business receipts and the Accountant page.",
+  "version": "5.00",
+  "notes": "Inherited tenants get their own path. In Record a bond, \"The previous manager took it\" marks the tenancy as inherited everywhere, skips the receipt and \"When did the money come in?\", and goes straight to the bond number. The new Bond number window records the number, or that none was handed over to us, or what Bond Hub (or the previous manager) said when you asked, with a note, their email or letter, and a follow-up day. If Bond Hub has no record, the bond number stops being asked for and a follow-up is added to find out where the money is. Inherited tenants also get an Inherited line in the Tenancy section, with who they came from, the take-over day, the bond number and the Inheriting an existing tenant checklist.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
