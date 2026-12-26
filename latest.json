@@ -1,6 +1,6 @@
 {
-  "version": "4.90",
-  "notes": "Behind-the-scenes tidy-up of inspections, so they are easier to look after and safer to change. Nothing looks or works differently, and the phone Inspections app works exactly as before.",
+  "version": "4.91",
+  "notes": "Behind-the-scenes tidy-up of tenancy agreements (Fill in from the agreement, and making agreements), so they are easier to look after and safer to change. Nothing looks or works differently.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
