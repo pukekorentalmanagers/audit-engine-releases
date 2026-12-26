@@ -1,6 +1,6 @@
 {
-  "version": "5.12",
-  "notes": "New: when the day you take over a property is still to come, checks you can't do anything about yet (inspections, smoke alarms, keys and a few more) show grey Not yet instead of red, with the day the reminders start: 14 days before the take-over. Healthy Homes, the management agreement, bonds and legal deadlines keep reminding you straight away. Change the days, or which checks wait, in Settings > Audit checks > Before we take over a property.",
+  "version": "5.13",
+  "notes": "Behind-the-scenes tidy-up: the Report buttons on a property's Inspections, Work orders and Checklists sections now come from the same part of Audit Engine as their sections. Nothing looks or works differently.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
