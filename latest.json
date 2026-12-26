@@ -1,6 +1,6 @@
 {
-  "version": "4.92",
-  "notes": "Behind-the-scenes tidy-up of work orders and Work Tasks (the Work orders icon, the property's Work orders section and its windows), so they are easier to look after and safer to change. Job numbers carry on as before. Nothing looks or works differently.",
+  "version": "4.93",
+  "notes": "Behind-the-scenes tidy-up of how settings are kept: each part of Audit Engine (inspections, checklists, work orders, tenancy agreements, the Diary, Listing snip) now looks after its own settings, so they are easier to look after and safer to change. Your settings stay exactly as they are, on every computer. Nothing looks or works differently.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
