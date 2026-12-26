@@ -1,6 +1,6 @@
 {
-  "version": "5.14",
-  "notes": "New: before you take over a property, the Healthy Homes check (when it's red or blue) now says to book the assessment straight away, as assessors can be booked out for weeks, and who lets the assessor in. A key in the key box, or a manager's key, counts as access sorted. Otherwise it asks the current manager (or the owner) to arrange it. The tenants still need at least 24 hours' notice either way.",
+  "version": "5.15",
+  "notes": "A tidy-up behind the scenes: Follow-ups, Records and reporting, and the Compliance score have been reorganised so they are easier to look after. Nothing looks or works differently.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
