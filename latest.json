@@ -1,6 +1,6 @@
 {
-  "version": "5.28",
-  "notes": "Scan Man (the phone scanner) is easier to use: it finds the page's corners more exactly, even on a light table. After each page tap Next page to scan another page of the same document, or Done. After saving it says where the document went, with a button to scan the next document. The ? page now starts with a short list of where each kind of scan goes. Scan Man updates itself the next time you open it with signal.",
+  "version": "5.29",
+  "notes": "Files from the phone always reach the right place. If the phone saves a scan, inspection, follow-up or work order into the wrong folder (such as an old Phone Inspections folder), Audit Engine finds it within a minute, works out what it is and moves it into the Phone App folder, where it is picked up as usual. A document it can't recognise waits on the filing cabinet's blue top drawer for you to choose where it goes. Nothing is deleted.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
