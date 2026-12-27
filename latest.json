@@ -1,6 +1,6 @@
 {
-  "version": "5.75",
-  "notes": "After each Listing snip, a filing cabinet takes the listing in, the drawer shuts and it says Success with what was filed and a little ding, right on the frozen screen (so you see it over Trade Me too). Taking a snip opens the Listing snip page: a running list of your snips, newest first, marked New, Updated or Needs a check, with the filing cabinet in its corner. Right-click the cabinet to silence the ding, and again to turn it back on. Snip a listing you already have and the new picture replaces the old one: it says Updated with a double ding, and the old picture is kept in the _Duplicates folder, never deleted. If it isn't sure, the checking window opens as before. The pūkeko's chick now also runs right, under its parachute, in the client view and on wide screens.",
+  "version": "5.76",
+  "notes": "Open Trade Me on the Listing snip page now gives Trade Me its own window and arranges your screens. With two screens, Trade Me opens on your other screen and Audit Engine stays put (it no longer steps aside when you snip). On one screen, Trade Me goes on the left, always wide enough to show whole listings, and Audit Engine sits in a strip on the right so you can watch each snip go in. If the screen is too small for both, Trade Me opens full size. It arranges them once when you press it; move them as you like after. You can change or switch this off under Settings on the Listing snip page.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
