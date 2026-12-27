@@ -1,6 +1,6 @@
 {
-  "version": "5.66",
-  "notes": "Inspection photos taken with an item's own camera button are now labelled with the item, in the report and in the file name (for example \"Exterior - Letterbox Photo 10\"). Open folder and Open in folder now bring File Explorer to the front instead of leaving it flashing in the taskbar. Listing snip: Audit Engine comes back by itself after each snip you start with Take a snip, and a snip that goes wrong can no longer close Audit Engine.",
+  "version": "5.67",
+  "notes": "Scan Man can send scans straight to Audit Engine: on a phone connected through the phone link (Settings > Phone link), Save to Audit Engine sends the scan to this computer, locked, with no Save to Files. With no signal it waits on the phone and sends by itself later. Each scan shows Waiting to go, Sent, then ✓ Audit Engine has it. On the computer it goes to the same place as before (receipts to the Receipts page, invoices to Invoices received, property documents to the property), now within seconds. Share or save a copy… is still there if you want your own copy.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
