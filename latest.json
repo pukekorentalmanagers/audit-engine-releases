@@ -1,6 +1,6 @@
 {
-  "version": "5.40",
-  "notes": "Client view (only on the owner's own copy): a switch at the top right shows Audit Engine as a new office will see it, with only the parts ready for release. Nothing changes on anyone else's screens.",
+  "version": "5.41",
+  "notes": "Client view (only on the owner's own copy) now matches the first release: work orders, suppliers and their invoices, business receipts and your own invoices are in it. Nothing changes on anyone else's screens.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
