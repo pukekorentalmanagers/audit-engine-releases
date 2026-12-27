@@ -1,6 +1,6 @@
 {
-  "version": "5.81",
-  "notes": "A manageable day: urgent work always shows first, however much there is, and the everyday lists give a small batch a day (3 blue checks on Do next, 3 jobs on Unfinished, Housekeeping its own batch). On a busy day (4 or more urgent jobs) they give about half; on a day with urgent safety, compliance or legal work, just one easy job; with 10 or more urgent jobs, none. The top of Do next says what kind of day it is. When a batch is done it says That's enough for today; Do another batch adds more whenever you want, and Show the ones for other days on Unfinished shows what's waiting. Missed days don't pile up.",
+  "version": "5.82",
+  "notes": "Tips stay out of the way: the tip box in the bottom-left corner now only shows when the Audit Engine window is full size (maximised), or wide enough that the tip sits beside the page. In a smaller window it hides so it never covers anything, and comes back by itself when you maximise again. Also: a few tips showed a code like {go:#phonelink…} instead of a link; those words are now a link that takes you there. The Scan Man tip now says a connected phone sends scans straight to this computer.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
