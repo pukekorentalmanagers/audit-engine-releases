@@ -1,6 +1,6 @@
 {
-  "version": "5.48",
-  "notes": "New: business receipts can go straight into the folder you already keep for your accountant, a new one every two months. On Money > Accountant, click Use the folder we already have… and choose the folder you're filling now. Receipts you file on the Receipts page (Scan Man's included) then go into it, named by date and what they were for, and the next two months' folder is made for you, named like yours. Open this two months' folder (Accountant page) and Open the accountant's two-month folder (Receipts page) open it. Nothing already in your folders is moved, renamed or deleted.",
+  "version": "5.49",
+  "notes": "New: Tenancy Services' rent figures are easy to switch on from the Market rent page. Under the table, click Add Tenancy Services' figures: it shows an example of what you get (a grey MBIE figure beside your own listings in each box) and the steps to get MBIE's free key, with links. Paste the key and click Save and get figures. After that the figures update by themselves every week. If MBIE hasn't approved the key yet, the page says so and Audit Engine tries again by itself. Market rent works as before without a key. In Training mode, type PRACTICE-KEY to try it.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
