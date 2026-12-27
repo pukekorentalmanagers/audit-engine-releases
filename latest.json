@@ -1,6 +1,6 @@
 {
- "version": "6.04",
- "notes": "Training mode: practise an invoice that comes by email. On Invoices received (or Receipts) click Send me a practice invoice email…: a practice email opens in Outlook (or Mail on a Mac), with a supplier's invoice for a practice work order, or the office's own phone and internet bill. Save the attachment into your Downloads folder as usual: within a few seconds Audit Engine brings it into the practice inbox. File it, and a folder tree shows the path it took, from the email to the job's folder or the accountant's folder. Nothing is sent over the internet, and Audit Engine only ever takes its own marked practice files from Downloads, only in Training mode. Help: Training > Practise an invoice that comes by email.",
+ "version": "6.05",
+ "notes": "Speak your inspection notes on the phone (off until you turn it on). In Settings > Portfolio & reports > Inspections on your phone, tick Speak notes on the phone: a 🎤 then shows in the corner of every notes box in a phone inspection. Tap it, talk, check the words and tap Add to the note; nothing goes in until you do. Say \"work order\" and it offers to tap WO for that item too. If your iPhone won't let the app listen, it shows you how to use the keyboard's own 🎤 instead. Your voice is turned into words by the phone's own speech service (Apple on an iPhone); Audit Engine never keeps the sound.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
