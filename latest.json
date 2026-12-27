@@ -1,9 +1,9 @@
 {
-  "version": "5.96",
-  "notes": "Tutorials you can do any time, and the same lessons as a guide on your real work. On Help > Tutorials, Practise it takes you into Training mode for just that lesson; when you finish or stop, Back to my real work takes you straight back to the page you were on (the orange training bar has that button too). Guide me on real work shows the same yellow box and moving mouse while you do the job for real: you choose your own property and supplier, and before anything is really sent or saved (Open in Outlook, Yes, I sent it) it stops with a red For real box and you make that click yourself. Stop leaves at any time. First lesson: Make a work order.",
-  "exe": "Audit Engine.exe",
-  "mac": "Audit Engine Mac",
-  "revoked": [],
-  "coming": [],
-  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
+ "version": "5.97",
+ "notes": "Only on your own copy: notes on lesson steps. While you play a lesson (training or a guide on real work), the bottom of each step's card has Note… and Note with a picture. Write what you'd change; it is kept with your testing marks and shows under Lesson notes on the Testing tab. When a step is changed because of your note, its card says Fixed: check again, with Works now. Other users never see this.",
+ "exe": "Audit Engine.exe",
+ "mac": "Audit Engine Mac",
+ "revoked": [],
+ "coming": [],
+ "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
 }
