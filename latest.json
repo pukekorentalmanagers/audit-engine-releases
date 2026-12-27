@@ -1,6 +1,6 @@
 {
-  "version": "5.57",
-  "notes": "Back home in one click. Click the logo in the top left corner to go back to your property list (Your portfolio) from any page, the same as Properties > All properties. The pūkeko does one of its moves as you click.",
+  "version": "5.58",
+  "notes": "Audit Engine now opens showing only the parts that are ready to use, so it's simpler to find your way around. Nothing you've entered is changed or lost.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
