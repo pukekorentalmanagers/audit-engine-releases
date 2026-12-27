@@ -1,6 +1,6 @@
 {
-  "version": "5.49",
-  "notes": "New: Tenancy Services' rent figures are easy to switch on from the Market rent page. Under the table, click Add Tenancy Services' figures: it shows an example of what you get (a grey MBIE figure beside your own listings in each box) and the steps to get MBIE's free key, with links. Paste the key and click Save and get figures. After that the figures update by themselves every week. If MBIE hasn't approved the key yet, the page says so and Audit Engine tries again by itself. Market rent works as before without a key. In Training mode, type PRACTICE-KEY to try it.",
+  "version": "5.50",
+  "notes": "New: a list of everything in the accountant's two-month folder. Open Money > Two-month documents (or click See what's in it on the Accountant page). It shows each document's date, what it was for and the amount (where Audit Engine knows it), with an Open button and a total at the bottom that says how many have no amount. Type a store in the search box to check a receipt was scanned; if it isn't there, click Look in every two months to search the archived folders too. Use Older and Newer to step back through past two months, and Print to print the list. It only reads your folders and never changes them.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
