@@ -1,6 +1,6 @@
 {
-  "version": "5.53",
-  "notes": "Clearer menus. The headings inside the menus now stand out as coloured bands in your office's colours, with the lines under them set in, and the numbers beside menu lines all line up in one column.",
+  "version": "5.54",
+  "notes": "PDFs you're working on are left alone. Make scans searchable never touches a PDF that's open in any program, Edge and Chrome tabs included, and the automatic option only does scans nobody has saved for a full day. The tick box is in plain words now, with the detail behind More.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
