@@ -1,6 +1,6 @@
 {
- "version": "6.00",
- "notes": "A smoother start for new users. The last step of the set-up now asks one question: learn Audit Engine in Training Mode first (recommended, about 20 minutes on made-up properties) or skip training and start on your real properties. For the first two weeks, Today starts with one Welcome card instead of several messages at once: add the desktop shortcuts, carry on with training (it shows how many practice jobs are done), and look around your properties. The help notebook note and the shortcuts window wait while it shows, and the backup reminder waits for the first week. People already using Audit Engine see no change.",
+ "version": "6.01",
+ "notes": "Follow-ups from your phone now go straight to your computer. On a phone connected to Audit Engine (Settings > Phone link), tap Send to Audit Engine in Follow-ups and it arrives by itself: no Save to Files. The phone shows Audit Engine has it ✓ once it's in, and you can pull the list down to refresh. A phone that isn't connected still saves to OneDrive as before. Follow-ups also work in Training Mode now: anything written while the phone is in training is practice and only goes into the practice follow-ups, and real ones already on the phone are kept safe until training ends.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
