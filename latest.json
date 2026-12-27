@@ -1,6 +1,6 @@
 {
-  "version": "5.91",
-  "notes": "New, on your own copy only: your testing checklist. Help > Developers page > Testing has your own checks of the first release, one part per module. Click Start testing: a small panel at the bottom right shows one step at a time on any page, the client view too. Click Works, Problem… (say what went wrong and add a picture of the screen) or Skip. It remembers where you're up to, and a problem that a later version fixes comes back as \"Fixed: check again\". Ctrl+Alt+T puts the panel away or brings it back.",
+  "version": "5.92",
+  "notes": "New for testers: Help > Get an issue fixed…. Something not working, missing or confusing? It checks for an update first (it may be fixed already), then you describe the issue clearly and add a screenshot with names hidden, and press Send. It is locked so only the people who make Audit Engine can read it. Help > My issues shows each issue, the answers that come back, and your testing checklist. On your own copy: Help > Issue inbox, where every issue comes in with its pictures. OK to fix is your go-ahead; you can also answer, ask for more detail, say which version fixes it, or close it. Click Switch the inbox on once (your phone needs to be connected).",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
