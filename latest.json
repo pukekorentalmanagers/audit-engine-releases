@@ -1,6 +1,6 @@
 {
-  "version": "5.77",
-  "notes": "Follow-ups have a new Later button in place of +7 days. Click it to choose In 7 days, At the next inspection, or Pick a date. At the next inspection takes the job off Today and puts it on your phone's Before you leave list for that visit, and it moves if the inspection moves. Tick it on the phone and it's done here too; if it isn't ticked, it comes back to Today after the inspection. Moving a job never changes a compliance result.",
+  "version": "5.78",
+  "notes": "Make scans searchable: PDFs of photos, or with only blank pages, are no longer reported as \"couldn't be done\". They go under Nothing to add, are left exactly as they are, and aren't offered again unless they change. A blank last page on a typed invoice or email no longer counts as a scan. Some scanners' PDFs whose last page Audit Engine couldn't see before are now done properly, every page. Any file that can't be done has its reason written in Audit Engine's log.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
