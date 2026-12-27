@@ -1,6 +1,6 @@
 {
-  "version": "5.51",
-  "notes": "New in the client view: a tidier top bar in three parts. On the left is your work: Today, Properties and People (Today's page is the front page now, so there's no Home). In the middle, one Modules menu lists each module with its tools under its name. On the right are + New, Settings and Help. The toolbar starts empty: click the pin beside a tool in the menus (or drag it up) to keep up to four there. The filing cabinet and checklists still pop up by themselves when something is waiting. The Find box looks in your own records, and when you type a question like \"how do I send a work order?\" it offers Ask the guide, which copies your question and opens the help notebook. It warns you first if your question has a name or address in it. Help > How do I…? does the same. Your full view hasn't changed.",
+  "version": "5.52",
+  "notes": "Ask how to do something and get an answer. Type a question in the search box at the top, like \"how do I process an invoice?\", and press Enter. The How do I…? window gives you two helpers side by side: Quick answer shows the steps from the Audit Engine guide straight away (and asks which one you mean when a question fits more than one job), and Ask Google's helper copies your question and opens the help notebook, ready to paste. Use whichever you find more useful. Names and addresses still find your own records as before.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
