@@ -1,6 +1,6 @@
 {
-  "version": "5.84",
-  "notes": "Listing snip: click the yellow Listing snip icon when Trade Me isn't open, and Audit Engine opens Trade Me first, then freezes the screen as soon as Trade Me shows, ready for you to snip. If Trade Me is already open (even minimised), the snip starts straight away over it. To look around or open a listing first, press Esc, then the shortcut key (Ctrl + ~). The shortcut key still snips whatever is on screen, so other websites work as before. You can turn this off on the Listing snip page under Settings.",
+  "version": "5.85",
+  "notes": "Two phones in one office, without clashes. Each person can have the app on their own phone. Each phone connected in Settings > Phone link now gives work orders its own numbers: the first phone keeps WO-P0001 and on, the next gets a letter from its name (for example WO-PH0001), so two phones never send a supplier the same number. If two people inspect the same property on the same day, each inspection's photos are now kept in their own folder. The Phone link page shows each phone's work order numbers under its name.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
