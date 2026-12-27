@@ -1,6 +1,6 @@
 {
-  "version": "5.74",
-  "notes": "Right-click an empty space on the toolbar for its own menu: Unpin icons, Pin an icon… and Show or hide icon labels. Unpin icons makes the icons wobble with a red ✕ on each corner: click a ✕ to take that button off the toolbar (it stays off; nothing is deleted, the tool is still in the menus). Click any empty space or press Esc to finish. Pin an icon… lists every tool that can go on the toolbar, with Pin or Unpin beside each. Undo always stays.",
+  "version": "5.75",
+  "notes": "After each Listing snip, a filing cabinet takes the listing in, the drawer shuts and it says Success with what was filed and a little ding, right on the frozen screen (so you see it over Trade Me too). Taking a snip opens the Listing snip page: a running list of your snips, newest first, marked New, Updated or Needs a check, with the filing cabinet in its corner. Right-click the cabinet to silence the ding, and again to turn it back on. Snip a listing you already have and the new picture replaces the old one: it says Updated with a double ding, and the old picture is kept in the _Duplicates folder, never deleted. If it isn't sure, the checking window opens as before. The pūkeko's chick now also runs right, under its parachute, in the client view and on wide screens.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
