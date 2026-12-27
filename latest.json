@@ -1,6 +1,6 @@
 {
-  "version": "5.86",
-  "notes": "Fill in from the agreement works on scans you've made searchable. Once Make scans searchable had added the words, Fill in from the agreement read them one word per line, so most details didn't fill in. Now a searchable scan is read by where each word sits, the same as the original scan, and it works on a Mac too. It also finds details written on dotted lines (\"Rent per week $....295.00\") or in a sentence (\"the tenancy shall commence on Saturday 29th August 2015\"). Handwriting is still never guessed.",
+  "version": "5.87",
+  "notes": "New: Help > Tutorials. A lesson shows you a job on the real screen, click by click: a moving mouse and a yellow box show where to click next, and you do the clicking. At a box to type in, the mouse types an example, which fades away, then it's your turn. Lessons run in Training mode on the practice properties, so nothing real changes. The first lesson is Make a work order (about 3 minutes). Show me again, Back and Stop are on the lesson's card, and a click in the wrong place gets a gentle nudge.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
