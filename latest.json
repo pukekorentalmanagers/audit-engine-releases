@@ -1,6 +1,6 @@
 {
-  "version": "5.85",
-  "notes": "Two phones in one office, without clashes. Each person can have the app on their own phone. Each phone connected in Settings > Phone link now gives work orders its own numbers: the first phone keeps WO-P0001 and on, the next gets a letter from its name (for example WO-PH0001), so two phones never send a supplier the same number. If two people inspect the same property on the same day, each inspection's photos are now kept in their own folder. The Phone link page shows each phone's work order numbers under its name.",
+  "version": "5.86",
+  "notes": "Fill in from the agreement works on scans you've made searchable. Once Make scans searchable had added the words, Fill in from the agreement read them one word per line, so most details didn't fill in. Now a searchable scan is read by where each word sits, the same as the original scan, and it works on a Mac too. It also finds details written on dotted lines (\"Rent per week $....295.00\") or in a sentence (\"the tenancy shall commence on Saturday 29th August 2015\"). Handwriting is still never guessed.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
