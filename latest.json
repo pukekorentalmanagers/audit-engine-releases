@@ -1,6 +1,6 @@
 {
-  "version": "5.89",
-  "notes": "New: the full view is organised like the client view. Along the top: Today, Properties and People, then Modules, then + New, Settings and Help. Modules lists every module (Market rent, Inspections, Compliance, Work orders, Tenancies, Letting, Business books and Trust accounting), each with its tools under its name, in columns so it fits the screen. At a glance on Today has a box per module, and Settings has the client view's tabs with every setting still there (Folder structure and Palace imports are under Your office > Advanced). Nothing has been taken away, and the two views now always match. Your toolbar is unchanged. Prefer the old menus? Help > Show the old menus (Show the tidy menus switches back).",
+  "version": "5.90",
+  "notes": "New, on your own copy only: when the client view is on, a thin purple PRE-RELEASE CLIENT VIEW bar runs along the bottom of the top bar. It reminds you this is your copy and names any part you have ticked that your users don't have yet (Only you see: …), or says Same as your users see. It also lists what your users have. Change… opens What the client view shows…. Your testers never see the bar.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
