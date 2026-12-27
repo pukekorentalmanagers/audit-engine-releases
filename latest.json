@@ -1,6 +1,6 @@
 {
-  "version": "5.63",
-  "notes": "Phone inspections are never lost or forgotten. If an inspection is overdue, or was booked for a day that has passed and no report has come in, Audit Engine now says: if you've done it, open the Audit Engine app on your phone and leave it open until it says ✓ Audit Engine has it (only when a phone is connected), with when your phone was last in touch. On the phone, typed comments are saved as you type, so a flat battery or the app closing loses nothing, and an orange box at the top says when an inspection is still waiting to go.",
+  "version": "5.64",
+  "notes": "Your connected phone now gets the property list by itself. Whenever something changes on the computer, the newest list goes to the phone through the phone link, locked so only that phone can open it. On a connected phone there's no more Update properties button, no 12-hour warning, no red mark on Home and no file to choose when you start an inspection: Home just says, for example, \"15 properties, up to date at 7:47 pm\". If the phone can't reach it, or the computer hasn't been on for a day, it says so plainly, with Try again and the OneDrive way underneath. Also: pull the page down to refresh on the phone's Home, Inspections and Work orders lists, and the \"Audit Engine has it\" tick now shows by itself on every screen. A phone that isn't connected works as before. On the computer, Settings > Phone link shows when each phone last got the list.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
