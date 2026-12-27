@@ -1,6 +1,6 @@
 {
-  "version": "5.45",
-  "notes": "Behind-the-scenes tidy-up, nothing looks or works differently: your business bank account, accountant's folder, GST period and year end no longer depend on the trust accounting part, getting ready for the first release. All your saved settings are kept.",
+  "version": "5.46",
+  "notes": "New: the phone link. Settings > Phone link > Connect a phone…, then scan the code with the phone app. Finished inspections then come straight to this computer, with no Save to Files and no OneDrive. Everything is locked on the phone before it leaves and only this computer can open it. Update the phone app too (open it with signal). Follow-ups, work orders and Scan Man still go through OneDrive for now.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
