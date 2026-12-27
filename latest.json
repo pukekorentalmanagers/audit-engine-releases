@@ -1,6 +1,6 @@
 {
-  "version": "5.54",
-  "notes": "PDFs you're working on are left alone. Make scans searchable never touches a PDF that's open in any program, Edge and Chrome tabs included, and the automatic option only does scans nobody has saved for a full day. The tick box is in plain words now, with the detail behind More.",
+  "version": "5.56",
+  "notes": "In the client view, the dots on a property's Folders page, and the colours on the property cards and rolodex, now come only from the checks that are in this release, so nothing shows red for a check that's switched off.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
