@@ -1,6 +1,6 @@
 {
-  "version": "5.87",
-  "notes": "New: Help > Tutorials. A lesson shows you a job on the real screen, click by click: a moving mouse and a yellow box show where to click next, and you do the clicking. At a box to type in, the mouse types an example, which fades away, then it's your turn. Lessons run in Training mode on the practice properties, so nothing real changes. The first lesson is Make a work order (about 3 minutes). Show me again, Back and Stop are on the lesson's card, and a click in the wrong place gets a gentle nudge.",
+  "version": "5.88",
+  "notes": "New: Macs now read scans and pictures with the Mac's own built-in text reader, the same one Live Text uses. Receipts, Listing snip pictures, scanned tenancy agreements and Make scans searchable all work on a Mac now, and nothing leaves the computer. In tests it read handwriting far better than Windows does. Handwriting is still never filled in for you: it shows as a picture of the page to type from. Not yet tried on an older Intel Mac. If the reader can't start there, Settings says so and you type the details in.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
