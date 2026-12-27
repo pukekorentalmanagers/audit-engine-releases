@@ -1,6 +1,6 @@
 {
-  "version": "5.56",
-  "notes": "In the client view, the dots on a property's Folders page, and the colours on the property cards and rolodex, now come only from the checks that are in this release, so nothing shows red for a check that's switched off.",
+  "version": "5.57",
+  "notes": "Back home in one click. Click the logo in the top left corner to go back to your property list (Your portfolio) from any page, the same as Properties > All properties. The pūkeko does one of its moves as you click.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
