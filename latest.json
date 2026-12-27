@@ -1,6 +1,6 @@
 {
-  "version": "5.61",
-  "notes": "Settings in the client view: nine tabs in place of fifteen (Your office, This computer, Emails, Checks and reports, Help and about, and one for each module: Market rent, Inspections, Work orders, Business books). Each tab shows the basics first, with the rest under Advanced at the bottom. Same settings as before, just fewer places to look. Phone link is in the client view too (Settings > This computer > Your phone).",
+  "version": "5.62",
+  "notes": "Scans made searchable are now checked: straight after each file is done, Audit Engine checks it opens, has the same number of pages, and every page looks the same as the original. If anything is wrong, the original goes back and you're told. Before the first file you choose once: keep the originals for 90 days, then a reminder (suggested), or don't keep them. After 90 days Today > Do next lists the old originals; each file is checked again before its original goes to the Recycle Bin. Nothing is deleted by itself, and a file someone has changed since keeps its original.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
