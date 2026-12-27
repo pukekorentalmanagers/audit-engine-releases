@@ -1,6 +1,6 @@
 {
-  "version": "5.59",
-  "notes": "New in Training mode: \"Try these first\" at the top of Today. Five short practice jobs, about 20 minutes, that follow one repair from an inspection to the monthly report. Each one ticks itself off when it's done. Hide it any time, and bring it back from the orange training bar.",
+  "version": "5.61",
+  "notes": "Settings in the client view: nine tabs in place of fifteen (Your office, This computer, Emails, Checks and reports, Help and about, and one for each module: Market rent, Inspections, Work orders, Business books). Each tab shows the basics first, with the rest under Advanced at the bottom. Same settings as before, just fewer places to look. Phone link is in the client view too (Settings > This computer > Your phone).",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
