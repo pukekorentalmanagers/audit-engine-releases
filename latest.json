@@ -1,6 +1,6 @@
 {
-  "version": "5.50",
-  "notes": "New: a list of everything in the accountant's two-month folder. Open Money > Two-month documents (or click See what's in it on the Accountant page). It shows each document's date, what it was for and the amount (where Audit Engine knows it), with an Open button and a total at the bottom that says how many have no amount. Type a store in the search box to check a receipt was scanned; if it isn't there, click Look in every two months to search the archived folders too. Use Older and Newer to step back through past two months, and Print to print the list. It only reads your folders and never changes them.",
+  "version": "5.51",
+  "notes": "New in the client view: a tidier top bar in three parts. On the left is your work: Today, Properties and People (Today's page is the front page now, so there's no Home). In the middle, one Modules menu lists each module with its tools under its name. On the right are + New, Settings and Help. The toolbar starts empty: click the pin beside a tool in the menus (or drag it up) to keep up to four there. The filing cabinet and checklists still pop up by themselves when something is waiting. The Find box looks in your own records, and when you type a question like \"how do I send a work order?\" it offers Ask the guide, which copies your question and opens the help notebook. It warns you first if your question has a name or address in it. Help > How do I…? does the same. Your full view hasn't changed.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
