@@ -1,6 +1,6 @@
 {
- "version": "6.06",
- "notes": "Each module you pin to the toolbar now has its own picture: Business books is two ring binders, one leaning on the other; Market rent is the house with the $; Work orders is the hard hat (and so on for the others). Before, they all showed the same picture. The names under the toolbar icons no longer run into each other. The Work orders job-sheet icon is now named WO follow-up, so it isn't mixed up with the pinned Work orders module.",
+ "version": "6.07",
+ "notes": "Help is now short and to the point. Every How? button on a checklist shows only how to do that one step, in a few clicks, instead of a whole help page. The rent How? follows your office's own Palace steps, from receipting the rent to reconciling with the bank. One plain explanation of Audit Engine alongside Palace: if your office uses Palace, Palace is still the official record, and you copy finished work into it (any How? that mentions Palace has a Why Palace? link). The Diary, Today, Market rent, Inspections, Work orders and Business books help have all been rewritten to say only what you need. Mark a problem: paste a picture (Ctrl+V or 📋 Paste a picture), see it and take it off with ✕. Pictures on your testing checklist now show.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
