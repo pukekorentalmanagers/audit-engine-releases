@@ -1,6 +1,6 @@
 {
-  "version": "5.69",
-  "notes": "Bond details are kept in one place: the bond records (Bonds… on a property's Tenancy section). Every letter, report and check now takes the bond amount and bond number from there, so a bond number you add shows everywhere at once. The first time it runs on your main computer it makes a backup first, then lists any property where the two places said a different bond on Housekeeping as Worth a second look, with a link straight to that bond. A bond number changed on the property page still goes into the bond record. To go back to the old way: Settings > This computer > Two computers > Bond details.",
+  "version": "5.70",
+  "notes": "+ New (top right in the client view) has more to start: Email… (an owner, tenants or a supplier, then your ready-written email, sent only when you press Send in Outlook), Appointment or reminder…, Book an inspection…, Work order…, Create an invoice… (it was called Invoice out…), Report… (choose the kind of report, then the property, every property or an owner) and Find a document…. A toolbar icon you take off now stays off, even when something is waiting; its number still shows on its menu line. The 📌 says the button's name when it's different (Today's checklist is the Checklists button). Properties > Filing cabinet… opens the cabinet's drawers and shows what's waiting in them, and the cabinet now grows in front of its label.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
