@@ -1,6 +1,6 @@
 {
-  "version": "5.93",
-  "notes": "Fix: your real phones keep working while this computer is in Training mode. Before, an inspection or scan sent from a real phone waited in the phone link until training was switched off. Now it comes in straight away and waits safely in your real Phone App folder (never the practice one), and it's on the Inspections page or Receipts as soon as you leave Training mode. The practice Phone link page says how many have come in.",
+  "version": "5.94",
+  "notes": "Training mode now takes your phone with it. When this computer goes into Training mode, every phone connected to it shows an orange TRAINING bar the next time its app is opened, and receipts scanned in Scan Man then go only into the practice folders, never your real ones (even if they arrive after you've left Training mode). A phone that should keep doing real work can be left out: untick it on Settings > Phone link. Inspections and work orders on the phone are still real for now. New in Training mode: when you file a practice receipt that came from a phone, a folder tree shows the path it took, step by step, from the phone to the accountant's folder. Click a folder to look inside: the file is there, or it says it was taken from there, and any copies show too. The practice phone's receipt does the same journey, so you can try it without a real phone.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
