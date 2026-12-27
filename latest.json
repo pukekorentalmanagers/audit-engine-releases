@@ -1,6 +1,6 @@
 {
-  "version": "5.52",
-  "notes": "Ask how to do something and get an answer. Type a question in the search box at the top, like \"how do I process an invoice?\", and press Enter. The How do I…? window gives you two helpers side by side: Quick answer shows the steps from the Audit Engine guide straight away (and asks which one you mean when a question fits more than one job), and Ask Google's helper copies your question and opens the help notebook, ready to paste. Use whichever you find more useful. Names and addresses still find your own records as before.",
+  "version": "5.53",
+  "notes": "Clearer menus. The headings inside the menus now stand out as coloured bands in your office's colours, with the lines under them set in, and the numbers beside menu lines all line up in one column.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
