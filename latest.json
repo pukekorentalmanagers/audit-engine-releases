@@ -1,6 +1,6 @@
 {
-  "version": "5.94",
-  "notes": "Training mode now takes your phone with it. When this computer goes into Training mode, every phone connected to it shows an orange TRAINING bar the next time its app is opened, and receipts scanned in Scan Man then go only into the practice folders, never your real ones (even if they arrive after you've left Training mode). A phone that should keep doing real work can be left out: untick it on Settings > Phone link. Inspections and work orders on the phone are still real for now. New in Training mode: when you file a practice receipt that came from a phone, a folder tree shows the path it took, step by step, from the phone to the accountant's folder. Click a folder to look inside: the file is there, or it says it was taken from there, and any copies show too. The practice phone's receipt does the same journey, so you can try it without a real phone.",
+  "version": "5.95",
+  "notes": "Smoother first steps for new people you invite. The email that goes with a key now matches the step-by-step set-up, and explains the browser's \"isn't commonly downloaded\" warning (keep the file). Until a key is entered, the key page shows only Help instead of menus that led nowhere. In set-up, the listings step no longer says \"all\" when some couldn't be read. In the client view, the compliance score beside the logo is hidden, as compliance isn't part of that view yet.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
