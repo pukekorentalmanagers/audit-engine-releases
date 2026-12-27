@@ -1,6 +1,6 @@
 {
-  "version": "5.68",
-  "notes": "The phone camera now fills the screen, upright or sideways. Sideways, the buttons sit at the right-hand edge where your thumb is. Zoom by pinching the picture or tapping 0.5×, 1×, 2× or 5× (only the steps your phone can do are shown; 0.5× is the wide lens for a whole room). An iPhone camera button opens the phone's own camera in one tap. Photos you've taken are kept when you turn the phone. Inspections, Follow-ups and Work orders all use this camera. Open the phone app once with signal to get it.",
+  "version": "5.69",
+  "notes": "Bond details are kept in one place: the bond records (Bonds… on a property's Tenancy section). Every letter, report and check now takes the bond amount and bond number from there, so a bond number you add shows everywhere at once. The first time it runs on your main computer it makes a backup first, then lists any property where the two places said a different bond on Housekeeping as Worth a second look, with a link straight to that bond. A bond number changed on the property page still goes into the bond record. To go back to the old way: Settings > This computer > Two computers > Bond details.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
