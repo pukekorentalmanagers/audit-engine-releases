@@ -1,6 +1,6 @@
 {
-  "version": "5.70",
-  "notes": "+ New (top right in the client view) has more to start: Email… (an owner, tenants or a supplier, then your ready-written email, sent only when you press Send in Outlook), Appointment or reminder…, Book an inspection…, Work order…, Create an invoice… (it was called Invoice out…), Report… (choose the kind of report, then the property, every property or an owner) and Find a document…. A toolbar icon you take off now stays off, even when something is waiting; its number still shows on its menu line. The 📌 says the button's name when it's different (Today's checklist is the Checklists button). Properties > Filing cabinet… opens the cabinet's drawers and shows what's waiting in them, and the cabinet now grows in front of its label.",
+  "version": "5.71",
+  "notes": "Find a document, step by step. Choose the kind of document (tenancy agreements, inspection reports, Healthy Homes, meth tests, insurance, bonds, invoices, quotes, receipts, owner statements, notices, emails, photos), then the property, then the document: newest first, with Open and Show in folder. Type a kind in the Find box at the top (for example invoice) and click the 📄 Find a document line, or use + New > Find a document…, or right-click the filing cabinet. It only finds and opens files: nothing is moved or changed.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
