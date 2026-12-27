@@ -1,9 +1,9 @@
 {
- "version": "5.70",
- "notes": "+ New (top right in the client view) has more to start: Email\u2026 (an owner, tenants or a supplier, then your ready-written email, sent only when you press Send in Outlook), Appointment or reminder\u2026, Book an inspection\u2026, Work order\u2026, Create an invoice\u2026 (it was called Invoice out\u2026), Report\u2026 (choose the kind of report, then the property, every property or an owner) and Find a document\u2026. A toolbar icon you take off now stays off, even when something is waiting; its number still shows on its menu line. The \ud83d\udccc says the button's name when it's different (Today's checklist is the Checklists button). Properties > Filing cabinet\u2026 opens the cabinet's drawers and shows what's waiting in them, and the cabinet now grows in front of its label.",
- "exe": "Audit Engine.exe",
- "mac": "Audit Engine Mac",
- "revoked": [],
- "coming": [],
- "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
+  "version": "5.70",
+  "notes": "+ New (top right in the client view) has more to start: Email… (an owner, tenants or a supplier, then your ready-written email, sent only when you press Send in Outlook), Appointment or reminder…, Book an inspection…, Work order…, Create an invoice… (it was called Invoice out…), Report… (choose the kind of report, then the property, every property or an owner) and Find a document…. A toolbar icon you take off now stays off, even when something is waiting; its number still shows on its menu line. The 📌 says the button's name when it's different (Today's checklist is the Checklists button). Properties > Filing cabinet… opens the cabinet's drawers and shows what's waiting in them, and the cabinet now grows in front of its label.",
+  "exe": "Audit Engine.exe",
+  "mac": "Audit Engine Mac",
+  "revoked": [],
+  "coming": [],
+  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
 }
