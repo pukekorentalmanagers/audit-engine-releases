@@ -1,6 +1,6 @@
 {
-  "version": "5.64",
-  "notes": "Your connected phone now gets the property list by itself. Whenever something changes on the computer, the newest list goes to the phone through the phone link, locked so only that phone can open it. On a connected phone there's no more Update properties button, no 12-hour warning, no red mark on Home and no file to choose when you start an inspection: Home just says, for example, \"15 properties, up to date at 7:47 pm\". If the phone can't reach it, or the computer hasn't been on for a day, it says so plainly, with Try again and the OneDrive way underneath. Also: pull the page down to refresh on the phone's Home, Inspections and Work orders lists, and the \"Audit Engine has it\" tick now shows by itself on every screen. A phone that isn't connected works as before. On the computer, Settings > Phone link shows when each phone last got the list.",
+  "version": "5.65",
+  "notes": "Tidier client view. Housekeeping, Unfinished, the Diary, Follow-ups, the checklists, a property's Tenancy section (and its More list) and the Tenants page now show only what belongs to the parts you have, so no link leads to a page you haven't got, and every number counts only what's shown. Anything urgent or with a legal deadline still shows in the line under Do next. Nothing in your records changes. The help now explains the top bar, pins, Modules and the Settings tabs as you see them.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
