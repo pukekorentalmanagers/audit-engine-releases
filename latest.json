@@ -1,6 +1,6 @@
 {
-  "version": "5.41",
-  "notes": "Client view (only on the owner's own copy) now matches the first release: work orders, suppliers and their invoices, business receipts and your own invoices are in it. Nothing changes on anyone else's screens.",
+  "version": "5.42",
+  "notes": "Invoices in and out are now side by side in the Money menu. Invoices out (was Our invoices) and Repeating invoices out (was Regular invoices) are the ones we send for others to pay us. Invoices received (was Invoices and receipts, in Maintenance) and Regular bills are what suppliers send us.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
