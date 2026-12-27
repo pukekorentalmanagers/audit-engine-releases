@@ -1,6 +1,6 @@
 {
-  "version": "5.79",
-  "notes": "Housekeeping no longer gives you everything at once. Each day it gives you a small batch (5 to start), the most important first. Anything turning a property red is always in it. When the batch is done, the broom shows a green tick and it says \"That's enough for today\" with how many batches are left. Do another batch is there if you want more, and missed days don't pile up. Items are in four levels: Needed now, Important, Tidy up, and When you have time. Small things like the new \"Add the rent day\" wait in the last level. Change the size with \"A day's batch\" on the Housekeeping page.",
+  "version": "5.80",
+  "notes": "\"Paid up to\" now only shows for tenants you took over from another manager. For your own tenants, the Dates and rent line and window only ask for the rent day. Any paid-up-to date already saved is kept.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
