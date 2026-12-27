@@ -1,6 +1,6 @@
 {
-  "version": "5.58",
-  "notes": "Audit Engine now opens showing only the parts that are ready to use, so it's simpler to find your way around. Nothing you've entered is changed or lost.",
+  "version": "5.59",
+  "notes": "New in Training mode: \"Try these first\" at the top of Today. Five short practice jobs, about 20 minutes, that follow one repair from an inspection to the monthly report. Each one ticks itself off when it's done. Hide it any time, and bring it back from the orange training bar.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
