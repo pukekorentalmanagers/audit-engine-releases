@@ -1,6 +1,6 @@
 {
-  "version": "5.80",
-  "notes": "\"Paid up to\" now only shows for tenants you took over from another manager. For your own tenants, the Dates and rent line and window only ask for the rent day. Any paid-up-to date already saved is kept.",
+  "version": "5.81",
+  "notes": "A manageable day: urgent work always shows first, however much there is, and the everyday lists give a small batch a day (3 blue checks on Do next, 3 jobs on Unfinished, Housekeeping its own batch). On a busy day (4 or more urgent jobs) they give about half; on a day with urgent safety, compliance or legal work, just one easy job; with 10 or more urgent jobs, none. The top of Do next says what kind of day it is. When a batch is done it says That's enough for today; Do another batch adds more whenever you want, and Show the ones for other days on Unfinished shows what's waiting. Missed days don't pile up.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
