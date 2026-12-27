@@ -1,6 +1,6 @@
 {
-  "version": "5.90",
-  "notes": "New, on your own copy only: when the client view is on, a thin purple PRE-RELEASE CLIENT VIEW bar runs along the bottom of the top bar. It reminds you this is your copy and names any part you have ticked that your users don't have yet (Only you see: …), or says Same as your users see. It also lists what your users have. Change… opens What the client view shows…. Your testers never see the bar.",
+  "version": "5.91",
+  "notes": "New, on your own copy only: your testing checklist. Help > Developers page > Testing has your own checks of the first release, one part per module. Click Start testing: a small panel at the bottom right shows one step at a time on any page, the client view too. Click Works, Problem… (say what went wrong and add a picture of the screen) or Skip. It remembers where you're up to, and a problem that a later version fixes comes back as \"Fixed: check again\". Ctrl+Alt+T puts the panel away or brings it back.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
