@@ -1,6 +1,6 @@
 {
-  "version": "5.44",
-  "notes": "Behind-the-scenes tidy-up, nothing looks or works differently: suppliers' invoices, invoices to pay, business receipts and the Accountant page now belong with Work orders and the business books, getting ready for the first release.",
+  "version": "5.45",
+  "notes": "Behind-the-scenes tidy-up, nothing looks or works differently: your business bank account, accountant's folder, GST period and year end no longer depend on the trust accounting part, getting ready for the first release. All your saved settings are kept.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
