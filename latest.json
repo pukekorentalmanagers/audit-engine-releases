@@ -1,6 +1,6 @@
 {
-  "version": "5.72",
-  "notes": "The pūkeko's chick has a new trick. Now and then the egg floats down to the menu bar on a little parachute, hatches, and the chick runs off to the right, hopping over the menu words and fluttering over the bigger icons (sometimes after a try or two). It's just for fun and never gets in the way of a click. Press Ctrl+Alt+P to see each of the bird's movements in turn.",
+  "version": "5.73",
+  "notes": "You can now ask an owner or tenants for a Google review. First paste your office's Google review link in Settings > Your office > Google reviews. Then click + New > Google review…, choose the person, and a short email with your link opens in Outlook for you to check and send. Audit Engine remembers who was asked and when: one ask, one reminder after a week, then nothing for 12 months, and never again once they've left a review or said no thanks.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
