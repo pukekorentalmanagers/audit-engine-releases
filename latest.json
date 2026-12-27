@@ -1,6 +1,6 @@
 {
- "version": "6.05",
- "notes": "Speak your inspection notes on the phone (off until you turn it on). In Settings > Portfolio & reports > Inspections on your phone, tick Speak notes on the phone: a 🎤 then shows in the corner of every notes box in a phone inspection. Tap it, talk, check the words and tap Add to the note; nothing goes in until you do. Say \"work order\" and it offers to tap WO for that item too. If your iPhone won't let the app listen, it shows you how to use the keyboard's own 🎤 instead. Your voice is turned into words by the phone's own speech service (Apple on an iPhone); Audit Engine never keeps the sound.",
+ "version": "6.06",
+ "notes": "Each module you pin to the toolbar now has its own picture: Business books is two ring binders, one leaning on the other; Market rent is the house with the $; Work orders is the hard hat (and so on for the others). Before, they all showed the same picture. The names under the toolbar icons no longer run into each other. The Work orders job-sheet icon is now named WO follow-up, so it isn't mixed up with the pinned Work orders module.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
