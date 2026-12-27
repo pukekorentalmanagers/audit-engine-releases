@@ -1,6 +1,6 @@
 {
-  "version": "5.47",
-  "notes": "New: Settings > Audit checks in the client view lists only the six checks a new office has: Smoke alarms, Key sets, Checklists in progress, Flagged folders, Scheduled maintenance and Routine inspections. Each property's checks in the client view show the same six. Your full view and your audits still run every check you have switched on. Key sets now says to fill in the Keys box in the property details.",
+  "version": "5.48",
+  "notes": "New: business receipts can go straight into the folder you already keep for your accountant, a new one every two months. On Money > Accountant, click Use the folder we already have… and choose the folder you're filling now. Receipts you file on the Receipts page (Scan Man's included) then go into it, named by date and what they were for, and the next two months' folder is made for you, named like yours. Open this two months' folder (Accountant page) and Open the accountant's two-month folder (Receipts page) open it. Nothing already in your folders is moved, renamed or deleted.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
