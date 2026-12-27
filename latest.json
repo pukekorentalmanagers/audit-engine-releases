@@ -1,6 +1,6 @@
 {
- "version": "5.97",
- "notes": "Only on your own copy: notes on lesson steps. While you play a lesson (training or a guide on real work), the bottom of each step's card has Note… and Note with a picture. Write what you'd change; it is kept with your testing marks and shows under Lesson notes on the Testing tab. When a step is changed because of your note, its card says Fixed: check again, with Works now. Other users never see this.",
+ "version": "5.98",
+ "notes": "Only on your own copy: Help > Try it as a new user. It shows the invitation email a new user gets, explains the download warnings, then opens a pretend new user's computer in its own tab (purple bar) so you can go through the key, the set-up and the first Home page exactly as they would, and a second computer in the same office. It has its own made-up folders and settings; your own copy, folders, key and shortcuts are never touched. Start again clears it for a fresh try. Other users never see this.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
