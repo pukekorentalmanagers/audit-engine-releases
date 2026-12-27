@@ -1,6 +1,6 @@
 {
-  "version": "5.95",
-  "notes": "Smoother first steps for new people you invite. The email that goes with a key now matches the step-by-step set-up, and explains the browser's \"isn't commonly downloaded\" warning (keep the file). Until a key is entered, the key page shows only Help instead of menus that led nowhere. In set-up, the listings step no longer says \"all\" when some couldn't be read. In the client view, the compliance score beside the logo is hidden, as compliance isn't part of that view yet.",
+  "version": "5.96",
+  "notes": "Tutorials you can do any time, and the same lessons as a guide on your real work. On Help > Tutorials, Practise it takes you into Training mode for just that lesson; when you finish or stop, Back to my real work takes you straight back to the page you were on (the orange training bar has that button too). Guide me on real work shows the same yellow box and moving mouse while you do the job for real: you choose your own property and supplier, and before anything is really sent or saved (Open in Outlook, Yes, I sent it) it stops with a red For real box and you make that click yourself. Stop leaves at any time. First lesson: Make a work order.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
