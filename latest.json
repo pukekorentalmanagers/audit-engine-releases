@@ -1,6 +1,6 @@
 {
-  "version": "5.83",
-  "notes": "Daily listing snips are now on Home: under Do next, \"Snip today's new listings\" shows how many listings were filed today, with Open Trade Me and Done for today (also for days with nothing new). Done for today ticks the same step on the Every day checklist, and a tick there shows on Home, so it's never done twice. On a day with urgent safety or legal work the line steps back (Show it anyway brings it back), and it never piles up.",
+  "version": "5.84",
+  "notes": "Listing snip: click the yellow Listing snip icon when Trade Me isn't open, and Audit Engine opens Trade Me first, then freezes the screen as soon as Trade Me shows, ready for you to snip. If Trade Me is already open (even minimised), the snip starts straight away over it. To look around or open a listing first, press Esc, then the shortcut key (Ctrl + ~). The shortcut key still snips whatever is on screen, so other websites work as before. You can turn this off on the Listing snip page under Settings.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
