@@ -1,6 +1,6 @@
 {
-  "version": "5.46",
-  "notes": "New: the phone link. Settings > Phone link > Connect a phone…, then scan the code with the phone app. Finished inspections then come straight to this computer, with no Save to Files and no OneDrive. Everything is locked on the phone before it leaves and only this computer can open it. Update the phone app too (open it with signal). Follow-ups, work orders and Scan Man still go through OneDrive for now.",
+  "version": "5.47",
+  "notes": "New: Settings > Audit checks in the client view lists only the six checks a new office has: Smoke alarms, Key sets, Checklists in progress, Flagged folders, Scheduled maintenance and Routine inspections. Each property's checks in the client view show the same six. Your full view and your audits still run every check you have switched on. Key sets now says to fill in the Keys box in the property details.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
