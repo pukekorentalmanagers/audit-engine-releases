@@ -1,6 +1,6 @@
 {
- "version": "6.02",
- "notes": "Learn an inspection from start to finish, on the computer and your phone. Help > Tutorials > Do an inspection starts on the computer. When it says Now pick up your phone, open the Audit Engine app on the phone: it shows From your computer. Tap I'm here, carry on, and the same yellow box and pointer guide each tap there. Back at the computer, click I'm back, carry on (it also tells you when the inspection has come in), then file the report. Practise it in Training mode, or let it guide you through a real inspection: it stops before Finish & save and before File it, and you make those taps yourself. Stop is on every card on both. No signal? The computer lists the phone's steps, and the phone app's ? page can start its part by itself.",
+ "version": "6.03",
+ "notes": "Setting up another computer in your office is now quick. Sign in to your office's OneDrive on the new computer and open Audit Engine: if your office's key is in OneDrive it offers Use your office's key, then the set-up says Your office already uses Audit Engine. Click Join, check the folders it found, choose who is using this computer, and you're done: your office's properties, settings, checks and emails are all there, nothing is copied or moved, and nothing is asked twice. Works between a Windows PC and a Mac. Also fixed: a brand-new computer could take over as the main computer before its own set-up was finished. Help: Getting started > Join your office from another computer.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
