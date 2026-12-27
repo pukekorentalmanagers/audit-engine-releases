@@ -1,6 +1,6 @@
 {
-  "version": "5.71",
-  "notes": "Find a document, step by step. Choose the kind of document (tenancy agreements, inspection reports, Healthy Homes, meth tests, insurance, bonds, invoices, quotes, receipts, owner statements, notices, emails, photos), then the property, then the document: newest first, with Open and Show in folder. Type a kind in the Find box at the top (for example invoice) and click the 📄 Find a document line, or use + New > Find a document…, or right-click the filing cabinet. It only finds and opens files: nothing is moved or changed.",
+  "version": "5.72",
+  "notes": "The pūkeko's chick has a new trick. Now and then the egg floats down to the menu bar on a little parachute, hatches, and the chick runs off to the right, hopping over the menu words and fluttering over the bigger icons (sometimes after a try or two). It's just for fun and never gets in the way of a click. Press Ctrl+Alt+P to see each of the bird's movements in turn.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
