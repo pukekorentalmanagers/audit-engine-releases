@@ -1,6 +1,6 @@
 {
-  "version": "5.65",
-  "notes": "Tidier client view. Housekeeping, Unfinished, the Diary, Follow-ups, the checklists, a property's Tenancy section (and its More list) and the Tenants page now show only what belongs to the parts you have, so no link leads to a page you haven't got, and every number counts only what's shown. Anything urgent or with a legal deadline still shows in the line under Do next. Nothing in your records changes. The help now explains the top bar, pins, Modules and the Settings tabs as you see them.",
+  "version": "5.66",
+  "notes": "Inspection photos taken with an item's own camera button are now labelled with the item, in the report and in the file name (for example \"Exterior - Letterbox Photo 10\"). Open folder and Open in folder now bring File Explorer to the front instead of leaving it flashing in the taskbar. Listing snip: Audit Engine comes back by itself after each snip you start with Take a snip, and a snip that goes wrong can no longer close Audit Engine.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
