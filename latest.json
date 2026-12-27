@@ -1,6 +1,6 @@
 {
-  "version": "5.73",
-  "notes": "You can now ask an owner or tenants for a Google review. First paste your office's Google review link in Settings > Your office > Google reviews. Then click + New > Google review…, choose the person, and a short email with your link opens in Outlook for you to check and send. Audit Engine remembers who was asked and when: one ask, one reminder after a week, then nothing for 12 months, and never again once they've left a review or said no thanks.",
+  "version": "5.74",
+  "notes": "Right-click an empty space on the toolbar for its own menu: Unpin icons, Pin an icon… and Show or hide icon labels. Unpin icons makes the icons wobble with a red ✕ on each corner: click a ✕ to take that button off the toolbar (it stays off; nothing is deleted, the tool is still in the menus). Click any empty space or press Esc to finish. Pin an icon… lists every tool that can go on the toolbar, with Pin or Unpin beside each. Undo always stays.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
