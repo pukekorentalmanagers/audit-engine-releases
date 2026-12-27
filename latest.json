@@ -1,6 +1,6 @@
 {
- "version": "5.98",
- "notes": "Only on your own copy: Help > Try it as a new user. It shows the invitation email a new user gets, explains the download warnings, then opens a pretend new user's computer in its own tab (purple bar) so you can go through the key, the set-up and the first Home page exactly as they would, and a second computer in the same office. It has its own made-up folders and settings; your own copy, folders, key and shortcuts are never touched. Start again clears it for a fresh try. Other users never see this.",
+ "version": "5.99",
+ "notes": "Practise inspections and work orders on the phone. When the computer is in Training mode, a connected phone now goes into training too: it shows the practice properties, and any inspection or work order started there is practice. Practice work only ever goes into the training folders, and after filing it you can see the path it took as a folder tree. Real inspections already on the phone are kept to one side and still go to your real folders. The Work orders phone app now sends jobs over the phone link as well. Follow-ups, Before you leave and Viewings pause on the phone while it is in training. On Settings > Phone link you can leave a phone out of training.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
