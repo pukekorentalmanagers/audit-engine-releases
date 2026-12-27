@@ -1,6 +1,6 @@
 {
-  "version": "5.39",
-  "notes": "GST number in Settings > Your details: a new heading, GST and business bank account, holds the business's GST number and its own bank account (never the trust account). They're the same ones owner statements and our invoices use, so typing them once fills them in everywhere. Email settings moved out of Region: Open emails in, your sign-off and the follow-up days are now in Settings > Emails > Sending emails. Nothing you saved has changed.",
+  "version": "5.40",
+  "notes": "Client view (only on the owner's own copy): a switch at the top right shows Audit Engine as a new office will see it, with only the parts ready for release. Nothing changes on anyone else's screens.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
