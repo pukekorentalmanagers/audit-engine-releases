@@ -1,6 +1,6 @@
 {
-  "version": "5.76",
-  "notes": "Open Trade Me on the Listing snip page now gives Trade Me its own window and arranges your screens. With two screens, Trade Me opens on your other screen and Audit Engine stays put (it no longer steps aside when you snip). On one screen, Trade Me goes on the left, always wide enough to show whole listings, and Audit Engine sits in a strip on the right so you can watch each snip go in. If the screen is too small for both, Trade Me opens full size. It arranges them once when you press it; move them as you like after. You can change or switch this off under Settings on the Listing snip page.",
+  "version": "5.77",
+  "notes": "Follow-ups have a new Later button in place of +7 days. Click it to choose In 7 days, At the next inspection, or Pick a date. At the next inspection takes the job off Today and puts it on your phone's Before you leave list for that visit, and it moves if the inspection moves. Tick it on the phone and it's done here too; if it isn't ticked, it comes back to Today after the inspection. Moving a job never changes a compliance result.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
