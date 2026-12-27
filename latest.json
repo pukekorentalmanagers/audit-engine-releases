@@ -1,6 +1,6 @@
 {
-  "version": "5.92",
-  "notes": "New for testers: Help > Get an issue fixed…. Something not working, missing or confusing? It checks for an update first (it may be fixed already), then you describe the issue clearly and add a screenshot with names hidden, and press Send. It is locked so only the people who make Audit Engine can read it. Help > My issues shows each issue, the answers that come back, and your testing checklist. On your own copy: Help > Issue inbox, where every issue comes in with its pictures. OK to fix is your go-ahead; you can also answer, ask for more detail, say which version fixes it, or close it. Click Switch the inbox on once (your phone needs to be connected).",
+  "version": "5.93",
+  "notes": "Fix: your real phones keep working while this computer is in Training mode. Before, an inspection or scan sent from a real phone waited in the phone link until training was switched off. Now it comes in straight away and waits safely in your real Phone App folder (never the practice one), and it's on the Inspections page or Receipts as soon as you leave Training mode. The practice Phone link page says how many have come in.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
