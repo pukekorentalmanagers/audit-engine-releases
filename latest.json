@@ -1,6 +1,6 @@
 {
-  "version": "5.43",
-  "notes": "The tenants' names, emails and phones, the lease dates and the rent are now kept in one place: each property's tenancy record. Every letter, email, notice, check and report takes them from there, so they always say the same. The first time it opens, Audit Engine makes a backup of every property's records first. If two places ever said something different, it keeps the tenancy record's, notes the other in the Activity Log and lists it on Housekeeping as worth a second look. To go back to the old way, untick Tenancy details in Settings > This computer > Two computers.",
+  "version": "5.44",
+  "notes": "Behind-the-scenes tidy-up, nothing looks or works differently: suppliers' invoices, invoices to pay, business receipts and the Accountant page now belong with Work orders and the business books, getting ready for the first release.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
