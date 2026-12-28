@@ -1,6 +1,6 @@
 {
- "version": "6.11",
- "notes": "Work orders now warn you when there's no phone number for the tenant. Before the email is made, a window asks for the number: type it and click Save the number and draft the email. It's saved to the tenant's details and goes in the email, so the supplier can ring them to arrange a time. The phone's Send it now gives the same warning during an inspection. Also: the inspection How? answers now show the Palace steps (notice and owner's report from Palace, Property Charges, the report into the diary) and link to the whole guide.",
+ "version": "6.12",
+ "notes": "Rent received matches your Westpac file better. A half rent from a tenant named on the payment is now suggested for their tenancy, even when the same day has a full payment for it. A bank reference (like T123456) you've saved on a tenancy suggests that tenancy again, and says so. A name the bank spells one letter differently is shown in blue with both spellings and a link to the tenant's details. Also: the Modules menu now fits on the screen, with no sideways slider.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
