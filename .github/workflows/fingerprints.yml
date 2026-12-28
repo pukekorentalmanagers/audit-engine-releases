@@ -1,0 +1,45 @@
+# Audit Engine 6.64: the published programs' fingerprints (SHA-256) and sizes in latest.json must always describe the
+# files beside it, because every copy of Audit Engine checks each download against them and installs nothing that
+# doesn't match (updating by itself and Update now). The release routine writes them (tools/latest-hashes.js in the
+# source repo); this is the safety net:
+#   - a pull request whose latest.json doesn't match its program files fails this check (fix it before merging);
+#   - on main, if they ever don't match, they are written again from the files and committed, so copies are never
+#     left unable to update. (The fingerprints only show the download is whole and is the file on this page.)
+name: Fingerprints
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths: ['latest.json', 'Audit Engine.exe', 'Audit Engine Mac']
+permissions:
+  contents: write
+jobs:
+  fingerprints:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.ref }}
+      - name: Check (and on main, mend) the fingerprints
+        env:
+          MEND: ${{ github.event_name == 'push' && '1' || '' }}
+        run: |
+          node -e '
+          const fs = require("fs"), crypto = require("crypto");
+          const lj = JSON.parse(fs.readFileSync("latest.json", "utf8")); let bad = [];
+          for (const [name, sk, zk] of [[lj.exe, "exeSha256", "exeSize"], [lj.mac, "macSha256", "macSize"]]) {
+            if (!name) continue;
+            const b = fs.readFileSync(name), sha = crypto.createHash("sha256").update(b).digest("hex");
+            if (lj[sk] !== sha || lj[zk] !== b.length) { bad.push(name); lj[sk] = sha; lj[zk] = b.length; }
+          }
+          if (!bad.length) { console.log("fingerprints match the program files"); process.exit(0); }
+          if (!process.env.MEND) { console.error("latest.json fingerprints do not match: " + bad.join(", ") + ". Run node tools/latest-hashes.js <this repo> (source repo) and commit again."); process.exit(1); }
+          fs.writeFileSync("latest.json", JSON.stringify(lj, null, 1) + "\n");
+          console.log("mended: " + bad.join(", "));
+          '
+          if [ -n "$MEND" ] && ! git diff --quiet latest.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Fingerprints for $(node -p 'require("./latest.json").version')" latest.json
+            git push
+          fi
