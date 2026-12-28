@@ -1,6 +1,6 @@
 {
-  "version": "6.52",
-  "notes": "Listing snip is now called Gather market listing data (Gather listings on the toolbar), and it's the one place where new listings come in. Drag in pictures of listings or a saved page, from any website and in any layout, and each listing is read and filed. If it isn't sure about a detail, it asks and tells you why. Two copies of the same listing are now treated as a repeat, the cards waiting for a check show whole, and dragging a PDF into the box works. The Appraisal checklist has gone from the menu: lists you've already started still open.",
+  "version": "6.53",
+  "notes": "Market rent is tidier and more reliable. New listings now come in only on Gather market listing data, and you can paste a picture there with Ctrl + V. Click a figure on the Market rent table and the listings it counted come first, with older ones underneath. A grey MBIE figure that covers the whole district now says (district), and the district comes from your office's address, never another town. Pasting a picture on Rent received no longer opens the market listing window.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
