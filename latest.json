@@ -1,6 +1,6 @@
 {
- "version": "6.13",
- "notes": "Help now tells you where things really are. \"Money\", \"Maintenance\" and the other old menus are gone since the tidy menus came in, so every \"Money > …\" in the help now says where it is: for example Modules > Trust accounting > Rent received, or Modules > Work orders > Invoices received. How? on \"Read yesterday's trust account statement\" now walks you through Westpac One click by click (Export transactions, CSV dd/mm/yyyy, Export), then Rent received. Also: a new lesson in Help > Tutorials (Add yesterday's reports to the Palace diary), shorter words in the Market rent windows, Settings > Work orders and the Checklists help.",
+ "version": "6.14",
+ "notes": "You can now send emails through classic Outlook and have them recorded by themselves. In Settings > Emails > Sending emails choose Classic Outlook on this computer and your work address, then send yourself a test email. Each email opens in Outlook from that address; press Send there, and Audit Engine records it once it's in Sent Items, with the time it went. No more \"Yes, I sent it\". If it can't see the email in Sent Items it says so and records nothing. New users get this in the set-up; existing users see it offered once on Today. New Outlook, Outlook on the web and Macs work as before.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
