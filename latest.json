@@ -1,6 +1,6 @@
 {
-  "version": "6.54",
-  "notes": "The rent appraisal is finished. Once the PDF is made you can open it to look, then click Email it to the owner: the owner's email, a short message with your range and the PDF are already in the email, and nothing goes until you press Send. It then asks when to remind you to follow up and adds the follow-up (for an enquiry it goes in the Diary). Rent appraisal on the menu now offers your properties as you type the address, the suburb is picked up from the property's details so the similar listings show straight away, and the report shows the full address.",
+  "version": "6.55",
+  "notes": "Inspections, part 1 of getting it ready to sell. Fixes: the owner's report email now starts with your comments for the owner from the phone, instead of a gap to fill in. Booking an inspection no longer suggests a day in your Christmas break. A routine inspection done a day or two after the booked day now ends the booking (old ones are tidied by themselves). Imported lately shows only inspections, once each. The email that sets up the phone app explains the phone link. The phone reminder on Inspections coming up is said once, not on every line.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
