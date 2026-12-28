@@ -1,9 +1,9 @@
 {
- "version": "6.20",
- "notes": "Choose where your official record is kept. Settings > Your details > Official record: Palace (how it is now, and what your copy stays on) or Audit Engine. With Palace, nothing changes. With Audit Engine, the \"do this in Palace too\" steps and reminders are hidden from the screens and help, except for money, which stays in Palace either way. The email window's formal notice line follows the choice too.",
- "exe": "Audit Engine.exe",
- "mac": "Audit Engine Mac",
- "revoked": [],
- "coming": [],
- "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
+  "version": "6.21",
+  "notes": "Inspection reports now end with a Notice and timing section: how and when each tenant was told about the inspection, how much notice that gave, the time of the visit, the weeks since the last inspection, and one plain line saying whether it met the law. The notice email sent from Audit Engine fills itself in; click Notice… beside a filed inspection to choose email through Palace, by phone or by letter instead. Before you email a report to the owner, you're told privately if the notice isn't recorded, was only by phone, or was too short, and you choose what the report says. Reports never show tenants' email addresses or phone numbers.",
+  "exe": "Audit Engine.exe",
+  "mac": "Audit Engine Mac",
+  "revoked": [],
+  "coming": [],
+  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
 }
