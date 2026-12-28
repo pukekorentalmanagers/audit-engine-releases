@@ -1,6 +1,6 @@
 {
- "version": "6.08",
- "notes": "Simpler words across Audit Engine. The Help page, the set-up, Market rent, the Phone Apps page and most Settings notes now give the answer first and then the clicks, with the law kept exactly as it was. Help for Today, properties, tenancies, letting and money is rewritten the same way. Where your office uses Palace, the help says plainly that Palace is still the official record: copy finished documents, such as an inspection report, into that property's Palace diary. On the developer's own copy, questions about the wording show in purple, to answer in the Problem box.",
+ "version": "6.09",
+ "notes": "Simpler words on each property's page. Every button's mouse-over, every note under a box and every \"Where to find it\" hint now says only what you need, in a sentence or two. The same for the bond, pet, notice and rent letter windows, the audit's fix buttons and the rest of Settings. Every legal rule and day count is kept. Where a notice or tenant email comes up, it now says: if your office uses Palace, send it from Palace or put a copy in that property's Palace diary. The phone inspection app's picture guide is shorter too.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
