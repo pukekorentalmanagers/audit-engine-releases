@@ -1,6 +1,6 @@
 {
-  "version": "6.37",
-  "notes": "Emails through Outlook: if Outlook holds an email in its Outbox instead of sending it, Audit Engine now asks Outlook to Send/Receive by itself, the same as clicking Send/Receive All Folders, so it goes without you doing anything. Nothing is ever sent twice. If it still hasn't gone after a minute, the Did you send it? window says why in plain words (for example, Outlook is working offline) and has a Send / Receive now button. Emails sent from your iPhone through the PC get the same help.",
+  "version": "6.38",
+  "notes": "Emails and suppliers where you'd look for them: Suppliers is now in the People menu, beside Owners and Tenants. Every property's page has an Email… button at the top, beside + Note or call…: the property is already chosen, so its owner and tenants are one click away, and the email is kept in its Activity Log. Each supplier has an Email… button beside Work order…. In Settings, Emails is now called Email set-up (it's where emails are set up, not written). Follow up with the supplier: the Healthy Homes, meth test and smoke alarm checks now have a Follow up with <supplier>… button that emails a follow-up about the job or certificate already asked for, without a new work order. Bank files: trust account files already in Downloads are read by themselves, and the usual first payment (bond plus one week's rent) is split by itself. Menus, Today's page and the Rent received button no longer open the bank by themselves. The bank opens only when you click Get today's bank file.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
