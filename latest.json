@@ -1,6 +1,6 @@
 {
- "version": "6.12",
- "notes": "Rent received matches your Westpac file better. A half rent from a tenant named on the payment is now suggested for their tenancy, even when the same day has a full payment for it. A bank reference (like T123456) you've saved on a tenancy suggests that tenancy again, and says so. A name the bank spells one letter differently is shown in blue with both spellings and a link to the tenant's details. Also: the Modules menu now fits on the screen, with no sideways slider.",
+ "version": "6.13",
+ "notes": "Help now tells you where things really are. \"Money\", \"Maintenance\" and the other old menus are gone since the tidy menus came in, so every \"Money > …\" in the help now says where it is: for example Modules > Trust accounting > Rent received, or Modules > Work orders > Invoices received. How? on \"Read yesterday's trust account statement\" now walks you through Westpac One click by click (Export transactions, CSV dd/mm/yyyy, Export), then Rent received. Also: a new lesson in Help > Tutorials (Add yesterday's reports to the Palace diary), shorter words in the Market rent windows, Settings > Work orders and the Checklists help.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
