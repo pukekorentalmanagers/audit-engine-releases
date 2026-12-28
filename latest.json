@@ -1,6 +1,6 @@
 {
-  "version": "6.57",
-  "notes": "Inspections on the phone, faster for several in a day. Back from a room, the list opens at that room instead of the top. Tapping a worse rating (like Needs Work) clears last time's comment so you type what's wrong, and the report no longer says \"Needs Work: Clean and tidy\". Comment boxes show all their words. Homes booked for today come first on New inspection. After Finish & save you're back on the front page, ready for the next home. Dates on the phone are dd.mm.yyyy. The Before you leave list sends through the phone link when your phone is connected (no Save to Files), and a pinned note shows one pin, not two. Also more checks behind the scenes on Inspections, and three small fixes: a work order's supplier stops at the full stop, a notice can't be recorded before the inspection is booked, and booking again with the same time keeps the notice already sent. On your iPhone: open the Audit Engine app once with signal and it updates itself.",
+  "version": "6.58",
+  "notes": "Scheduled maintenance that's due now shows on a home's Before you leave list: one short line for each job that's overdue or falls due before your next routine inspection there, saying if a work order is already out for it. A tick or a note you make on the phone goes to that job in Audit Engine (and into its work order when you make one). Looking at a job never marks it done. Also: following up a work order clears its red alert straight away, no reload needed.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
