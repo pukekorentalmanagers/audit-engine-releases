@@ -1,6 +1,6 @@
 {
-  "version": "6.61",
-  "notes": "Market rents and rent appraisals on your phone (Market app). Market rents opens on the same rent table as your computer: tap a figure for a tidy card you can screenshot and text to an owner. Appraisal: type the address (your properties come up as you type), the rent range is filled in from the market figures, tick up to 3 listings as comparables and add a photo, then check the PDF and tap Send it… to text or email it yourself. It's the same report your computer makes, and it works even when your computer is off. Then say who it went to and when to follow up: your computer files it with the property (or in your Appraisals folder) and adds the reminder the next time it's on. You can also start an appraisal straight from a market rents card.",
+  "version": "6.62",
+  "notes": "Today on your phone: a new Today app opens first. Your week along the top (tap a day), that day's times, then what needs doing one at a time: follow-ups due, work orders to chase (call the supplier, then Later picks the next day), inspection notices to send and invoices. Done and Later go back to your computer, even if it's off; a change made on the computer since is never overwritten. + adds a follow-up or a booking in the Diary. Also: Next inspection day suggests one town a day (your Saturday, first at 10:00) and prepares its notices for you to send; a Test sounds and buzzes page on the phone's Home; the phone's row of apps now scrolls sideways and new versions show straight away.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
