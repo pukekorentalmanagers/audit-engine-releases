@@ -1,13 +1,13 @@
 {
- "version": "6.71",
- "notes": "Scheduled maintenance now comes onto Today by name, two weeks before it's due (for example \"Chimney sweep: due 12.01.2027\"), on your computer and your phone. Start a work order opens it with the property and job filled in, and the supplier who did it last. Later moves it to another day. Once the work order is sent it leaves Today. If the same job is due at several homes, they show as one line so you can book them together. A job with no last done day now counts from the day it was added, so it always comes due; it says \"last done not known\" until you type the real day. Jobs already on file with no date have been given one: Today shows how many, with Look through them. Also in this update: at a property, its Before you leave list comes to the top of Today on your phone, with a number on the icon while you're there, and When you get home in the evening.",
+ "version": "6.72",
+ "notes": "Google reviews on your phone: the day's Google review job now shows in the phone's Today (someone to ask, a reminder that's due, or \"Any new Google reviews?\"), and + has \"A Google review ask\". Text them (Messages opens with the words and your review link, then Today asks whether it went) or email them through Outlook on your PC. Your PC keeps the rules: one ask and one reminder, and nobody who has left a review or said no thanks.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "7a5df638461ba8a5afbeb334a601f6d1c6083d499db11b891cbff1e1436284d8",
- "exeSize": 42326528,
- "macSha256": "a1e04657d860e699bc0ebc4dd0b93a87e681ab4a56a45edc416431725667c204",
- "macSize": 82251360
+ "exeSha256": "33f50c48b01bd75807472705c05d3406c550abb417d6b200b77b6d02e3ec8b7d",
+ "exeSize": 42377216,
+ "macSha256": "e08301e5eb8b6a853798ef0623ed8adb169162b375bc93d34e6ef6bc35a7a47f",
+ "macSize": 82350576
 }
