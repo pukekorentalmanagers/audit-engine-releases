@@ -1,6 +1,6 @@
 {
-  "version": "6.50",
-  "notes": "Audit Engine now checks your filed market rent listings against their pictures by itself, a few at a time in the background. When a listing's name doesn't match its picture (bedrooms, bathrooms or rent), Today shows one line. Click Check it…, then Yes to fix the name (Undo takes it back) or No to keep it as it is. It only asks when it's sure, and a name you fixed yourself is left alone. Also: properties missing the current owner's guide get it from Master documents by themselves (Take it back out undoes it; nothing is sent to the owner). A late routine inspection that's already booked no longer shows a book-by day in the past, and Add document says what to choose. Two new tutorials, and help and training wording brought up to date.",
+  "version": "6.51",
+  "notes": "Small fixes behind the scenes. Nothing changes in how you use Audit Engine.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
