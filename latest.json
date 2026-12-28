@@ -1,6 +1,6 @@
 {
- "version": "6.10",
- "notes": "Two new things. Today now has \"Add to the Palace diary\": each morning there's a report for each property where something happened yesterday, with every email in full (who it went to, when, and the exact words), work orders, notes and the inspection report. They're all in one folder, Output\\Palace diary. Copy name gives the name for Palace's Description box, and ✓ Added ticks each one off. You can choose weekly or off in Settings > Reports. Also new: Money > Rent list for Palace, which reads yesterday's rent from the Westpac bank file and lists it in order, to tick off as you type it into Palace.",
+ "version": "6.11",
+ "notes": "Work orders now warn you when there's no phone number for the tenant. Before the email is made, a window asks for the number: type it and click Save the number and draft the email. It's saved to the tenant's details and goes in the email, so the supplier can ring them to arrange a time. The phone's Send it now gives the same warning during an inspection. Also: the inspection How? answers now show the Palace steps (notice and owner's report from Palace, Property Charges, the report into the diary) and link to the whole guide.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
