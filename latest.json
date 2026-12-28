@@ -1,6 +1,6 @@
 {
- "version": "6.15",
- "notes": "Rent received and the Rent list for Palace: rent paid in two halves now shows together (\"the other half came on…\"), and a half on its own stays blue until the other half is in. A name the bank spells differently can be fixed from the row (Change the name, with Undo), or marked as right. Today's rent job says the next step. The Rent list starts with the newest day, says how many payments from earlier days aren't ticked yet, and has a Print button. New choice: Our own money into the trust account. Payments in the last 14 days have coloured labels, and the misleading Last 4 weeks column is gone.",
+ "version": "6.16",
+ "notes": "Important if you send emails through classic Outlook: please look in Outlook's Outbox once. If an email from Audit Engine is sitting there, open it and press Send. Audit Engine was checking the Outbox while it waited, and Outlook can hold back an email that's been looked at there. Now it only ever looks in Sent Items. If an email hasn't reached Sent Items after a minute, the window says Outlook hasn't sent it yet and how to send it. The email also now opens in front of the screen instead of only flashing on the taskbar.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
