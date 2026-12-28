@@ -1,6 +1,6 @@
 {
-  "version": "6.36",
-  "notes": "Follow-ups: the Add a follow-up window has a new Add to Before you leave button. The follow-up waits for the next inspection (the day is shown) and goes on your phone's Before you leave list; tick it there when it's done. A key sets follow-up no longer shows twice beside the key lines on that list. Bond numbers: when Tenancy Services emails a bond number, Audit Engine finds it in Outlook and asks you to check it before it's saved (not yet tried on a real Tenancy Services email). Help and training: the Notice and timing lesson works again, and the phone guide says how to send a work order through the PC.",
+  "version": "6.37",
+  "notes": "Emails through Outlook: if Outlook holds an email in its Outbox instead of sending it, Audit Engine now asks Outlook to Send/Receive by itself, the same as clicking Send/Receive All Folders, so it goes without you doing anything. Nothing is ever sent twice. If it still hasn't gone after a minute, the Did you send it? window says why in plain words (for example, Outlook is working offline) and has a Send / Receive now button. Emails sent from your iPhone through the PC get the same help.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
