@@ -1,6 +1,6 @@
 {
- "version": "6.17",
- "notes": "Rent received: each tenancy under Rent by tenancy is now one line that reads straight across (rent, last payment day and amount, and what the month will end on). Click a line to see this month's rent in so far, the rent still to come (expected, not in the bank yet), our commission with GST, the bills and what's left for the owner. Open all and Close all are at the top, and the office total is the last line. Palace is still the official record.",
+ "version": "6.18",
+ "notes": "The day's rent in one click. Click the 📌 beside Rent received (Modules > Trust accounting) to put a Rent received button on the toolbar. That button, or Today's rent job, opens your bank's login page and the Rent list for Palace. Log in and export the trust account as CSV: Audit Engine finds the file in Downloads and fills the list in by itself. Payments it's sure about are saved straight away (with Undo); any it isn't sure about wait at the top under Check these first, with its guess already chosen, until you click Save. The first time, choose your bank's page (Westpac One is offered). Audit Engine never sees your bank login and never moves anything in Downloads.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
