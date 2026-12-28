@@ -1,6 +1,6 @@
 {
-  "version": "6.41",
-  "notes": "Work order emails in the Email window: + New work order, Follow up and Email the owner… (a bill the owner pays) now open in the same Email window as + New > Email, already written, with the photos from your phone or the bill attached. Press Send, or Open in Outlook to check it there first. They're recorded as before. The email that was actually sent is kept: with classic Outlook, if you change an email in Outlook before sending, the copy Audit Engine keeps is the one that went. While it waits, Change it in Audit Engine brings the email back to change. Replies to your follow-ups: when someone replies to an email that has a follow-up, Audit Engine asks \"Does this answer your request?\" Yes ticks the follow-up off, No leaves it. Pins on + New: Email, Google review, Log a call or note and a few more can be pinned to the toolbar with their 📌.",
+  "version": "6.44",
+  "notes": "Google reviews page: People > Google reviews shows who you've asked, who has reviewed, and who is due a reminder, so you can follow up without bothering anyone who has already reviewed. Ask someone… writes the email to an owner, tenant, supplier or anyone else; it's kept as asked once Outlook has sent it. The To ask list fills itself with people you've recently dealt with, and Today suggests one or two asks a week (never two on one day), plus a weekly \"Any new Google reviews?\" check. Your own list beside your key was brought in by itself. Also: the help catch-up, Rent list can hide rent already in Palace, and + New > Email no longer stops when you choose a property.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
