@@ -1,9 +1,9 @@
 {
- "version": "6.60",
- "notes": "A new Market app on your phone, for the daily round of new rental listings while you're out. Tap Open my listings search, take a screenshot of each new listing, then tap Choose screenshots: they go straight to Audit Engine on your computer at full size (through the phone link) and are read and filed like a picture on Gather market listing data, with the same daily limits. The phone shows how many were filed and how many wait for a check on the computer. Pictures from a phone are read better too: \"19 days ago\" now gives the listed day, and bedrooms and bathrooms shown in small rounded boxes (dark mode too) are read. Update the phone app to see Market along the top.",
- "exe": "Audit Engine.exe",
- "mac": "Audit Engine Mac",
- "revoked": [],
- "coming": [],
- "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
+  "version": "6.61",
+  "notes": "Market rents and rent appraisals on your phone (Market app). Market rents opens on the same rent table as your computer: tap a figure for a tidy card you can screenshot and text to an owner. Appraisal: type the address (your properties come up as you type), the rent range is filled in from the market figures, tick up to 3 listings as comparables and add a photo, then check the PDF and tap Send it… to text or email it yourself. It's the same report your computer makes, and it works even when your computer is off. Then say who it went to and when to follow up: your computer files it with the property (or in your Appraisals folder) and adds the reminder the next time it's on. You can also start an appraisal straight from a market rents card.",
+  "exe": "Audit Engine.exe",
+  "mac": "Audit Engine Mac",
+  "revoked": [],
+  "coming": [],
+  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
 }
