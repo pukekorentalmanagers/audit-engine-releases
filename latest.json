@@ -1,6 +1,6 @@
 {
-  "version": "6.49",
-  "notes": "Read a saved page of rental listings: on the Listing snip page, drag in a whole page of rental listings you saved yourself (a PDF or PNG), or click Choose a file. Audit Engine cuts out each listing and files it just like a snip, with the same names and folders. Listings you already have are treated just as a snip treats them. Anything unclear waits for you to check, including what may be a single room or an office. Each page also gets a list you can open in Excel, in Latest Listings > _Page lists. There are fixed limits for the office of 3 pages and 50 new listings a day. Check the website's terms before you save its pages. Also: the orange Training Mode bar now stays put under the menus when you scroll.",
+  "version": "6.50",
+  "notes": "Audit Engine now checks your filed market rent listings against their pictures by itself, a few at a time in the background. When a listing's name doesn't match its picture (bedrooms, bathrooms or rent), Today shows one line. Click Check it…, then Yes to fix the name (Undo takes it back) or No to keep it as it is. It only asks when it's sure, and a name you fixed yourself is left alone. Also: properties missing the current owner's guide get it from Master documents by themselves (Take it back out undoes it; nothing is sent to the owner). A late routine inspection that's already booked no longer shows a book-by day in the past, and Add document says what to choose. Two new tutorials, and help and training wording brought up to date.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
