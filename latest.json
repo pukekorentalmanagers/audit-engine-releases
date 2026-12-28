@@ -1,13 +1,13 @@
 {
- "version": "6.64",
- "notes": "Audit Engine now updates itself. When a new version comes out, it installs it once nobody has touched Audit Engine for 15 minutes, or just before it closes because no browser is open. It never does this with a window open, with changes not saved, in Training mode, or while an email, phone files or another job are on the way. It opens again on the page you were on, with one line saying what's new and a Go back button. Before it swaps, it checks the download is whole and is exactly the file on our releases page. If a new version doesn't start properly, it goes back to the one before by itself and tells you. You can switch this off in Settings > Share & about. Press Update now one last time to get this version. After that, it updates by itself.",
+ "version": "6.66",
+ "notes": "Audit Engine now stays on, so your phone can always reach your computer. Closing the browser page no longer closes it, and it starts quietly by itself when the computer starts, without opening a page. While the computer is plugged in it stays awake (the screen still turns off and locks as usual; a laptop on battery sleeps as usual). It also updates itself while no page is open. To close it, click Close program at the top right. Both switches are in Settings > This computer > Keep Audit Engine ready for your phone.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "ba374040160de31e964b16d796b643a9f72b38f1cb75906c3ffc1936a7cbd65a",
- "exeSize": 41959936,
- "macSha256": "1f67eb6c7f21a5c8c8ccf0849961f1c970c80cfde5a9d730425cf23144215566",
- "macSize": 81505488
+ "exeSha256": "98d0c96331a898a31aca3a55c2148878c88d6adcf183f5e4c281346f2c4f683a",
+ "exeSize": 41977344,
+ "macSha256": "582753ed786390b66ed72a7efbd8dd85dcf4b09c4368589ce1f4e395467f04c0",
+ "macSize": 81538512
 }
