@@ -1,6 +1,6 @@
 {
- "version": "6.14",
- "notes": "You can now send emails through classic Outlook and have them recorded by themselves. In Settings > Emails > Sending emails choose Classic Outlook on this computer and your work address, then send yourself a test email. Each email opens in Outlook from that address; press Send there, and Audit Engine records it once it's in Sent Items, with the time it went. No more \"Yes, I sent it\". If it can't see the email in Sent Items it says so and records nothing. New users get this in the set-up; existing users see it offered once on Today. New Outlook, Outlook on the web and Macs work as before.",
+ "version": "6.15",
+ "notes": "Rent received and the Rent list for Palace: rent paid in two halves now shows together (\"the other half came on…\"), and a half on its own stays blue until the other half is in. A name the bank spells differently can be fixed from the row (Change the name, with Undo), or marked as right. Today's rent job says the next step. The Rent list starts with the newest day, says how many payments from earlier days aren't ticked yet, and has a Print button. New choice: Our own money into the trust account. Payments in the last 14 days have coloured labels, and the misleading Last 4 weeks column is gone.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
