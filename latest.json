@@ -1,6 +1,6 @@
 {
- "version": "6.07",
- "notes": "Help is now short and to the point. Every How? button on a checklist shows only how to do that one step, in a few clicks, instead of a whole help page. The rent How? follows your office's own Palace steps, from receipting the rent to reconciling with the bank. One plain explanation of Audit Engine alongside Palace: if your office uses Palace, Palace is still the official record, and you copy finished work into it (any How? that mentions Palace has a Why Palace? link). The Diary, Today, Market rent, Inspections, Work orders and Business books help have all been rewritten to say only what you need. Mark a problem: paste a picture (Ctrl+V or 📋 Paste a picture), see it and take it off with ✕. Pictures on your testing checklist now show.",
+ "version": "6.08",
+ "notes": "Simpler words across Audit Engine. The Help page, the set-up, Market rent, the Phone Apps page and most Settings notes now give the answer first and then the clicks, with the law kept exactly as it was. Help for Today, properties, tenancies, letting and money is rewritten the same way. Where your office uses Palace, the help says plainly that Palace is still the official record: copy finished documents, such as an inspection report, into that property's Palace diary. On the developer's own copy, questions about the wording show in purple, to answer in the Problem box.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
