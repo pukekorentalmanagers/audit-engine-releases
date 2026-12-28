@@ -1,6 +1,6 @@
 {
- "version": "6.16",
- "notes": "Important if you send emails through classic Outlook: please look in Outlook's Outbox once. If an email from Audit Engine is sitting there, open it and press Send. Audit Engine was checking the Outbox while it waited, and Outlook can hold back an email that's been looked at there. Now it only ever looks in Sent Items. If an email hasn't reached Sent Items after a minute, the window says Outlook hasn't sent it yet and how to send it. The email also now opens in front of the screen instead of only flashing on the taskbar.",
+ "version": "6.17",
+ "notes": "Rent received: each tenancy under Rent by tenancy is now one line that reads straight across (rent, last payment day and amount, and what the month will end on). Click a line to see this month's rent in so far, the rent still to come (expected, not in the bank yet), our commission with GST, the bills and what's left for the owner. Open all and Close all are at the top, and the office total is the last line. Palace is still the official record.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
