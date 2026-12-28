@@ -1,6 +1,6 @@
 {
- "version": "6.09",
- "notes": "Simpler words on each property's page. Every button's mouse-over, every note under a box and every \"Where to find it\" hint now says only what you need, in a sentence or two. The same for the bond, pet, notice and rent letter windows, the audit's fix buttons and the rest of Settings. Every legal rule and day count is kept. Where a notice or tenant email comes up, it now says: if your office uses Palace, send it from Palace or put a copy in that property's Palace diary. The phone inspection app's picture guide is shorter too.",
+ "version": "6.10",
+ "notes": "Two new things. Today now has \"Add to the Palace diary\": each morning there's a report for each property where something happened yesterday, with every email in full (who it went to, when, and the exact words), work orders, notes and the inspection report. They're all in one folder, Output\\Palace diary. Copy name gives the name for Palace's Description box, and ✓ Added ticks each one off. You can choose weekly or off in Settings > Reports. Also new: Money > Rent list for Palace, which reads yesterday's rent from the Westpac bank file and lists it in order, to tick off as you type it into Palace.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
