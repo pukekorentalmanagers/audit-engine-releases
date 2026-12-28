@@ -1,9 +1,9 @@
 {
-  "version": "6.58",
-  "notes": "Scheduled maintenance that's due now shows on a home's Before you leave list: one short line for each job that's overdue or falls due before your next routine inspection there, saying if a work order is already out for it. A tick or a note you make on the phone goes to that job in Audit Engine (and into its work order when you make one). Looking at a job never marks it done. Also: following up a work order clears its red alert straight away, no reload needed.",
-  "exe": "Audit Engine.exe",
-  "mac": "Audit Engine Mac",
-  "revoked": [],
-  "coming": [],
-  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
+ "version": "6.59",
+ "notes": "Reading a saved page of listings from a new town. Suburbs you don't have a folder for yet are now filed by themselves when the card names them with its town (a folder is made), so a page from a new town no longer waits for you. A street that ends in East or South stays part of the street and no longer decides the suburb, a listed day is never read as a street number, and a listing that still waits says exactly what's missing (for example \"Not read: rent\"). After the update, Audit Engine reads your waiting listings again by itself (this doesn't use up the day's 3 pages or 50 listings) and puts right listings an older version filed wrongly, with Undo on the Gather market listing data page.",
+ "exe": "Audit Engine.exe",
+ "mac": "Audit Engine Mac",
+ "revoked": [],
+ "coming": [],
+ "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview"
 }
