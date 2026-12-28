@@ -1,6 +1,6 @@
 {
-  "version": "6.55",
-  "notes": "Inspections, part 1 of getting it ready to sell. Fixes: the owner's report email now starts with your comments for the owner from the phone, instead of a gap to fill in. Booking an inspection no longer suggests a day in your Christmas break. A routine inspection done a day or two after the booked day now ends the booking (old ones are tidied by themselves). Imported lately shows only inspections, once each. The email that sets up the phone app explains the phone link. The phone reminder on Inspections coming up is said once, not on every line.",
+  "version": "6.56",
+  "notes": "A simpler Today, on your copy only. Today now opens with your week along the top (click a day to see it), the day's times under it, then only what needs doing, one job at a time. Month is one click. \"Old Today\" at the top right puts the old page back, and \"Try the simpler Today\" brings this one back. Nothing was taken off the old Today.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
