@@ -1,6 +1,6 @@
 {
-  "version": "6.51",
-  "notes": "Small fixes behind the scenes. Nothing changes in how you use Audit Engine.",
+  "version": "6.52",
+  "notes": "Listing snip is now called Gather market listing data (Gather listings on the toolbar), and it's the one place where new listings come in. Drag in pictures of listings or a saved page, from any website and in any layout, and each listing is read and filed. If it isn't sure about a detail, it asks and tells you why. Two copies of the same listing are now treated as a repeat, the cards waiting for a check show whole, and dragging a PDF into the box works. The Appraisal checklist has gone from the menu: lists you've already started still open.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
