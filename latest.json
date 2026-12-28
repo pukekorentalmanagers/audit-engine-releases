@@ -1,6 +1,6 @@
 {
- "version": "6.18",
- "notes": "The day's rent in one click. Click the 📌 beside Rent received (Modules > Trust accounting) to put a Rent received button on the toolbar. That button, or Today's rent job, opens your bank's login page and the Rent list for Palace. Log in and export the trust account as CSV: Audit Engine finds the file in Downloads and fills the list in by itself. Payments it's sure about are saved straight away (with Undo); any it isn't sure about wait at the top under Check these first, with its guess already chosen, until you click Save. The first time, choose your bank's page (Westpac One is offered). Audit Engine never sees your bank login and never moves anything in Downloads.",
+ "version": "6.19",
+ "notes": "A new email window. + New > Email… (and Email this owner or tenant on the People pages) opens one window like an email: Property, To, Cc, Bcc, Subject, the message and Attach files…. Choose the property and its owner and tenants are buttons to add; type a name or an address in To and the people you already have are offered, so someone new is just their address. Ready-made beside Subject fills in one of your emails from Settings > Emails for that property and person. With classic Outlook chosen (Settings > Emails > Sending emails) there's a Send button: it sends the email straight away from your Outlook account, with your signature. If Outlook asks to allow a program to send, choose Allow. Open in Outlook still shows it there first. An email about a property is recorded on it once sent: Activity Log, Emails Sent and the Palace diary report. Try a test email to yourself first. Also: shorter, clearer words on several screens.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
