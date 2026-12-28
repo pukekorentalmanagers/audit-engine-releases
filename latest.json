@@ -1,13 +1,13 @@
 {
- "version": "6.66",
- "notes": "Audit Engine now stays on, so your phone can always reach your computer. Closing the browser page no longer closes it, and it starts quietly by itself when the computer starts, without opening a page. While the computer is plugged in it stays awake (the screen still turns off and locks as usual; a laptop on battery sleeps as usual). It also updates itself while no page is open. To close it, click Close program at the top right. Both switches are in Settings > This computer > Keep Audit Engine ready for your phone.",
+ "version": "6.67",
+ "notes": "Your phone can now ding you for things that cannot wait: a booking coming up (1 hour before), an inspection notice that still needs sending (3 days before the last day to send, and on the last day), and something on your phone that has not sent yet. The alerts show the property, and those words are locked so only your phone can read them. Change or turn them off in Settings > Phone link > Alerts on your phone. Also: emailed supplier invoices can be saved to pay from Today.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "98d0c96331a898a31aca3a55c2148878c88d6adcf183f5e4c281346f2c4f683a",
- "exeSize": 41977344,
- "macSha256": "582753ed786390b66ed72a7efbd8dd85dcf4b09c4368589ce1f4e395467f04c0",
- "macSize": 81538512
+ "exeSha256": "4ddcf4f7a83ae741106ab4d375137ca90f2028c9aebc7fa2d794eaab6567169f",
+ "exeSize": 42201600,
+ "macSha256": "b0fce576ead8a7dab7f10b58d4c5caad9f15c3fe396193b9595ab90b7fe44a5d",
+ "macSize": 81970032
 }
