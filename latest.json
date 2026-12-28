@@ -1,13 +1,13 @@
 {
- "version": "6.67",
- "notes": "Your phone can now ding you for things that cannot wait: a booking coming up (1 hour before), an inspection notice that still needs sending (3 days before the last day to send, and on the last day), and something on your phone that has not sent yet. The alerts show the property, and those words are locked so only your phone can read them. Change or turn them off in Settings > Phone link > Alerts on your phone. Also: emailed supplier invoices can be saved to pay from Today.",
+ "version": "6.71",
+ "notes": "Scheduled maintenance now comes onto Today by name, two weeks before it's due (for example \"Chimney sweep: due 12.01.2027\"), on your computer and your phone. Start a work order opens it with the property and job filled in, and the supplier who did it last. Later moves it to another day. Once the work order is sent it leaves Today. If the same job is due at several homes, they show as one line so you can book them together. A job with no last done day now counts from the day it was added, so it always comes due; it says \"last done not known\" until you type the real day. Jobs already on file with no date have been given one: Today shows how many, with Look through them. Also in this update: at a property, its Before you leave list comes to the top of Today on your phone, with a number on the icon while you're there, and When you get home in the evening.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "4ddcf4f7a83ae741106ab4d375137ca90f2028c9aebc7fa2d794eaab6567169f",
- "exeSize": 42201600,
- "macSha256": "b0fce576ead8a7dab7f10b58d4c5caad9f15c3fe396193b9595ab90b7fe44a5d",
- "macSize": 81970032
+ "exeSha256": "7a5df638461ba8a5afbeb334a601f6d1c6083d499db11b891cbff1e1436284d8",
+ "exeSize": 42326528,
+ "macSha256": "a1e04657d860e699bc0ebc4dd0b93a87e681ab4a56a45edc416431725667c204",
+ "macSize": 82251360
 }
