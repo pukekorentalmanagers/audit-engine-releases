@@ -1,6 +1,6 @@
 {
- "version": "6.59",
- "notes": "Reading a saved page of listings from a new town. Suburbs you don't have a folder for yet are now filed by themselves when the card names them with its town (a folder is made), so a page from a new town no longer waits for you. A street that ends in East or South stays part of the street and no longer decides the suburb, a listed day is never read as a street number, and a listing that still waits says exactly what's missing (for example \"Not read: rent\"). After the update, Audit Engine reads your waiting listings again by itself (this doesn't use up the day's 3 pages or 50 listings) and puts right listings an older version filed wrongly, with Undo on the Gather market listing data page.",
+ "version": "6.60",
+ "notes": "A new Market app on your phone, for the daily round of new rental listings while you're out. Tap Open my listings search, take a screenshot of each new listing, then tap Choose screenshots: they go straight to Audit Engine on your computer at full size (through the phone link) and are read and filed like a picture on Gather market listing data, with the same daily limits. The phone shows how many were filed and how many wait for a check on the computer. Pictures from a phone are read better too: \"19 days ago\" now gives the listed day, and bedrooms and bathrooms shown in small rounded boxes (dark mode too) are read. Update the phone app to see Market along the top.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
