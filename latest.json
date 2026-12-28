@@ -1,6 +1,6 @@
 {
- "version": "6.19",
- "notes": "A new email window. + New > Email… (and Email this owner or tenant on the People pages) opens one window like an email: Property, To, Cc, Bcc, Subject, the message and Attach files…. Choose the property and its owner and tenants are buttons to add; type a name or an address in To and the people you already have are offered, so someone new is just their address. Ready-made beside Subject fills in one of your emails from Settings > Emails for that property and person. With classic Outlook chosen (Settings > Emails > Sending emails) there's a Send button: it sends the email straight away from your Outlook account, with your signature. If Outlook asks to allow a program to send, choose Allow. Open in Outlook still shows it there first. An email about a property is recorded on it once sent: Activity Log, Emails Sent and the Palace diary report. Try a test email to yourself first. Also: shorter, clearer words on several screens.",
+ "version": "6.20",
+ "notes": "Choose where your official record is kept. Settings > Your details > Official record: Palace (how it is now, and what your copy stays on) or Audit Engine. With Palace, nothing changes. With Audit Engine, the \"do this in Palace too\" steps and reminders are hidden from the screens and help, except for money, which stays in Palace either way. The email window's formal notice line follows the choice too.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
