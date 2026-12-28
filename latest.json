@@ -1,6 +1,6 @@
 {
-  "version": "6.53",
-  "notes": "Market rent is tidier and more reliable. New listings now come in only on Gather market listing data, and you can paste a picture there with Ctrl + V. Click a figure on the Market rent table and the listings it counted come first, with older ones underneath. A grey MBIE figure that covers the whole district now says (district), and the district comes from your office's address, never another town. Pasting a picture on Rent received no longer opens the market listing window.",
+  "version": "6.54",
+  "notes": "The rent appraisal is finished. Once the PDF is made you can open it to look, then click Email it to the owner: the owner's email, a short message with your range and the PDF are already in the email, and nothing goes until you press Send. It then asks when to remind you to follow up and adds the follow-up (for an enquiry it goes in the Diary). Rent appraisal on the menu now offers your properties as you type the address, the suburb is picked up from the property's details so the similar listings show straight away, and the report shows the full address.",
   "exe": "Audit Engine.exe",
   "mac": "Audit Engine Mac",
   "revoked": [],
