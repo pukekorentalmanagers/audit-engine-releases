@@ -1,13 +1,13 @@
 {
- "version": "6.78",
- "notes": "Market rent: a listing saved twice with the street written two ways, such as \"St\" and \"Street\", now counts once. When a new snip might be a listing you already have, the checking window shows both listings side by side: both pictures, each with its listed day, address, rent, bedrooms, bathrooms and suburb, and anything that differs marked in yellow. If neither has a street number, it says so and asks you to compare the photos. File it anyway is remembered, so both houses count. The first time you open Market rent after this update, it tells you if any listings are now counted once and which figures moved. Also fixed: on Gather listings, a suburb you already have was called a new suburb; and on Next inspection day, a home you left out can always be put back.",
+ "version": "6.79",
+ "notes": "Every invoice you send (and any credit note) now goes, as a copy, to where your accountant looks: the INVOICES WE SENT folder in that two months' folder, made in the next two months' folder when it isn't there. The name starts with the date and shows the GST charged. Audit Engine asks once where they should go and remembers it. On Two-month documents, money going out and money coming in have their own totals. Also fixed: the receipts spreadsheet was sometimes put in the accountant's folder when you hadn't asked for it.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "e3597c209ad453e5e345b5d6a40f60a9a4af9225d863c9c1f42ca560eb1a1fc1",
- "exeSize": 42797568,
- "macSha256": "0c7aebb693d370ccbcd92edd1eab26ed78046c95894b0b674e34e70eed8ac0a7",
- "macSize": 83162448
+ "exeSha256": "29acbeadcb2bb94ddfb0908b42a639f5693e99d27630bfe8bf0a7db724bb7f86",
+ "exeSize": 42862592,
+ "macSha256": "eefff25f18b45ab642504994d4364ecda064f8ba6d9c3478393a5725661f51c2",
+ "macSize": 83344496
 }
