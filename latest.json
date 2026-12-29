@@ -1,13 +1,13 @@
 {
- "version": "6.77",
- "notes": "Invoices that come by email now come with a suggestion of where they go, and why: the owner's EOM folder (it fits the rent left this month), our own EOM folder (a supplier whose bills are already there), or too large for the rent left this month, so the owner pays it directly. Today's line opens Invoices received: Waiting to process at the top (click one, check the suggestion, Confirm) and Processed below, showing where each invoice is now (owner's EOM, our EOM, sent to the owner, archived). Too large: it's filed on the property as \"The owner pays it directly\" and the email to the owner opens with the invoice attached, for you to check and send. \"Billed twice?\" warns when it looks like a second invoice for the same job. On the phone: a new Invoices received app with the same two boxes.",
+ "version": "6.78",
+ "notes": "Market rent: a listing saved twice with the street written two ways, such as \"St\" and \"Street\", now counts once. When a new snip might be a listing you already have, the checking window shows both listings side by side: both pictures, each with its listed day, address, rent, bedrooms, bathrooms and suburb, and anything that differs marked in yellow. If neither has a street number, it says so and asks you to compare the photos. File it anyway is remembered, so both houses count. The first time you open Market rent after this update, it tells you if any listings are now counted once and which figures moved. Also fixed: on Gather listings, a suburb you already have was called a new suburb; and on Next inspection day, a home you left out can always be put back.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "8cca38247594516ada4ba8af4d24e59c6d84035a6b65d05721dd3154bfe0ac46",
- "exeSize": 42749952,
- "macSha256": "2d5b170a1e1bebcff27f1156a0e6490c3989ae6bafe1ce3460e949af5fcc3906",
- "macSize": 83079552
+ "exeSha256": "e3597c209ad453e5e345b5d6a40f60a9a4af9225d863c9c1f42ca560eb1a1fc1",
+ "exeSize": 42797568,
+ "macSha256": "0c7aebb693d370ccbcd92edd1eab26ed78046c95894b0b674e34e70eed8ac0a7",
+ "macSize": 83162448
 }
