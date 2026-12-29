@@ -1,13 +1,13 @@
 {
- "version": "7.07",
- "notes": "The phone app’s row of apps is back where it was in portrait. It only moves down if turning the phone sideways and back leaves the page under the clock. Your properties now says the same as the dot in the top row: “PC in touch” in green, “PC not in touch” in red (asleep, off or no internet), or “No signal”.",
+ "version": "7.08",
+ "notes": "In the phone's Inspections app, the window that opens from a Before you leave line now has the job button beside Checked, so you can start a work order, quote request, owner question or Work task from there. If a job from an earlier inspection is still going on that item, the button shows that job instead of starting a second one. The comments box for the owner is now called Diary comments: they still go in the owner's report, and each inspection's comments are also saved as a diary note on the property. An AO question now says it's waiting for the inspection report email until that email goes, then it turns OA Owner asked.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "c1f759c2a679428610811a3d80a364b523d74de6c99ad71a23cad618c1a1a387",
- "exeSize": 44694016,
- "macSha256": "506c2fce62b27baef5a7d55217e9c4b80ec9f2e2e6a5211c510e1e8ac9f5be73",
- "macSize": 86723888
+ "exeSha256": "de9729ace0498179cd47fa53bebbcaf9dfe298e3ac733d5e6cc8dbf71c46e9cf",
+ "exeSize": 44701184,
+ "macSha256": "fdc3e8a249e7f3d4b0ee6e26340ffdf7e9936c6a986ae806e7064df8cb94fb4f",
+ "macSize": 86723936
 }
