@@ -1,13 +1,13 @@
 {
- "version": "6.75",
- "notes": "Rent received fix. On 28 December Audit Engine read a tenancy list from Palace, sitting in your Downloads, as if it were a bank file, and saved its rows as rent payments. This update takes those payments out by itself (nothing in Downloads is touched) and says so at the top of Rent received and the Rent list for Palace, with a Put them back button if you want them. From now on only a real bank statement is ever read as one: a list of tenants, tenancies, owners or properties is turned away wherever it's read.",
+ "version": "6.76",
+ "notes": "Invoices out: are they paid? Audit Engine now reads the bank file for you. A payment with the invoice number and exactly the amount owed is recorded on the invoice by itself; anything less certain waits under Bank files on Invoices out for your Yes or No. An overdue invoice says \"chase the payment\" only when the bank file goes past its due day; otherwise it asks for a newer bank file. From the first working day of each month, Today asks for last month's bank files (the trust account, and the account invoices are paid into if it's a different one) and ticks itself off once they're in. On the phone, Today has a Choose the bank file button: download the file in internet banking, choose it, and it goes to your computer.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "240291237543c28b30810a8f5bac54b870524886e70a0a513a3d44c148d4026f",
- "exeSize": 42489856,
- "macSha256": "1afc1946446a77a0ef9eb61746edcab9ae099851bf6d2c85118e791269b2e0e0",
- "macSize": 82566432
+ "exeSha256": "d13a64a669375a27c30452b5b7606f069b907be43e0333b4a6aa14b56a4ad71a",
+ "exeSize": 42604544,
+ "macSha256": "b5f93b0d3c214311475f43202f2a7257f21e92ab0da29bf654a8ab7852bc5bf5",
+ "macSize": 82798576
 }
