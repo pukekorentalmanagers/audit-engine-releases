@@ -1,13 +1,13 @@
 {
- "version": "7.06",
- "notes": "In the phone's Inspections app, each item now has one job button in place of the WO, WT and AO buttons. Press and hold it to choose: AO Ask the owner, RQ Request a quote, RWO Request a work order, or WT Work task. Once a job is under way the button shows where it's up to with letters, the day and the pūkeko picture (for example QR Quote requested, then WOR Work order requested), and blue dots for each reminder sent. Tap it to see the job's history, send another reminder or end the job. Older inspections and work orders show where they are up to by themselves.",
+ "version": "7.07",
+ "notes": "The phone app’s row of apps is back where it was in portrait. It only moves down if turning the phone sideways and back leaves the page under the clock. Your properties now says the same as the dot in the top row: “PC in touch” in green, “PC not in touch” in red (asleep, off or no internet), or “No signal”.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "b7af66aa34e2c7ea07c323997e879141dfb1fe273f8af0b8988a200650caf020",
+ "exeSha256": "c1f759c2a679428610811a3d80a364b523d74de6c99ad71a23cad618c1a1a387",
  "exeSize": 44694016,
- "macSha256": "430b8da3f8ef51c884a76cd1bb1bdc8f81a060c411e5e9b1b92fd29c5fa746f3",
+ "macSha256": "506c2fce62b27baef5a7d55217e9c4b80ec9f2e2e6a5211c510e1e8ac9f5be73",
  "macSize": 86723888
 }
