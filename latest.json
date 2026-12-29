@@ -1,13 +1,13 @@
 {
- "version": "7.03",
- "notes": "Fewer buttons on the phone too. On the phone's Today, the job card shows the main button and a More ▾ menu with Not now and Push back, the same as on the computer. In Follow-ups on the phone, a smoke alarm that isn't working or has expired shows red as \"Can't wait\" at the top, and its first button is Get it fixed…, which starts a work order. Done still closes it.",
+ "version": "7.04",
+ "notes": "Job timelines in your reports, if you want them. Tick \"Job timelines\" in Settings > Reports and each owner's end of month report shows every open quote and Work Task as the same line of steps you see on screen, with the days. Quotes you didn't choose stay out unless you tick that too, and your notes never go in. Tick \"Job timelines\" in Settings > Inspections and the inspection report lists the home's open jobs with when they were asked for, ordered and done, without prices, quotes or the owner's answers. Both are off until you tick them.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "b6afb07cdc186410257abe5c81e344b12f4362d56b61ca0c6aa977d28a3249eb",
- "exeSize": 44568576,
- "macSha256": "0a7b8bc2a9100f36d13d30404d835b2457b40d84464e581dd1acf8edda83ccde",
- "macSize": 86507424
+ "exeSha256": "48b4c6ba39ccfd8753e1b184c99017c03a8650e11e31599684a9b54ed75724e6",
+ "exeSize": 44603392,
+ "macSha256": "47a2d63a71f71c05dd3962546ceb236b2bc4931e95aba04964390b8937cca39c",
+ "macSize": 86573664
 }
