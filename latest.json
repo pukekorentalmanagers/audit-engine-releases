@@ -1,13 +1,13 @@
 {
- "version": "7.04",
- "notes": "Job timelines in your reports, if you want them. Tick \"Job timelines\" in Settings > Reports and each owner's end of month report shows every open quote and Work Task as the same line of steps you see on screen, with the days. Quotes you didn't choose stay out unless you tick that too, and your notes never go in. Tick \"Job timelines\" in Settings > Inspections and the inspection report lists the home's open jobs with when they were asked for, ordered and done, without prices, quotes or the owner's answers. Both are off until you tick them.",
+ "version": "7.05",
+ "notes": "Two phone fixes. Turning your phone sideways and back no longer leaves the row of apps hidden and blurred under the clock. And you can now swipe right to go back to where you came from, on every screen of the phone app: start the swipe anywhere in the left inch of the screen, not right at the edge, so a thick phone case doesn’t get in the way. It takes the screen’s own back step first (a property back to the list, a folder up one), then back to the app you came from. Anything you’ve typed stays there.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "48b4c6ba39ccfd8753e1b184c99017c03a8650e11e31599684a9b54ed75724e6",
+ "exeSha256": "6b9feb543b5efab1e4b6b611308c58697f78eabee87f414a57fcf72b9919625f",
  "exeSize": 44603392,
- "macSha256": "47a2d63a71f71c05dd3962546ceb236b2bc4931e95aba04964390b8937cca39c",
+ "macSha256": "9d0691245907c014e981cd6b57f2559da30fd83e20ec4ab31f1094a52813bc61",
  "macSize": 86573664
 }
