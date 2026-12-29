@@ -1,13 +1,13 @@
 {
- "version": "6.94",
- "notes": "Clearer buttons and tidier Market rent. On the phone: each inspection room spells out WO Work order, WT Work task and AO Ask owner, and pressing and holding a button in Inspections shows what it does (it doesn't press it). The phone app's icon is now the Pukeko logo and the top row of icons sits clear of the clock. Market rent: column titles stay in sight as you scroll, town buttons show or hide each town, and duplicate listings are moved aside by themselves (with Undo). Today's Waiting for you lines now say the job first, e.g. Follow up 3 work orders.",
+ "version": "6.98",
+ "notes": "Turn off what you don't want to see, and inspections ready to sign. Settings > Tips, lists and alerts (and Home > Tips, lists and alerts on the phone) has a switch for each kind of tip, list and alert, plus one on top for all of them: turning one off only hides it, the checks still run. Today shows Unprocessed inspections one at a time: the part that needs your eye in yellow, the owner's email already written, one Approve button. On the phone: press and hold any symbol, number or coloured label to see what it is; the Market app has a button for each town's listings page and sends the page to the computer. Also: listings waiting to be checked no longer open a window when Audit Engine starts (they're one line on Today); a quote is no longer filed with the invoices; and an alarm the last inspection found not working or past its expiry makes that home's smoke alarm follow-ups urgent.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "1fe82f752917f38b324127106cdaa941dc9ea954aed618c7e56533f00bcce645",
- "exeSize": 43876864,
- "macSha256": "2eea6b4c6c4a42a2539a118d7d3aeaace8d34c3d4646af193c9365887caf0665",
- "macSize": 85199584
+ "exeSha256": "2818bc572ef2e3548758f3b012de8ceea7f57f72e180212dab4506b50d331166",
+ "exeSize": 44044800,
+ "macSha256": "41a510eda1f2a7f6f7c37dbd64c6e38c62ad41aebfc2f6d6ed4a1f0339a5ec64",
+ "macSize": 85497648
 }
