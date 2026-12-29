@@ -1,13 +1,13 @@
 {
- "version": "7.01",
- "notes": "Fewer buttons, smoke alarms that can't wait, and quotes. Each row and card now shows one main button, the next step, and a More ▾ menu with everything else: nothing was taken away, only folded in. A property's name is the link to it (the Open property button that did nothing on its own page is gone). A smoke alarm recorded as not working or expired now shows red as \"Can't wait\" at the top of its follow-ups, with Get it fixed… as the main button, even if it was moved to the next inspection; a laundry or kitchen with no alarm is a quiet note saying what to check. New Quotes page (Maintenance > Quotes): ask one or more suppliers for a quote under one job number, follow each quote along its line with the pūkeko pictures, send them to the owner, and turn the one they pick into the work order. When you file a document, it flies to its folder in the cabinet (you can switch this off in Tips, lists and alerts).",
+ "version": "7.02",
+ "notes": "Each job's timeline can now go anywhere, quotes are on your phone, and Work Tasks have their own timeline. A small version of a job's line, with its pūkeko, now shows at the top of the work order window and under a quote, work order or invoice when you check it before filing. Slide a bird in one place and every copy moves too. On the phone, the Work orders app has three tabs: Quotes, Work orders and Work Tasks. Each quote has its line, and you can slide it along: it asks the day, and you have 5 seconds to Undo before it goes to your computer. Work Tasks (jobs you do yourself) have their own line: Noted, Owner said yes (or not needed under the owner's limit), Done, Receipt in, Charged to owner. There's also a black-and-white paper version of the timeline, ready for the monthly and inspection reports: the tick boxes to add it there come in a later update.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "1c2b7209fecd7ff34bd870ceb55ab451583fe315173c46d862fd50b3c7a37c4f",
- "exeSize": 44487168,
- "macSha256": "6590f432b16fb74ecec242eed08f5d92e2b31ba7c72799bffdd3fffb64831c76",
- "macSize": 86358080
+ "exeSha256": "5f9f77ae90375ba8ec1f985ee810b3f9e3c3480307b99dc002d304b2b94b2f31",
+ "exeSize": 44568064,
+ "macSha256": "0f48bf48806a9091faaf0b63fe352a62b993fc8be5f2eef1ee8071803853b8e4",
+ "macSize": 86507408
 }
