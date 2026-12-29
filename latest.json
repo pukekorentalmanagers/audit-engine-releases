@@ -1,13 +1,13 @@
 {
- "version": "7.02",
- "notes": "Each job's timeline can now go anywhere, quotes are on your phone, and Work Tasks have their own timeline. A small version of a job's line, with its pūkeko, now shows at the top of the work order window and under a quote, work order or invoice when you check it before filing. Slide a bird in one place and every copy moves too. On the phone, the Work orders app has three tabs: Quotes, Work orders and Work Tasks. Each quote has its line, and you can slide it along: it asks the day, and you have 5 seconds to Undo before it goes to your computer. Work Tasks (jobs you do yourself) have their own line: Noted, Owner said yes (or not needed under the owner's limit), Done, Receipt in, Charged to owner. There's also a black-and-white paper version of the timeline, ready for the monthly and inspection reports: the tick boxes to add it there come in a later update.",
+ "version": "7.03",
+ "notes": "Fewer buttons on the phone too. On the phone's Today, the job card shows the main button and a More ▾ menu with Not now and Push back, the same as on the computer. In Follow-ups on the phone, a smoke alarm that isn't working or has expired shows red as \"Can't wait\" at the top, and its first button is Get it fixed…, which starts a work order. Done still closes it.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "5f9f77ae90375ba8ec1f985ee810b3f9e3c3480307b99dc002d304b2b94b2f31",
- "exeSize": 44568064,
- "macSha256": "0f48bf48806a9091faaf0b63fe352a62b993fc8be5f2eef1ee8071803853b8e4",
- "macSize": 86507408
+ "exeSha256": "b6afb07cdc186410257abe5c81e344b12f4362d56b61ca0c6aa977d28a3249eb",
+ "exeSize": 44568576,
+ "macSha256": "0a7b8bc2a9100f36d13d30404d835b2457b40d84464e581dd1acf8edda83ccde",
+ "macSize": 86507424
 }
