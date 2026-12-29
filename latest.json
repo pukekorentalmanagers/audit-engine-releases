@@ -1,6 +1,6 @@
 {
  "version": "7.05",
- "notes": "Two phone fixes. Turning your phone sideways and back no longer leaves the row of apps hidden and blurred under the clock. And you can now swipe right to go back to where you came from, on every screen of the phone app: start the swipe anywhere in the left inch of the screen, not right at the edge, so a thick phone case doesn’t get in the way. It takes the screen’s own back step first (a property back to the list, a folder up one), then back to the app you came from. Anything you’ve typed stays there.",
+ "notes": "Two phone fixes. Turning your phone sideways and back no longer leaves the row of apps hidden and blurred under the clock. And you can now swipe right to go back to where you came from, on every screen of the phone app: start the swipe anywhere within about 1.5 cm of the left side, not right at the edge, so a thick phone case doesn’t get in the way. It takes the screen’s own back step first (a property back to the list, a folder up one), then back to the app you came from. Anything you’ve typed stays there.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
