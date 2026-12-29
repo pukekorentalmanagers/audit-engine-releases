@@ -1,13 +1,13 @@
 {
- "version": "6.98",
- "notes": "Turn off what you don't want to see, and inspections ready to sign. Settings > Tips, lists and alerts (and Home > Tips, lists and alerts on the phone) has a switch for each kind of tip, list and alert, plus one on top for all of them: turning one off only hides it, the checks still run. Today shows Unprocessed inspections one at a time: the part that needs your eye in yellow, the owner's email already written, one Approve button. On the phone: press and hold any symbol, number or coloured label to see what it is; the Market app has a button for each town's listings page and sends the page to the computer. Also: listings waiting to be checked no longer open a window when Audit Engine starts (they're one line on Today); a quote is no longer filed with the invoices; and an alarm the last inspection found not working or past its expiry makes that home's smoke alarm follow-ups urgent.",
+ "version": "7.00",
+ "notes": "Your properties, on the PC and the phone, in the same look. The property page on the computer now has the phone's look: At a glance tiles across the top with a Needs attention row, and the cards sorted into four groups (People, The property, Jobs, Checks and records) in two columns. The old Property card is now The home, Keys, Smoke alarms and Scheduled maintenance; Owner, The home and Keys are short summary lines whose Change… button opens the same boxes as before. Toggle visibility hides what you don't need on this computer (hiding never stops a check, and Needs attention is never hidden). On the phone: Your properties (the Properties button right after Today, or the box on Home) opens each home's details and its folders; tap a tenant's number to ring, and Where things are is shared with the computer.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "2818bc572ef2e3548758f3b012de8ceea7f57f72e180212dab4506b50d331166",
- "exeSize": 44044800,
- "macSha256": "41a510eda1f2a7f6f7c37dbd64c6e38c62ad41aebfc2f6d6ed4a1f0339a5ec64",
- "macSize": 85497648
+ "exeSha256": "6ffdf6b7e72acb631f365b235957d24c15fb3d2f5dc5ff2e4a3d37828ff9a114",
+ "exeSize": 44211712,
+ "macSha256": "b5ae72c38328b3af99e8d598f674ddb43de6a0a6c2947b219b84facc9200017e",
+ "macSize": 85796304
 }
