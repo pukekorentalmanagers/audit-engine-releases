@@ -1,13 +1,13 @@
 {
- "version": "7.08",
- "notes": "In the phone's Inspections app, the window that opens from a Before you leave line now has the job button beside Checked, so you can start a work order, quote request, owner question or Work task from there. If a job from an earlier inspection is still going on that item, the button shows that job instead of starting a second one. The comments box for the owner is now called Diary comments: they still go in the owner's report, and each inspection's comments are also saved as a diary note on the property. An AO question now says it's waiting for the inspection report email until that email goes, then it turns OA Owner asked.",
+ "version": "7.09",
+ "notes": "The supplier box is now a list, on the phone and the PC: start typing and it narrows to matching suppliers, or tap the arrow to scroll through them all. If you mistype a supplier you already have, it asks \"Did you mean ...?\". A new supplier's name is kept as typed: when the inspection is saved, the quote request waits on Today and on the Quotes tab of Work orders for their email address. Add it there and the supplier goes into your list once, then the request opens for you to read and send. Also: at most 4 photos go with a work order or quote request email from the phone, each made smaller (about 500 KB).",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "de9729ace0498179cd47fa53bebbcaf9dfe298e3ac733d5e6cc8dbf71c46e9cf",
- "exeSize": 44701184,
- "macSha256": "fdc3e8a249e7f3d4b0ee6e26340ffdf7e9936c6a986ae806e7064df8cb94fb4f",
- "macSize": 86723936
+ "exeSha256": "a29f639bac1a89393d88a571156df400040bf14fd9e471ea09f8493244e91f0f",
+ "exeSize": 44737024,
+ "macSha256": "375c7d95016a001b9211c8713b3ee543bf79401c79ac28b8d372fb553e52ca7e",
+ "macSize": 86806112
 }
