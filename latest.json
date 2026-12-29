@@ -1,13 +1,13 @@
 {
- "version": "6.87",
- "notes": "The Today menu now starts with Waiting for you: one line for each kind of work that's waiting, with its number, such as File 2 Scan Man documents, Process 7 receipts, Work orders to follow up and Invoices received. Click a line to go straight to that work. Under it are your everyday places in the same order every time: Today's page, Today's checklist, Calendar and Follow-ups. Today's page and the phone's Today show the same list with the same words. The Filing cabinet line under Properties no longer carries a number. Also: invoices and receipts open full size beside what was read.",
+ "version": "6.88",
+ "notes": "Emails with attachments now come to Today: Waiting for you has a line such as Check 2 emails with attachments, and Today > Email attachments lists them. Look at it shows the document large with the email beside it, and you can File it, Reply to the sender, or both. Not needed takes one off for good (Undo brings it back). Logos, invitations, invoices (they go to Invoices received) and anything already filed are left out, and a reply alone never clears an email: filing it or Not needed does. An applicant's papers can only go in Tenant Selection. Nothing in Outlook is ever changed. Also: Routine tasks on Today (your listing pages to snip, the bank login, and how things stand, ticked off as you go).",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "2c1b7ea5b5b1738036fb335addb57df6842c51bbe12d446d21acbd3a21e0d322",
- "exeSize": 43218432,
- "macSha256": "ca72256c53aee6bd84b6a9b8b0a2cb6543709ff2da64c36fe986ff45d038e650",
- "macSize": 83958096
+ "exeSha256": "5f5fe15592c32b24e69ae2c2fc5f5a2610ca9f4af800dfa2f4aa108f60745548",
+ "exeSize": 43436032,
+ "macSha256": "1073b0027bad7a77377174aa31796c244b2dab95d4053a913615fd1d5bf74ef1",
+ "macSize": 84338672
 }
