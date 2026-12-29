@@ -1,13 +1,13 @@
 {
- "version": "6.86",
- "notes": "Scans from Scan Man now show on Today, under What needs doing, with a small picture, what each one is and where it goes. Look and file opens the scan in a large window you can zoom and drag, beside what was read and where it goes; nothing is filed until you click File it (or choose somewhere else). Receipts waiting show there too. Also: Audit Engine now asks each office once where it keeps invoices to pay and paid ones (yours are found by themselves, nothing to click); change it in Settings.",
+ "version": "6.87",
+ "notes": "The Today menu now starts with Waiting for you: one line for each kind of work that's waiting, with its number, such as File 2 Scan Man documents, Process 7 receipts, Work orders to follow up and Invoices received. Click a line to go straight to that work. Under it are your everyday places in the same order every time: Today's page, Today's checklist, Calendar and Follow-ups. Today's page and the phone's Today show the same list with the same words. The Filing cabinet line under Properties no longer carries a number. Also: invoices and receipts open full size beside what was read.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "27a8221c590e5a310189f5b0533a9ce220a4f85b5fe7ca78888b8b4985b769ff",
- "exeSize": 43174912,
- "macSha256": "4249537e7f77e5cdb39e77cd0e9f9be275980016f7dac2222c2f55c3eb5702dd",
- "macSize": 83874112
+ "exeSha256": "2c1b7ea5b5b1738036fb335addb57df6842c51bbe12d446d21acbd3a21e0d322",
+ "exeSize": 43218432,
+ "macSha256": "ca72256c53aee6bd84b6a9b8b0a2cb6543709ff2da64c36fe986ff45d038e650",
+ "macSize": 83958096
 }
