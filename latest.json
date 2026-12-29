@@ -1,13 +1,13 @@
 {
- "version": "6.89",
- "notes": "On the phone: after you scan a document in Scan Man it opens straight away, full screen with pinch to zoom, then shows what your computer read and where it goes; tap File it and it's done (it also waits on Today if you'd rather do it later). Invoices received on the phone show each invoice full screen too. Today on the phone also lists emails with attachments to look at and your routine tasks (listing pages, the bank file, how things stand). Scanned documents are no longer filed by themselves: each waits for your File it.",
+ "version": "6.91",
+ "notes": "Quieter alerts: only serious things are red now (someone could be hurt, real money lost or a legal deadline missed), for example an expired smoke alarm, insurance that runs out within a week, a bond close to its lodging deadline, a failed Healthy Homes report or an inspection four weeks past its limit with nothing booked. Everything else is a blue dot on the folder tree and the property page, and blue never comes to Today. The dots show in the client view too. Smoke alarm or key details that the next inspection will collect can wait for it, for every home at once. Four weeks before an insurance certificate runs out, an email asking the owner for the new one is ready on Today (and homes with no certificate get one email per owner). Work orders, Work Tasks and follow-ups have Push back: a week, two weeks or a day you pick. Every date box uses the same little calendar. Invoices, receipts and scans are checked on one short card: type, total, file name and where it goes, with the buttons for that kind of document.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "fdc6961324f01f509202a8a71f6b683ef1a6505dee6bb9f638c8a54a2bca7728",
- "exeSize": 43501568,
- "macSha256": "a047e28e07627282bf501841d79742417f863fc80e942f9bd4a6d24d6de06b1b",
- "macSize": 84454864
+ "exeSha256": "468c452a810dc97cdf48c62f2cf2be616180cb0d977201f38947048a52c0999b",
+ "exeSize": 43819008,
+ "macSha256": "1eb8f51768558cec0c258d1f0689f5df9b2c565df82cab4bd21ff226f5c2bb71",
+ "macSize": 85084000
 }
