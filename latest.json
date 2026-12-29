@@ -1,13 +1,13 @@
 {
- "version": "7.05",
- "notes": "Two phone fixes. Turning your phone sideways and back no longer leaves the row of apps hidden and blurred under the clock. And you can now swipe right to go back to where you came from, on every screen of the phone app: start the swipe anywhere within about 1.5 cm of the left side, not right at the edge, so a thick phone case doesn’t get in the way. It takes the screen’s own back step first (a property back to the list, a folder up one), then back to the app you came from. Anything you’ve typed stays there.",
+ "version": "7.06",
+ "notes": "In the phone's Inspections app, each item now has one job button in place of the WO, WT and AO buttons. Press and hold it to choose: AO Ask the owner, RQ Request a quote, RWO Request a work order, or WT Work task. Once a job is under way the button shows where it's up to with letters, the day and the pūkeko picture (for example QR Quote requested, then WOR Work order requested), and blue dots for each reminder sent. Tap it to see the job's history, send another reminder or end the job. Older inspections and work orders show where they are up to by themselves.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "6b9feb543b5efab1e4b6b611308c58697f78eabee87f414a57fcf72b9919625f",
- "exeSize": 44603392,
- "macSha256": "9d0691245907c014e981cd6b57f2559da30fd83e20ec4ab31f1094a52813bc61",
- "macSize": 86573664
+ "exeSha256": "b7af66aa34e2c7ea07c323997e879141dfb1fe273f8af0b8988a200650caf020",
+ "exeSize": 44694016,
+ "macSha256": "430b8da3f8ef51c884a76cd1bb1bdc8f81a060c411e5e9b1b92fd29c5fa746f3",
+ "macSize": 86723888
 }
