@@ -1,13 +1,13 @@
 {
- "version": "6.79",
- "notes": "Every invoice you send (and any credit note) now goes, as a copy, to where your accountant looks: the INVOICES WE SENT folder in that two months' folder, made in the next two months' folder when it isn't there. The name starts with the date and shows the GST charged. Audit Engine asks once where they should go and remembers it. On Two-month documents, money going out and money coming in have their own totals. Also fixed: the receipts spreadsheet was sometimes put in the accountant's folder when you hadn't asked for it.",
+ "version": "6.85",
+ "notes": "When a supplier's invoice comes in by email, Audit Engine now looks in your bank data for a payment you've already made: same invoice number and amount shows \"Paid already?\", same amount and supplier name shows \"May have been paid\", and the Reply to the supplier fills in the day and amount. It never marks anything paid or sends anything by itself. Also: Reply to the supplier on emailed invoices (on the phone too); Westpac PDF statements read from Input\\Bank Data, with the trust account set to -001 and the business account to -000 (Undo on Invoices out > Bank files); one inspection notice window everywhere, with the correct notice times; and Properties > All properties opens the property list again.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "29acbeadcb2bb94ddfb0908b42a639f5693e99d27630bfe8bf0a7db724bb7f86",
- "exeSize": 42862592,
- "macSha256": "eefff25f18b45ab642504994d4364ecda064f8ba6d9c3478393a5725661f51c2",
- "macSize": 83344496
+ "exeSha256": "404c1ee32ecfe9b31e0913bd57a8491a6fcae05a186c3f93d0212dd616d1980e",
+ "exeSize": 43102720,
+ "macSha256": "7af2f92e72960aea89c061a0b94e867aed3ed864fc0ba60065120d8cd956adef",
+ "macSize": 83725376
 }
