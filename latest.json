@@ -1,13 +1,13 @@
 {
- "version": "6.74",
- "notes": "Create invoice on your phone. A new app on the phone's Home screen: choose who it's to (usually the owner) and the property, add each item with its price and plus GST or includes GST (costs you've already paid for that property can be added with one tap), pick when it's due (14 days, 20 days or the end of the month), then check the invoice and the email as they will look. Send it, and your computer gives it the next number, makes the PDF and Outlook on your PC emails it once. Or make it now and email it later from Invoices out. It's the same invoices, numbers, GST rules and bank account as Invoices out on the computer.",
+ "version": "6.75",
+ "notes": "Rent received fix. On 28 December Audit Engine read a tenancy list from Palace, sitting in your Downloads, as if it were a bank file, and saved its rows as rent payments. This update takes those payments out by itself (nothing in Downloads is touched) and says so at the top of Rent received and the Rent list for Palace, with a Put them back button if you want them. From now on only a real bank statement is ever read as one: a list of tenants, tenancies, owners or properties is turned away wherever it's read.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "4bd36e8352e3ac55d594fc1179a3b2303c3b828aae50b746c498f9059346f3bc",
- "exeSize": 42454528,
- "macSha256": "e2350de7db8075323d82da9fe756ec099e10ecc9b365b69e41abc32ddae92f1c",
- "macSize": 82500544
+ "exeSha256": "240291237543c28b30810a8f5bac54b870524886e70a0a513a3d44c148d4026f",
+ "exeSize": 42489856,
+ "macSha256": "1afc1946446a77a0ef9eb61746edcab9ae099851bf6d2c85118e791269b2e0e0",
+ "macSize": 82566432
 }
