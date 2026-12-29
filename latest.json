@@ -1,13 +1,13 @@
 {
- "version": "6.73",
- "notes": "A dot that shows whether your phone and PC are connected. On your phone it sits at the right-hand end of the top row of apps: green means your PC is in touch, red means it isn't (asleep, switched off or no internet), grey means the phone has no signal. Tap it to see why. On the PC there's a dot top right after the toolbar icons: green while it reaches the phone link, and pointing at it says when your phone was last in touch. When the PC goes to sleep or Audit Engine is closed, the phone shows red straight away and says which.",
+ "version": "6.74",
+ "notes": "Create invoice on your phone. A new app on the phone's Home screen: choose who it's to (usually the owner) and the property, add each item with its price and plus GST or includes GST (costs you've already paid for that property can be added with one tap), pick when it's due (14 days, 20 days or the end of the month), then check the invoice and the email as they will look. Send it, and your computer gives it the next number, makes the PDF and Outlook on your PC emails it once. Or make it now and email it later from Invoices out. It's the same invoices, numbers, GST rules and bank account as Invoices out on the computer.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "5802d175179d8edf939e3cabbd8d7edc228d8840fabcdb0a18373cbbdef0be6b",
- "exeSize": 42396672,
- "macSha256": "e508f9e683810963a7cb03e816098f24091a8097e5084c82d8cd923690dd38cf",
- "macSize": 82383712
+ "exeSha256": "4bd36e8352e3ac55d594fc1179a3b2303c3b828aae50b746c498f9059346f3bc",
+ "exeSize": 42454528,
+ "macSha256": "e2350de7db8075323d82da9fe756ec099e10ecc9b365b69e41abc32ddae92f1c",
+ "macSize": 82500544
 }
