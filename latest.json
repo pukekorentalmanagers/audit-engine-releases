@@ -1,13 +1,13 @@
 {
- "version": "6.76",
- "notes": "Invoices out: are they paid? Audit Engine now reads the bank file for you. A payment with the invoice number and exactly the amount owed is recorded on the invoice by itself; anything less certain waits under Bank files on Invoices out for your Yes or No. An overdue invoice says \"chase the payment\" only when the bank file goes past its due day; otherwise it asks for a newer bank file. From the first working day of each month, Today asks for last month's bank files (the trust account, and the account invoices are paid into if it's a different one) and ticks itself off once they're in. On the phone, Today has a Choose the bank file button: download the file in internet banking, choose it, and it goes to your computer.",
+ "version": "6.77",
+ "notes": "Invoices that come by email now come with a suggestion of where they go, and why: the owner's EOM folder (it fits the rent left this month), our own EOM folder (a supplier whose bills are already there), or too large for the rent left this month, so the owner pays it directly. Today's line opens Invoices received: Waiting to process at the top (click one, check the suggestion, Confirm) and Processed below, showing where each invoice is now (owner's EOM, our EOM, sent to the owner, archived). Too large: it's filed on the property as \"The owner pays it directly\" and the email to the owner opens with the invoice attached, for you to check and send. \"Billed twice?\" warns when it looks like a second invoice for the same job. On the phone: a new Invoices received app with the same two boxes.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "d13a64a669375a27c30452b5b7606f069b907be43e0333b4a6aa14b56a4ad71a",
- "exeSize": 42604544,
- "macSha256": "b5f93b0d3c214311475f43202f2a7257f21e92ab0da29bf654a8ab7852bc5bf5",
- "macSize": 82798576
+ "exeSha256": "8cca38247594516ada4ba8af4d24e59c6d84035a6b65d05721dd3154bfe0ac46",
+ "exeSize": 42749952,
+ "macSha256": "2d5b170a1e1bebcff27f1156a0e6490c3989ae6bafe1ce3460e949af5fcc3906",
+ "macSize": 83079552
 }
