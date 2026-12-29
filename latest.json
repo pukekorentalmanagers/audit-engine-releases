@@ -1,13 +1,13 @@
 {
- "version": "6.88",
- "notes": "Emails with attachments now come to Today: Waiting for you has a line such as Check 2 emails with attachments, and Today > Email attachments lists them. Look at it shows the document large with the email beside it, and you can File it, Reply to the sender, or both. Not needed takes one off for good (Undo brings it back). Logos, invitations, invoices (they go to Invoices received) and anything already filed are left out, and a reply alone never clears an email: filing it or Not needed does. An applicant's papers can only go in Tenant Selection. Nothing in Outlook is ever changed. Also: Routine tasks on Today (your listing pages to snip, the bank login, and how things stand, ticked off as you go).",
+ "version": "6.89",
+ "notes": "On the phone: after you scan a document in Scan Man it opens straight away, full screen with pinch to zoom, then shows what your computer read and where it goes; tap File it and it's done (it also waits on Today if you'd rather do it later). Invoices received on the phone show each invoice full screen too. Today on the phone also lists emails with attachments to look at and your routine tasks (listing pages, the bank file, how things stand). Scanned documents are no longer filed by themselves: each waits for your File it.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "5f5fe15592c32b24e69ae2c2fc5f5a2610ca9f4af800dfa2f4aa108f60745548",
- "exeSize": 43436032,
- "macSha256": "1073b0027bad7a77377174aa31796c244b2dab95d4053a913615fd1d5bf74ef1",
- "macSize": 84338672
+ "exeSha256": "fdc6961324f01f509202a8a71f6b683ef1a6505dee6bb9f638c8a54a2bca7728",
+ "exeSize": 43501568,
+ "macSha256": "a047e28e07627282bf501841d79742417f863fc80e942f9bd4a6d24d6de06b1b",
+ "macSize": 84454864
 }
