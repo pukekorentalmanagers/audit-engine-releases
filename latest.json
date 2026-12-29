@@ -1,13 +1,13 @@
 {
- "version": "6.85",
- "notes": "When a supplier's invoice comes in by email, Audit Engine now looks in your bank data for a payment you've already made: same invoice number and amount shows \"Paid already?\", same amount and supplier name shows \"May have been paid\", and the Reply to the supplier fills in the day and amount. It never marks anything paid or sends anything by itself. Also: Reply to the supplier on emailed invoices (on the phone too); Westpac PDF statements read from Input\\Bank Data, with the trust account set to -001 and the business account to -000 (Undo on Invoices out > Bank files); one inspection notice window everywhere, with the correct notice times; and Properties > All properties opens the property list again.",
+ "version": "6.86",
+ "notes": "Scans from Scan Man now show on Today, under What needs doing, with a small picture, what each one is and where it goes. Look and file opens the scan in a large window you can zoom and drag, beside what was read and where it goes; nothing is filed until you click File it (or choose somewhere else). Receipts waiting show there too. Also: Audit Engine now asks each office once where it keeps invoices to pay and paid ones (yours are found by themselves, nothing to click); change it in Settings.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "404c1ee32ecfe9b31e0913bd57a8491a6fcae05a186c3f93d0212dd616d1980e",
- "exeSize": 43102720,
- "macSha256": "7af2f92e72960aea89c061a0b94e867aed3ed864fc0ba60065120d8cd956adef",
- "macSize": 83725376
+ "exeSha256": "27a8221c590e5a310189f5b0533a9ce220a4f85b5fe7ca78888b8b4985b769ff",
+ "exeSize": 43174912,
+ "macSha256": "4249537e7f77e5cdb39e77cd0e9f9be275980016f7dac2222c2f55c3eb5702dd",
+ "macSize": 83874112
 }
