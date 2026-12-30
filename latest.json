@@ -1,13 +1,13 @@
 {
- "version": "7.23",
- "notes": "Invoices waiting to send: when a repeating invoice is ready, Invoices out on your phone now says \"1 invoice waiting to send\" right at the top, with one button, Check and send. It shows the invoice and the email exactly as they will go, then one tap on Send it. It is only ever sent once. The computer's Invoices out uses the same words.",
+ "version": "7.24",
+ "notes": "Invoice settings on your phone can now be changed: turn on the Edit switch at the top right of Invoices out > Settings, then tap a line. Edit turns off by itself when you leave. The GST number and the bank account ask \"are you sure?\" first, showing the old and the new. The computer has the same Edit switch. Paid invoices now drop into their own Paid section under the invoices, on the computer and the phone. Connecting a phone is easier: scan the code on the computer with your phone’s Camera and follow the pictures.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "e5a86056daeb2707e6280abfa144413c584c9a864f0c2d41126318222542f59e",
- "exeSize": 46127104,
- "macSha256": "d5778cbab8d50de23b8bdeb16862d4073cbb1ae59c53f2884f59f9679e85c942",
- "macSize": 89616240
+ "exeSha256": "4828223f1e72ffc3967817f4fe4f3edcd2bfbe8bf607280948e9f577edaf3823",
+ "exeSize": 46160896,
+ "macSha256": "bcd1df8c9ba50e6ccb2ffaaf1192ed0553dbda6166658035d67f0527c75b2e99",
+ "macSize": 89682320
 }
