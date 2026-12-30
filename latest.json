@@ -1,13 +1,13 @@
 {
- "version": "7.12",
- "notes": "Email inspection notices straight to the tenant's email. Notices now use the tenant's email, with nothing to confirm. If a tenant has no email at all, type it in the notice window and it's saved to their details. When you chose \"The tenant agreed\", a printed letter also says \"As we agreed\", and its Good to know no longer talks about 48 hours' notice. A letter that doesn't meet the notice rules shows the alert and can still be made.",
+ "version": "7.13",
+ "notes": "Diary follow-up. Write in the diary now has the heading \"Flag this diary note for:\" above the ★ (for the owner) and pūkeko (for us) buttons, on the PC and the phone. The notebook is now the only place for diary notes: the Diary comments box on the phone's inspection is gone. Comments already typed there are kept and still go in the report. ★ diary notes written at an inspection go in the owner's report under Comments; the rest stay private. The Diary summary tick adds the other ★ notes since the last inspection. On Before you leave, the boxes that stay say where their words go (keys, alarm expiry, smoke alarm answers, a maintenance job, the key box).",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "97540ea524a8b12d2134f6b2a008ce6c46aab9c099451a6e4664c930820b301d",
- "exeSize": 44813824,
- "macSha256": "e1eb75c51682e4d4d09a6d5674b7fca3a56ccd612fee29dcccdcb6d283cd5ecd",
- "macSize": 86937984
+ "exeSha256": "2bca62842b3a5ba2da7a246a9805c659538b9be522a9c43e23abb50a19754497",
+ "exeSize": 44816896,
+ "macSha256": "312f4df2dc6e6036cf53cd44e2a3524d0c5e3333c2c60bfc3122e9a482faa0dd",
+ "macSize": 86954368
 }
