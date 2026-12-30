@@ -1,13 +1,13 @@
 {
- "version": "7.24",
- "notes": "Invoice settings on your phone can now be changed: turn on the Edit switch at the top right of Invoices out > Settings, then tap a line. Edit turns off by itself when you leave. The GST number and the bank account ask \"are you sure?\" first, showing the old and the new. The computer has the same Edit switch. Paid invoices now drop into their own Paid section under the invoices, on the computer and the phone. Connecting a phone is easier: scan the code on the computer with your phone’s Camera and follow the pictures.",
+ "version": "7.25",
+ "notes": "Invoices now go from your phone even when the computer is off. Once your phone is signed in to Microsoft (Emails from this phone), Check it shows the invoice's own number and Send it emails it straight away from your work email, with the same PDF the computer makes. The computer files it and records it the next time it's on. Waiting repeating invoices go the same way, and the phone's Today lists them. Invoices out on the computer explains any numbers that aren't on the list. Also: an easier first-time set-up for new users, and a picture on the phone's Microsoft sign-in if it asks for a passkey.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "4828223f1e72ffc3967817f4fe4f3edcd2bfbe8bf607280948e9f577edaf3823",
- "exeSize": 46160896,
- "macSha256": "bcd1df8c9ba50e6ccb2ffaaf1192ed0553dbda6166658035d67f0527c75b2e99",
- "macSize": 89682320
+ "exeSha256": "d835a75a02446f37a0ba64cfa0fd7cd36d8ca3e0658e77bc28910abbb55a385c",
+ "exeSize": 46294016,
+ "macSha256": "4c4afa0840bf31fabea97fd8bc7f9ec492d19a06116b75f1a60e6166e9e6fa23",
+ "macSize": 89913952
 }
