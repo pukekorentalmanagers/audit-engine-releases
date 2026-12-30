@@ -1,13 +1,13 @@
 {
- "version": "7.18",
- "notes": "Lifelike icon pictures. The toolbar, the phone app's top row and Home tiles, and the Phone Apps cards now use the lifelike pictures you made, and the filing cabinet is a real cabinet whose drawers open: the top drawer when you drag a document on, the middle drawer when a listing is filed, the bottom drawer when filed documents fly to their folder, and a blue top drawer when receipts are waiting. The Pukeko logo is unchanged. Prefer the old line drawings? Settings > Help tips > Icon pictures > Line drawings (as before); your phones follow the computer's choice.",
+ "version": "7.19",
+ "notes": "Invoices out is tidier, in two tabs: Invoices and Settings. On the Invoices tab: the buttons, the four boxes (click Overdue to list only the overdue ones), one bank line saying how far payments are checked with Add bank file (or drag your bank statements onto it, PDF or CSV, several at once), and each invoice on one line: number, who, date, amount and its status oval. Click the oval for everything you can do with it; click the line to see the details. The Settings tab holds the invoice details, your accountant's folder, which bank account is which and the bank statements folder.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "fc7716e8859e98c1b1e513147a5615839d10a784256c854f8992b78073fffe79",
- "exeSize": 45757440,
- "macSha256": "d7671be92dbbe09b989d023b7421260679000cd867684ab859e3b3372ab06bf3",
- "macSize": 88885744
+ "exeSha256": "6a0083ea76b702c7cd9c855a5b0e0f0e9b16ba978c6cd4989d3bb22971815dde",
+ "exeSize": 45767168,
+ "macSha256": "a405c2cb142f75569337338729a7fac9f9352b5aafbb83d9a367b097d4afdc5a",
+ "macSize": 88902128
 }
