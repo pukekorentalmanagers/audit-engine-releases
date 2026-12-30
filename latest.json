@@ -1,13 +1,13 @@
 {
- "version": "7.16",
- "notes": "Codes and bank details on the phone, and changes from the phone. The phone now shows the key box code, the alarm code and the owner's whole bank account number, the same as the PC. On the phone you can change an owner's contact details and bank account, and a tenant's email, as well as the details you could already change; if your PC changed the same thing in the meantime, it asks you there which one is right. Before a key box code, alarm code or bank account number is changed, on the phone or the PC, Audit Engine asks you to check it, showing what it was and what it will be. Rent, dates and the bond still change on the PC, which takes you through the letters they need.",
+ "version": "7.17",
+ "notes": "Book inspections between two times, and book from the phone without the PC. The notice window and the phone now have From and To boxes (To fills in an hour after From and can be changed); the range shows in the email, letters, calendar and lists, and both ends must fall between 8 am and 7 pm. If a time that day is already booked, the next free time is suggested. On the phone, Bookings always shows; it checks the notice rules itself and shows the email straight away. Send from this phone uses the phone's own email app and works with the PC off: the PC records the notice when it's next on. Send through the PC: send once and close the phone; the PC checks again before Outlook sends, and the phone always says truthfully whether it was sent. Fixed: an email from the phone was left open in Outlook on the PC waiting for Send. Audit Engine now starts Outlook if it's closed, waits until it's ready and tries again, never sending twice; if Outlook still refuses, the phone says Not sent and why. Also: the green Connected card moves to the bottom of Home once read, date boxes fit on iPhone, and scans can be emailed from the phone.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "ee3e981c1dbd01d3d4ab81a734e331ff0a6ddb4aa3e4be00fac243896ce80327",
- "exeSize": 45184000,
- "macSha256": "f79853233f7f4440b58ea154a5134dc080e3966ae90f79b79ff33723c4695e48",
- "macSize": 87699232
+ "exeSha256": "c9d52c9f5c97e085a4aff2cec4ef358eebbe8c15a4b2918c5e01f09d9a3b64db",
+ "exeSize": 45257728,
+ "macSha256": "f980deb075b8fbafc2f45ef4b450a152fde299aa84a149a23627203c6d515fd6",
+ "macSize": 87832416
 }
