@@ -1,13 +1,13 @@
 {
- "version": "7.15",
- "notes": "Book the inspections that are due, on the PC and the phone. The Inspections page now opens on one list, Inspections due: each home says when it's due, or the day and time it's booked, with one Book button. Everything else is behind More (book several on one day, put off several, the phone app, imported lately), and the page has a Settings tab for your inspection day, how often you inspect and the Christmas break. Book several on one day now goes through the same notice window and alert, and any day can be booked. On the phone, the Inspections app has a second tab, Bookings: book a home there, see the same alert and the notice email, and your PC sends it through Outlook. The home shows as booked once the PC has sent it. Also: insurance that's already on file now shows on the property.",
+ "version": "7.16",
+ "notes": "Codes and bank details on the phone, and changes from the phone. The phone now shows the key box code, the alarm code and the owner's whole bank account number, the same as the PC. On the phone you can change an owner's contact details and bank account, and a tenant's email, as well as the details you could already change; if your PC changed the same thing in the meantime, it asks you there which one is right. Before a key box code, alarm code or bank account number is changed, on the phone or the PC, Audit Engine asks you to check it, showing what it was and what it will be. Rent, dates and the bond still change on the PC, which takes you through the letters they need.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "a576d718e2b41a90cec068b0a803ccf677c493c312ae6da15e64825e6fba1418",
- "exeSize": 45122560,
- "macSha256": "d07b126f65947925e7c5dc4e3989ab2ef818c9f2a4c46190bc7aeb4a7e3c7adf",
- "macSize": 87600576
+ "exeSha256": "ee3e981c1dbd01d3d4ab81a734e331ff0a6ddb4aa3e4be00fac243896ce80327",
+ "exeSize": 45184000,
+ "macSha256": "f79853233f7f4440b58ea154a5134dc080e3966ae90f79b79ff33723c4695e48",
+ "macSize": 87699232
 }
