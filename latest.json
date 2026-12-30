@@ -1,13 +1,13 @@
 {
- "version": "7.22",
- "notes": "Applicants on your phone: a new Applicants app shows your applicants in your order of preference and where each is up to. Ring a referee with one tap, put them on speaker and tap Yes, No, Mostly or Not sure, or type a few words or paste their text; it's kept as you type and reaches the computer when there's signal, even if the computer is off now. Change the order of preference on the phone too. The tenancy agreement for the owner's choice can be filled in on the phone; the computer makes it, you read every page on the phone with the places that need a look marked in colour (blue = check, green = fine, red = put right first), then tick and save. The marks are only on the screen, never on the agreement. Sending it to be signed stays on the computer. Also: tap the dot on the phone to see your PC's version and update the PC from the phone.",
+ "version": "7.23",
+ "notes": "Invoices waiting to send: when a repeating invoice is ready, Invoices out on your phone now says \"1 invoice waiting to send\" right at the top, with one button, Check and send. It shows the invoice and the email exactly as they will go, then one tap on Send it. It is only ever sent once. The computer's Invoices out uses the same words.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "ab8352f798249583356b162cb5fec3aabca546c56a8fb683921dc1a53ff9412d",
- "exeSize": 46123008,
- "macSha256": "0da32858d2488338e7d66975e9f7d11695595fbe2a800ffee926841ecf8a7a5f",
- "macSize": 89616224
+ "exeSha256": "e5a86056daeb2707e6280abfa144413c584c9a864f0c2d41126318222542f59e",
+ "exeSize": 46127104,
+ "macSha256": "d5778cbab8d50de23b8bdeb16862d4073cbb1ae59c53f2884f59f9679e85c942",
+ "macSize": 89616240
 }
