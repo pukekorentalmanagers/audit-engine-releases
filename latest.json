@@ -1,13 +1,13 @@
 {
- "version": "7.13",
- "notes": "Diary follow-up. Write in the diary now has the heading \"Flag this diary note for:\" above the ★ (for the owner) and pūkeko (for us) buttons, on the PC and the phone. The notebook is now the only place for diary notes: the Diary comments box on the phone's inspection is gone. Comments already typed there are kept and still go in the report. ★ diary notes written at an inspection go in the owner's report under Comments; the rest stay private. The Diary summary tick adds the other ★ notes since the last inspection. On Before you leave, the boxes that stay say where their words go (keys, alarm expiry, smoke alarm answers, a maintenance job, the key box).",
+ "version": "7.14",
+ "notes": "Full property and owner details, the same on the phone and the PC. A property on the phone now shows the tenancy (tenants with tap-to-ring and email, rent and dates, bond, household, pets, upkeep), the owner (name, phone, email, spend limit, meth, insurance), jobs (inspections, work orders, expenses, follow-ups, checklists) and checks (compliance, score, activity), in the same groups as the PC. New Owners page on the phone (top bar, after Properties), linked from each property: at a glance, contact details, their properties, fees and payments, notes and questions. The PC's Owners page now uses the same layout. Swipe forward on the phone: inside an app the screen follows your finger, and a swipe left goes forward again after going back. Ask for a quote from anywhere: + Ask for a quote on the phone's Quotes and Work orders tabs (same steps as a work order, the email asks for a price only), and + New work order / + Ask for a quote on the PC's Work orders tab, choosing the property first. Repeating invoices: \"Which invoice is the first?\" lists the real invoice days to pick from. Invoices paid: on Invoices out the More button is now a status dropdown (Awaiting payment by, Paid on: please verify, Payment overdue since). A payment found in the bank file waits for you to Confirm or say Not found, with the bank lines shown to zoom and move. Phone invoices: each invoice sent to the computer is folded to one line (number, who to, date, amount, status); tap to open it, and once emailed it shows the computer's view. Key box code on the PC: shows when it was last changed, with a Show button; the Keys report can include it (ticked each time) and always lists the key number and notes.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "2bca62842b3a5ba2da7a246a9805c659538b9be522a9c43e23abb50a19754497",
- "exeSize": 44816896,
- "macSha256": "312f4df2dc6e6036cf53cd44e2a3524d0c5e3333c2c60bfc3122e9a482faa0dd",
- "macSize": 86954368
+ "exeSha256": "a0977f1f54fd77cbed20e0f128053b7d189da47e351cf131e66ee1f89611e6e2",
+ "exeSize": 45023744,
+ "macSha256": "5b9872f15f1047b9d52a284e22c02b685b6aefe76dcbcc7256d29bd1a542aef3",
+ "macSize": 87401040
 }
