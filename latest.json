@@ -1,13 +1,13 @@
 {
- "version": "7.17",
- "notes": "Book inspections between two times, and book from the phone without the PC. The notice window and the phone now have From and To boxes (To fills in an hour after From and can be changed); the range shows in the email, letters, calendar and lists, and both ends must fall between 8 am and 7 pm. If a time that day is already booked, the next free time is suggested. On the phone, Bookings always shows; it checks the notice rules itself and shows the email straight away. Send from this phone uses the phone's own email app and works with the PC off: the PC records the notice when it's next on. Send through the PC: send once and close the phone; the PC checks again before Outlook sends, and the phone always says truthfully whether it was sent. Fixed: an email from the phone was left open in Outlook on the PC waiting for Send. Audit Engine now starts Outlook if it's closed, waits until it's ready and tries again, never sending twice; if Outlook still refuses, the phone says Not sent and why. Also: the green Connected card moves to the bottom of Home once read, date boxes fit on iPhone, and scans can be emailed from the phone.",
+ "version": "7.18",
+ "notes": "Lifelike icon pictures. The toolbar, the phone app's top row and Home tiles, and the Phone Apps cards now use the lifelike pictures you made, and the filing cabinet is a real cabinet whose drawers open: the top drawer when you drag a document on, the middle drawer when a listing is filed, the bottom drawer when filed documents fly to their folder, and a blue top drawer when receipts are waiting. The Pukeko logo is unchanged. Prefer the old line drawings? Settings > Help tips > Icon pictures > Line drawings (as before); your phones follow the computer's choice.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "c9d52c9f5c97e085a4aff2cec4ef358eebbe8c15a4b2918c5e01f09d9a3b64db",
- "exeSize": 45257728,
- "macSha256": "f980deb075b8fbafc2f45ef4b450a152fde299aa84a149a23627203c6d515fd6",
- "macSize": 87832416
+ "exeSha256": "fc7716e8859e98c1b1e513147a5615839d10a784256c854f8992b78073fffe79",
+ "exeSize": 45757440,
+ "macSha256": "d7671be92dbbe09b989d023b7421260679000cd867684ab859e3b3372ab06bf3",
+ "macSize": 88885744
 }
