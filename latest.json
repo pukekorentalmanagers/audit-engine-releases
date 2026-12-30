@@ -1,13 +1,13 @@
 {
- "version": "7.20",
- "notes": "Invoices out: the status dropdown on a sent invoice now has Correct and resend… (a copy to fix; once you make the corrected one, the old one is cancelled with a credit note, and the new one's email says it replaces it and attaches that credit note) and Forgive what's owed… (Forgive the rest… on a part-paid one: a credit note for what's still owed, with its share of the GST; it then shows as Forgiven and nothing is owed). Cancelled and forgiven invoices have Email the credit note…. Nothing is emailed until you press Send. On your phone, the Invoices app is now Invoices out: the same list as the computer, with its boxes, bank line and Settings, even with the computer off; you can Check the payment… (Confirm or Not found) from the phone.",
+ "version": "7.21",
+ "notes": "New page: Letting > Applicants and agreements. Each application has its own tab named after the people on it; drag the tabs into your order of preference (your top three go in the owner's report). Drop TPS application PDFs on it and people applying together come in as one application, with everything read shown beside the PDF to check first (birth dates and ID copies are never kept). Record a reference by pasting the referee's text or typing what they said on the phone. The agreement shows each tenant's email as an address for service, and a furnished home's list can be marked Still being settled so it can't go out by mistake. Signing with BoldSign: the Send with BoldSign window now says whose box is on which page, how to switch on the emailed code for each tenant, and to use Add Me for yourself. On your phone: sign in to Microsoft once and emails the apps send go straight from your work email, even with the computer off.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "d1f6b4ec86ef45ea2f791a69a9acc485b44d6173e6b2d547a31147cf7cb79053",
- "exeSize": 45841920,
- "macSha256": "7c0b0b29e74da32cce7b9b620b6eefda9258e7c604483cbb7a3a00639d1c11ff",
- "macSize": 89066480
+ "exeSha256": "d3be7c9c0f306d47c1273ba29f9a4b9b6ca570117577095bb7d6b11c2c13308d",
+ "exeSize": 45997056,
+ "macSha256": "ce780fa8a7f582fe089110605d833cf876a89482bdf0901de38d0a9f4939678c",
+ "macSize": 89347904
 }
