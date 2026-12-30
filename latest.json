@@ -1,13 +1,13 @@
 {
- "version": "7.19",
- "notes": "Invoices out is tidier, in two tabs: Invoices and Settings. On the Invoices tab: the buttons, the four boxes (click Overdue to list only the overdue ones), one bank line saying how far payments are checked with Add bank file (or drag your bank statements onto it, PDF or CSV, several at once), and each invoice on one line: number, who, date, amount and its status oval. Click the oval for everything you can do with it; click the line to see the details. The Settings tab holds the invoice details, your accountant's folder, which bank account is which and the bank statements folder.",
+ "version": "7.20",
+ "notes": "Invoices out: the status dropdown on a sent invoice now has Correct and resend… (a copy to fix; once you make the corrected one, the old one is cancelled with a credit note, and the new one's email says it replaces it and attaches that credit note) and Forgive what's owed… (Forgive the rest… on a part-paid one: a credit note for what's still owed, with its share of the GST; it then shows as Forgiven and nothing is owed). Cancelled and forgiven invoices have Email the credit note…. Nothing is emailed until you press Send. On your phone, the Invoices app is now Invoices out: the same list as the computer, with its boxes, bank line and Settings, even with the computer off; you can Check the payment… (Confirm or Not found) from the phone.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "6a0083ea76b702c7cd9c855a5b0e0f0e9b16ba978c6cd4989d3bb22971815dde",
- "exeSize": 45767168,
- "macSha256": "a405c2cb142f75569337338729a7fac9f9352b5aafbb83d9a367b097d4afdc5a",
- "macSize": 88902128
+ "exeSha256": "d1f6b4ec86ef45ea2f791a69a9acc485b44d6173e6b2d547a31147cf7cb79053",
+ "exeSize": 45841920,
+ "macSha256": "7c0b0b29e74da32cce7b9b620b6eefda9258e7c604483cbb7a3a00639d1c11ff",
+ "macSize": 89066480
 }
