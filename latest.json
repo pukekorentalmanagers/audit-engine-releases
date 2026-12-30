@@ -1,13 +1,13 @@
 {
- "version": "7.10",
- "notes": "A diary for each property. Click the notebook (on the toolbar, on a property's Activity Log, or in Before you leave on the phone) to write a diary note: it is stamped with the day and time and can't be changed later, like a policeman's notebook. Put a mistake right with a correction, or cross a note out (it stays, struck through). Star (★) a note the owner should see and mark it with the pūkeko for notes we'll want to come back to; automatic entries show ⚙, and the diary can be filtered by each mark. On the phone, Before you leave has the notebook instead of the note box, and an inspection can put a Diary summary in the report: only the starred notes since the last inspection.",
+ "version": "7.11",
+ "notes": "Book an inspection even when the notice rules aren't met. Every day from today on can be picked in the notice calendar: days that don't meet the rules have a small red corner, and picking one shows an alert with three choices: Change the day or time, The tenant agreed: go ahead (the email then says \"As we agreed\" and the agreement is recorded), or Go ahead anyway. The calendar and the window also say plainly which day is the first with full notice, why, and whether sending before 5 pm would give an earlier day. Pointing at a day shows its reason inside the calendar instead of running off the window.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "38631d00f22886d2bae3cd85b66f856f2c485a13bc02779fc47c724572288fe9",
- "exeSize": 44783104,
- "macSha256": "47618acd379cdf22965c6c1a1214de422c477028e1cb863ea2da059f713fdd79",
- "macSize": 86888528
+ "exeSha256": "35d43f71450c34a997853dbeb4b4f6de4099e62563205b02f1c925aa7a52562f",
+ "exeSize": 44801536,
+ "macSha256": "986ef3d41f27f7cb45b8e3eed64d3b67d90ded09ee5f29a02dd2101d391225d9",
+ "macSize": 86937808
 }
