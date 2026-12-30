@@ -1,13 +1,13 @@
 {
- "version": "7.21",
- "notes": "New page: Letting > Applicants and agreements. Each application has its own tab named after the people on it; drag the tabs into your order of preference (your top three go in the owner's report). Drop TPS application PDFs on it and people applying together come in as one application, with everything read shown beside the PDF to check first (birth dates and ID copies are never kept). Record a reference by pasting the referee's text or typing what they said on the phone. The agreement shows each tenant's email as an address for service, and a furnished home's list can be marked Still being settled so it can't go out by mistake. Signing with BoldSign: the Send with BoldSign window now says whose box is on which page, how to switch on the emailed code for each tenant, and to use Add Me for yourself. On your phone: sign in to Microsoft once and emails the apps send go straight from your work email, even with the computer off.",
+ "version": "7.22",
+ "notes": "Applicants on your phone: a new Applicants app shows your applicants in your order of preference and where each is up to. Ring a referee with one tap, put them on speaker and tap Yes, No, Mostly or Not sure, or type a few words or paste their text; it's kept as you type and reaches the computer when there's signal, even if the computer is off now. Change the order of preference on the phone too. The tenancy agreement for the owner's choice can be filled in on the phone; the computer makes it, you read every page on the phone with the places that need a look marked in colour (blue = check, green = fine, red = put right first), then tick and save. The marks are only on the screen, never on the agreement. Sending it to be signed stays on the computer. Also: tap the dot on the phone to see your PC's version and update the PC from the phone.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "d3be7c9c0f306d47c1273ba29f9a4b9b6ca570117577095bb7d6b11c2c13308d",
- "exeSize": 45997056,
- "macSha256": "ce780fa8a7f582fe089110605d833cf876a89482bdf0901de38d0a9f4939678c",
- "macSize": 89347904
+ "exeSha256": "ab8352f798249583356b162cb5fec3aabca546c56a8fb683921dc1a53ff9412d",
+ "exeSize": 46123008,
+ "macSha256": "0da32858d2488338e7d66975e9f7d11695595fbe2a800ffee926841ecf8a7a5f",
+ "macSize": 89616224
 }
