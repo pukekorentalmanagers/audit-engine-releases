@@ -1,13 +1,13 @@
 {
- "version": "7.36",
- "notes": "Each property now has a row of picture buttons along the top, on your PC and your phone: Work order (the same choices as in Inspections: a work order, a quote, or a work task on the PC), Diary (write in that property's diary), Email (a new email about the property) and Text. Text an owner or tenant from Audit Engine: pick a quick message, send it from your iPhone, and it's kept in the property's diary.",
+ "version": "7.37",
+ "notes": "Safer work orders. Every new work order, on your PC and your phone, now starts with the property and the tenants' contact details filled in, and the supplier and their email left blank, so it can't go to the wrong supplier by mistake. The email asks the supplier to contact the tenants directly to arrange a time, with at least 24 hours' notice and only between 8 am and 7 pm unless the tenants agree to another time. If the property has a key box code saved, there's a tick \"Include the key box code\"; if you send without ticking it, you're asked once to make sure. The form is now just Subject and Message. On the phone, the property's Work order button opens it. Also: done or removed lines fade away slowly with an Undo on more lists, and on the phone each work order shows how it's going, and you can slide it to Work done.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "f79a74d7b9ea876cd15739f2205a9426abafe833147275c74977a499ce6ac3af",
- "exeSize": 46566400,
- "macSha256": "c01dda25237c99178a9220c957df70f9fbe15fe27fa65478dcb87da07cef175e",
- "macSize": 90444352
+ "exeSha256": "10aaddfc39865d973c432b197758a98f558013f149c5523fd8d2d8d121042643",
+ "exeSize": 46600192,
+ "macSha256": "cb0e2ef340a10c7672b940f7d9a1946696a0fec4d04001e5e812b5862f8a5649",
+ "macSize": 90511360
 }
