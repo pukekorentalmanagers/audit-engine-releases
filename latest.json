@@ -1,13 +1,13 @@
 {
- "version": "7.28",
- "notes": "Market on the phone is now one big button for each town. Grey means it hasn't been done for a week: tap it, Safari opens the town's listings, and back in the app one button sends the page. The button turns green with a ping for each new listing and a chime when it's done, and each town has its own tab showing just the new listings. Listings the computer isn't sure about can now be checked on the phone, the filed one beside the new one, with Same house or Two houses. Throwing one away can always be undone. Also in this update: a Settings tab at the end of Work orders, Follow-ups, Market, Invoices received and Scan Man; put your phone apps in your own order (press and hold, then drag); swipe a line on Today to mark it done, and it fades away with Undo; Home shows short red words on an app when something wants a look; and the phone apps now fit iPads and Galaxy tablets.",
+ "version": "7.34",
+ "notes": "Invoices can now be made out to an owner's company. On the Owners page, Edit owner… has a new box, \"Our invoices made out to\": type the company there and every invoice and credit note to that owner shows the company, while the email still goes to the same address and still says Hi to the owner. You can see and change it on the owner's page on the phone too. A repeating invoice that is waiting picks up the company name; invoices already sent stay as they were.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "ae0845364c460dc2dd8b83cf6394c2a150ab5c23aad90ed6bf8775411859f551",
- "exeSize": 46466048,
- "macSha256": "02b3b66e9bf04c1deae961fb1c28d4b00010ec234e93fded730e1126032e70a9",
- "macSize": 90263024
+ "exeSha256": "8fb52c306464f9b345721df7512ea33472399c9084ec6688bd54e402384eb087",
+ "exeSize": 46499840,
+ "macSha256": "1a6a6bcc197482dc314a5bcb42ac53762db86202498d4b85359600f4adcba140",
+ "macSize": 90328800
 }
