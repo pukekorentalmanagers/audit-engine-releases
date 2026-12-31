@@ -1,13 +1,13 @@
 {
- "version": "7.37",
- "notes": "Safer work orders. Every new work order, on your PC and your phone, now starts with the property and the tenants' contact details filled in, and the supplier and their email left blank, so it can't go to the wrong supplier by mistake. The email asks the supplier to contact the tenants directly to arrange a time, with at least 24 hours' notice and only between 8 am and 7 pm unless the tenants agree to another time. If the property has a key box code saved, there's a tick \"Include the key box code\"; if you send without ticking it, you're asked once to make sure. The form is now just Subject and Message. On the phone, the property's Work order button opens it. Also: done or removed lines fade away slowly with an Undo on more lists, and on the phone each work order shows how it's going, and you can slide it to Work done.",
+ "version": "7.38",
+ "notes": "Owners' billing names come from the management agreement. The agreement now asks the owner who our invoices should be made out to (for example their company). When a signed agreement is on file, Audit Engine reads that line and puts the name on the owner's record by itself, ready for every invoice, with Undo on the owner's page. If it was read from a scan, the owner's page asks you to check it beside the agreement first. A name you've already typed is never replaced.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "10aaddfc39865d973c432b197758a98f558013f149c5523fd8d2d8d121042643",
- "exeSize": 46600192,
- "macSha256": "cb0e2ef340a10c7672b940f7d9a1946696a0fec4d04001e5e812b5862f8a5649",
- "macSize": 90511360
+ "exeSha256": "626477c9f9c20d1cae2fe0dfc4874e1b34455882679efa10a1841437d6790ae4",
+ "exeSize": 46635520,
+ "macSha256": "f8fe3a999375c6e48cd2b984209e06261d1775da7db9f308ac8bca347307be5f",
+ "macSize": 90593520
 }
