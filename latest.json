@@ -1,13 +1,13 @@
 {
- "version": "7.55",
- "notes": "Work order emails now say Hi to the person you deal with at each supplier, not the first word of the business name. Settings > Suppliers has two new columns for this: the person you deal with, and the name emails say Hi to. A name you change on your phone (\"Yes, from now on\") comes over to the PC by itself. The phone's Work orders and Quotes tabs always show each job's progress line now, even when the PC is off or older. A Work Task that's under your spending limit skips the owner's OK by itself, and you can add its cost from the phone. The law dates are checked to 1 January 2027: nothing has changed.",
+ "version": "7.56",
+ "notes": "Get today's bank data: each day (and each time Audit Engine starts) Today asks for today's bank data first. Its page shows the steps: open the bank, export the trust account, save it in your Bank Data folder (the folder's address is there to copy, with Open folder). Audit Engine then does the rest by itself: rent, bonds and invoice payments, and shows \"Bank data as at\". A quiet day's Westpac file with only one payment, or none, is no longer turned away. Also new: Money > Month-end report for Palace, each owner's invoices smallest first with a running total, beside the rent and commission, ready on Today in the first days of the month.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "4ac2459cd696a133a97d9a1fdb83fec0f398046e1f40f92b4a32298490e7add5",
- "exeSize": 47277056,
- "macSha256": "c7b12e64a49d84b286f3e71611a2a072dbd2f9c46f01cbea365104bcf4e086e2",
- "macSize": 91835472
+ "exeSha256": "e6a516e4693041236c59952d38900ec2c618dde5a44c8c5806a4d1901fa60829",
+ "exeSize": 47388160,
+ "macSha256": "4844130f9ab8648116082e76ccd91330fb604967013056d3424cd35314b3b258",
+ "macSize": 92051456
 }
