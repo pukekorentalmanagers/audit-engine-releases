@@ -1,13 +1,13 @@
 {
- "version": "7.25",
- "notes": "Invoices now go from your phone even when the computer is off. Once your phone is signed in to Microsoft (Emails from this phone), Check it shows the invoice's own number and Send it emails it straight away from your work email, with the same PDF the computer makes. The computer files it and records it the next time it's on. Waiting repeating invoices go the same way, and the phone's Today lists them. Invoices out on the computer explains any numbers that aren't on the list. Also: an easier first-time set-up for new users, and a picture on the phone's Microsoft sign-in if it asks for a passkey.",
+ "version": "7.28",
+ "notes": "Market on the phone is now one big button for each town. Grey means it hasn't been done for a week: tap it, Safari opens the town's listings, and back in the app one button sends the page. The button turns green with a ping for each new listing and a chime when it's done, and each town has its own tab showing just the new listings. Listings the computer isn't sure about can now be checked on the phone, the filed one beside the new one, with Same house or Two houses. Throwing one away can always be undone. Also in this update: a Settings tab at the end of Work orders, Follow-ups, Market, Invoices received and Scan Man; put your phone apps in your own order (press and hold, then drag); swipe a line on Today to mark it done, and it fades away with Undo; Home shows short red words on an app when something wants a look; and the phone apps now fit iPads and Galaxy tablets.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "d835a75a02446f37a0ba64cfa0fd7cd36d8ca3e0658e77bc28910abbb55a385c",
- "exeSize": 46294016,
- "macSha256": "4c4afa0840bf31fabea97fd8bc7f9ec492d19a06116b75f1a60e6166e9e6fa23",
- "macSize": 89913952
+ "exeSha256": "ae0845364c460dc2dd8b83cf6394c2a150ab5c23aad90ed6bf8775411859f551",
+ "exeSize": 46466048,
+ "macSha256": "02b3b66e9bf04c1deae961fb1c28d4b00010ec234e93fded730e1126032e70a9",
+ "macSize": 90263024
 }
