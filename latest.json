@@ -1,13 +1,13 @@
 {
- "version": "7.34",
- "notes": "Invoices can now be made out to an owner's company. On the Owners page, Edit owner… has a new box, \"Our invoices made out to\": type the company there and every invoice and credit note to that owner shows the company, while the email still goes to the same address and still says Hi to the owner. You can see and change it on the owner's page on the phone too. A repeating invoice that is waiting picks up the company name; invoices already sent stay as they were.",
+ "version": "7.35",
+ "notes": "More pages now have a Settings tab at the end of their tabs: Set up & run audit, All properties, Suppliers, Owners, Tenants, Checklists, Google reviews, Phone Apps and Make scans searchable. They're the same settings as on the Settings page, just next to the page they belong to. Turn on Edit (top right) to change them; it turns off by itself when you leave.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "8fb52c306464f9b345721df7512ea33472399c9084ec6688bd54e402384eb087",
- "exeSize": 46499840,
- "macSha256": "1a6a6bcc197482dc314a5bcb42ac53762db86202498d4b85359600f4adcba140",
+ "exeSha256": "e6a0a0a72dc5634f311836a8dfc6f085b03e16185a93465ca68e6db5562ee49a",
+ "exeSize": 46500864,
+ "macSha256": "b525132128c850e6e5dd29cc98e37108700f601d4143cfc23820e40d5551d233",
  "macSize": 90328800
 }
