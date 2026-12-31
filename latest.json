@@ -1,13 +1,13 @@
 {
- "version": "7.49",
- "notes": "Change a detail once and it changes everywhere. Fix the spelling of a tenant's, owner's or supplier's name, or their email, and open work orders, quotes, follow-ups, coming diary entries and invoices not yet sent all follow. Anything already sent or signed keeps its old wording. Old spellings are remembered, so rent paid under the old name still matches, and search and the supplier list still find them. On your phone, a change made in Your properties or Owners shows straight away in Invoices out, even with the PC off.",
+ "version": "7.50",
+ "notes": "Each property now has its own diary, on the PC and the phone. Tap Diary: every email sent, note, call, inspection report, notice and tenancy change for that home, newest first. Pick a time (this month, this year, any dates), a kind (emails, notices, reports, work orders, quotes, invoices, notes) or a person (the owner, each tenant past and present). Tap a line to see the email or open its document where it's filed: nothing is copied. Each line shows who may see it: ★ the owner, 🔑 the tenant, pūkeko just us. Codes, bank details and applicants' papers stay just us.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "b52348620ce162deb13cca777d54a3d674108e7b1eab9d2f9a9ccf7ca2b49405",
- "exeSize": 46836224,
- "macSha256": "a552ac56ada93023554c8802c16c3db315339941da8405f053f4997de1822000",
- "macSize": 90974160
+ "exeSha256": "b262fba0ef06d322b6f281dca3280ad7a965f418005790b3f89e9b2e3f5cff80",
+ "exeSize": 46918144,
+ "macSha256": "14d8885f12e04b67b6d9a222a3beed1860eaab2df57d7e600ac071492f307f76",
+ "macSize": 91123872
 }
