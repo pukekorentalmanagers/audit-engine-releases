@@ -1,13 +1,13 @@
 {
- "version": "7.47",
- "notes": "Fewer buttons, familiar signs. One round + at the top starts anything new, with this page's things first. Windows close with the ✕ at the top right (Cancel buttons are gone, except where something is sent, paid or deleted). Close program is in the menu under your name. On the phone, the ? is inside Settings, and the round + adds a work order, follow-up or invoice.",
+ "version": "7.48",
+ "notes": "A calmer property page. On your phone, press and hold a tenant's phone number or email to change it right there: the old one stays in sight until you tap Save, and a quick tap still rings. Text is now just the green bubble. Toggle visibility sits quietly at the very bottom. Email, Text, Work order and Diary tuck behind the round ⋯ beside the address: tap to roll them out, tap again to tuck them away, and they stay as you left them. On the PC the same ⋯ holds the property's buttons and what was under More.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "0abc3b5e23f14be5f88399634d8eb3851f3e2f667aba8e8e8876c1220fd7c484",
- "exeSize": 46780928,
- "macSha256": "2e604f9b09fb18b6506520bb342d6b3349a50e8dda3a5e3596b28a40619feac3",
+ "exeSha256": "e566fc4520e51790cb5cea69fff947e4103613041481e6ae7bd09e6e97efe5e8",
+ "exeSize": 46782976,
+ "macSha256": "bc97143cba7f581d7a6f4f25d4196b33fa496190ed178a51343d87056c595a0a",
  "macSize": 90875312
 }
