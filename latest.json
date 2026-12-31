@@ -1,13 +1,13 @@
 {
- "version": "7.46",
- "notes": "One sign for \"more\": the round ⋯ (three dots) now opens everything else you can do with a line, on the computer and the phone, in place of More ▾. Same menu, same place every time.",
+ "version": "7.47",
+ "notes": "Fewer buttons, familiar signs. One round + at the top starts anything new, with this page's things first. Windows close with the ✕ at the top right (Cancel buttons are gone, except where something is sent, paid or deleted). Close program is in the menu under your name. On the phone, the ? is inside Settings, and the round + adds a work order, follow-up or invoice.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "7e6fc9128bd1f5123ed0ce7274828818cf1e98a0087a2db252e310ea4963a0f4",
- "exeSize": 46779392,
- "macSha256": "76591d77b8f7ac2c756a8a09694a0adc00cc3d3bd3d262a842f61926604a073a",
- "macSize": 90858928
+ "exeSha256": "0abc3b5e23f14be5f88399634d8eb3851f3e2f667aba8e8e8876c1220fd7c484",
+ "exeSize": 46780928,
+ "macSha256": "2e604f9b09fb18b6506520bb342d6b3349a50e8dda3a5e3596b28a40619feac3",
+ "macSize": 90875312
 }
