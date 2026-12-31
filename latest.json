@@ -1,13 +1,13 @@
 {
- "version": "7.45",
- "notes": "Reminders now take you straight to the job. On the phone, tap a ping, the red words on Home, or a job on Today, and it opens that exact thing: the work order, the invoice, the house, or the job on Today. Bonds to lodge and legal deadlines (pet requests, fixed terms, Tribunal, notices to remedy) now show on the phone's Today, so a ping about one lands on it. On the computer, \"Lodge the bond\" opens that bond, a Bond Hub job opens that job, and a pet request opens that home's Pets window.",
+ "version": "7.46",
+ "notes": "One sign for \"more\": the round ⋯ (three dots) now opens everything else you can do with a line, on the computer and the phone, in place of More ▾. Same menu, same place every time.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "36f2c53f802a3a657d1d2860cc748a237f0a0777f92eae0ed68a7e8cbf4a261c",
- "exeSize": 46778368,
- "macSha256": "58c2eb55ebaaaf9fb6c7094bbf0698f37ae218add78cdea29256920d1afe2a36",
+ "exeSha256": "7e6fc9128bd1f5123ed0ce7274828818cf1e98a0087a2db252e310ea4963a0f4",
+ "exeSize": 46779392,
+ "macSha256": "76591d77b8f7ac2c756a8a09694a0adc00cc3d3bd3d262a842f61926604a073a",
  "macSize": 90858928
 }
