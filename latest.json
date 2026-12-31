@@ -1,13 +1,13 @@
 {
- "version": "7.52",
- "notes": "Every document filed for a property now has its own line in that property's diary: invoices, receipts, quotes, notices, certificates, agreements and old files, wherever they're filed and however they got there. Tap the line to open the document where it is (nothing is copied). Pick 📁 Filed to see just those. Applicants' papers stay just us. Also fixes a fault from 7.49 that could close Audit Engine when two lists were opened at the same moment.",
+ "version": "7.53",
+ "notes": "On your phone you can now press and hold a tenant's name to fix its spelling, the guarantor's name, and a smoke alarm's place or expiry date. Each one asks \"are you sure?\" first and shows the old and the new. A tenant's corrected name shows everywhere it's used, and Audit Engine still knows the old spelling. If the same detail was changed on the PC too, nothing is overwritten: it waits on the property page for you to pick. Where a line holds two details, holding it asks which one.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "11ac13878235842440ca8e4e2c7babbb45b0b46622c1e66b2de6623b3a487c8e",
- "exeSize": 46984704,
- "macSha256": "34eaa0f76db772fb312c74d91cc1648ea9a28c29edfa8fdc5e43efec43d072bf",
- "macSize": 91255712
+ "exeSha256": "f2f0e2428aa7315bc58fc3b9e5ea4e086d07b7576c9afb252e6bc0b21c7bfa37",
+ "exeSize": 47021568,
+ "macSha256": "f1a815c5452c24551b6b7c1aca37d167a225a3e53af15a0b8a6a4e046e299810",
+ "macSize": 91322336
 }
