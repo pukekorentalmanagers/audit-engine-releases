@@ -1,13 +1,13 @@
 {
- "version": "7.54",
- "notes": "New offices can put their own logo in when they first set up Audit Engine. Its colours are picked from the logo, or typed in exactly from a brand guide (hex, RGB or CMYK), or picked with an eyedropper. A small preview shows screens, reports, the phone and the application form in those colours. An office's own logo now also goes on its phones, its application form, and on a new iPhone's Home Screen icon. Your own copy looks the same as before. Owners' and tenants' emails in Outlook now go into each property's diary by themselves. The tenant app is built but stays switched off for now.",
+ "version": "7.55",
+ "notes": "Work order emails now say Hi to the person you deal with at each supplier, not the first word of the business name. Settings > Suppliers has two new columns for this: the person you deal with, and the name emails say Hi to. A name you change on your phone (\"Yes, from now on\") comes over to the PC by itself. The phone's Work orders and Quotes tabs always show each job's progress line now, even when the PC is off or older. A Work Task that's under your spending limit skips the owner's OK by itself, and you can add its cost from the phone. The law dates are checked to 1 January 2027: nothing has changed.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "7915e058684fa59e1940abb79dc8a50d11cdc48156073066f39174f5a580b385",
- "exeSize": 47261184,
- "macSha256": "82ecb369ca4e683853ced160942626ae4c37514b209a9b1a0950e957919ba44d",
- "macSize": 91802464
+ "exeSha256": "4ac2459cd696a133a97d9a1fdb83fec0f398046e1f40f92b4a32298490e7add5",
+ "exeSize": 47277056,
+ "macSha256": "c7b12e64a49d84b286f3e71611a2a072dbd2f9c46f01cbea365104bcf4e086e2",
+ "macSize": 91835472
 }
