@@ -1,13 +1,13 @@
 {
- "version": "7.53",
- "notes": "On your phone you can now press and hold a tenant's name to fix its spelling, the guarantor's name, and a smoke alarm's place or expiry date. Each one asks \"are you sure?\" first and shows the old and the new. A tenant's corrected name shows everywhere it's used, and Audit Engine still knows the old spelling. If the same detail was changed on the PC too, nothing is overwritten: it waits on the property page for you to pick. Where a line holds two details, holding it asks which one.",
+ "version": "7.54",
+ "notes": "New offices can put their own logo in when they first set up Audit Engine. Its colours are picked from the logo, or typed in exactly from a brand guide (hex, RGB or CMYK), or picked with an eyedropper. A small preview shows screens, reports, the phone and the application form in those colours. An office's own logo now also goes on its phones, its application form, and on a new iPhone's Home Screen icon. Your own copy looks the same as before. Owners' and tenants' emails in Outlook now go into each property's diary by themselves. The tenant app is built but stays switched off for now.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "f2f0e2428aa7315bc58fc3b9e5ea4e086d07b7576c9afb252e6bc0b21c7bfa37",
- "exeSize": 47021568,
- "macSha256": "f1a815c5452c24551b6b7c1aca37d167a225a3e53af15a0b8a6a4e046e299810",
- "macSize": 91322336
+ "exeSha256": "7915e058684fa59e1940abb79dc8a50d11cdc48156073066f39174f5a580b385",
+ "exeSize": 47261184,
+ "macSha256": "82ecb369ca4e683853ced160942626ae4c37514b209a9b1a0950e957919ba44d",
+ "macSize": 91802464
 }
