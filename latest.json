@@ -1,13 +1,13 @@
 {
- "version": "7.44",
- "notes": "The top of each property is tidier. Its four buttons are now in this order: Email, Text, Work order, Diary, on the computer and the phone. On the phone, the \"PC not in touch\" words are gone from Your properties and Owners, because the dot at the top right already shows it.",
+ "version": "7.45",
+ "notes": "Reminders now take you straight to the job. On the phone, tap a ping, the red words on Home, or a job on Today, and it opens that exact thing: the work order, the invoice, the house, or the job on Today. Bonds to lodge and legal deadlines (pet requests, fixed terms, Tribunal, notices to remedy) now show on the phone's Today, so a ping about one lands on it. On the computer, \"Lodge the bond\" opens that bond, a Bond Hub job opens that job, and a pet request opens that home's Pets window.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "fe90edbbf27a7bf942347293bc8eef8ed1d23e62ed0de0244ef0d6895dae2d90",
- "exeSize": 46771712,
- "macSha256": "36c9f2768d7b88617cf61d214e11a77f1cd3c60a6bb83eec33eb208fb3aa7e51",
- "macSize": 90858848
+ "exeSha256": "36f2c53f802a3a657d1d2860cc748a237f0a0777f92eae0ed68a7e8cbf4a261c",
+ "exeSize": 46778368,
+ "macSha256": "58c2eb55ebaaaf9fb6c7094bbf0698f37ae218add78cdea29256920d1afe2a36",
+ "macSize": 90858928
 }
