@@ -1,13 +1,13 @@
 {
- "version": "7.51",
- "notes": "Press and hold to change. On the phone, press and hold any detail that can change, on a property or an owner: it turns into a box right there, with the old one in sight until you Save. New on the phone: key notes, property notes, storeys, parking, the guarantor's phone and email, and the owner's notes. Codes and bank accounts still ask \"are you sure?\". Things that can't be changed there, like rent, dates and the bond, tell you why when you hold them. On the PC, double-click a detail (or right-click > Change…) to change it.",
+ "version": "7.52",
+ "notes": "Every document filed for a property now has its own line in that property's diary: invoices, receipts, quotes, notices, certificates, agreements and old files, wherever they're filed and however they got there. Tap the line to open the document where it is (nothing is copied). Pick 📁 Filed to see just those. Applicants' papers stay just us. Also fixes a fault from 7.49 that could close Audit Engine when two lists were opened at the same moment.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "0f0135587ed3177f67eae6d22596635da8c2f8956921063affaea3ec76ac2d1c",
- "exeSize": 46965760,
- "macSha256": "b9782c37117fa1df1152548062ba666dfb1e94f7ed7a0498a54788fb868e6435",
- "macSize": 91222832
+ "exeSha256": "11ac13878235842440ca8e4e2c7babbb45b0b46622c1e66b2de6623b3a487c8e",
+ "exeSize": 46984704,
+ "macSha256": "34eaa0f76db772fb312c74d91cc1648ea9a28c29edfa8fdc5e43efec43d072bf",
+ "macSize": 91255712
 }
