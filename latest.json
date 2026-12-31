@@ -1,13 +1,13 @@
 {
- "version": "7.38",
- "notes": "Owners' billing names come from the management agreement. The agreement now asks the owner who our invoices should be made out to (for example their company). When a signed agreement is on file, Audit Engine reads that line and puts the name on the owner's record by itself, ready for every invoice, with Undo on the owner's page. If it was read from a scan, the owner's page asks you to check it beside the agreement first. A name you've already typed is never replaced.",
+ "version": "7.39",
+ "notes": "Application details now carry through the whole tenancy. When a TPS application says they have pets, the tenancy details form asks what kind and how many, and those pets carry into the owner's pet answers. When an agreement has been made, Make them the tenants uses the names, phones and emails as printed on the agreement and shows what it took. A guarantor on the application is carried into the agreement maker (with their own signing box and BoldSign signer) and onto the tenancy record. The phone's property page now shows each tenant's emergency contact and the guarantor, with a Ring button.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "626477c9f9c20d1cae2fe0dfc4874e1b34455882679efa10a1841437d6790ae4",
- "exeSize": 46635520,
- "macSha256": "f8fe3a999375c6e48cd2b984209e06261d1775da7db9f308ac8bca347307be5f",
- "macSize": 90593520
+ "exeSha256": "2b4cebf5db22e4ddf68fcc45d14929c89c0f0c1a951f2da2dfe3df5aae171df1",
+ "exeSize": 46669312,
+ "macSha256": "e1bcdb5eb58f52b49a9f8516c511182a54890b95f8a5181e00b02fd36a7bd1b8",
+ "macSize": 90659280
 }
