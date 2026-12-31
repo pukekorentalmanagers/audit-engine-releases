@@ -1,13 +1,13 @@
 {
- "version": "7.48",
- "notes": "A calmer property page. On your phone, press and hold a tenant's phone number or email to change it right there: the old one stays in sight until you tap Save, and a quick tap still rings. Text is now just the green bubble. Toggle visibility sits quietly at the very bottom. Email, Text, Work order and Diary tuck behind the round ⋯ beside the address: tap to roll them out, tap again to tuck them away, and they stay as you left them. On the PC the same ⋯ holds the property's buttons and what was under More.",
+ "version": "7.49",
+ "notes": "Change a detail once and it changes everywhere. Fix the spelling of a tenant's, owner's or supplier's name, or their email, and open work orders, quotes, follow-ups, coming diary entries and invoices not yet sent all follow. Anything already sent or signed keeps its old wording. Old spellings are remembered, so rent paid under the old name still matches, and search and the supplier list still find them. On your phone, a change made in Your properties or Owners shows straight away in Invoices out, even with the PC off.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "e566fc4520e51790cb5cea69fff947e4103613041481e6ae7bd09e6e97efe5e8",
- "exeSize": 46782976,
- "macSha256": "bc97143cba7f581d7a6f4f25d4196b33fa496190ed178a51343d87056c595a0a",
- "macSize": 90875312
+ "exeSha256": "b52348620ce162deb13cca777d54a3d674108e7b1eab9d2f9a9ccf7ca2b49405",
+ "exeSize": 46836224,
+ "macSha256": "a552ac56ada93023554c8802c16c3db315339941da8405f053f4997de1822000",
+ "macSize": 90974160
 }
