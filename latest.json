@@ -1,13 +1,13 @@
 {
- "version": "7.39",
- "notes": "Application details now carry through the whole tenancy. When a TPS application says they have pets, the tenancy details form asks what kind and how many, and those pets carry into the owner's pet answers. When an agreement has been made, Make them the tenants uses the names, phones and emails as printed on the agreement and shows what it took. A guarantor on the application is carried into the agreement maker (with their own signing box and BoldSign signer) and onto the tenancy record. The phone's property page now shows each tenant's emergency contact and the guarantor, with a Ring button.",
+ "version": "7.43",
+ "notes": "A small update for the owner's own copy. Nothing changes for other offices.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "2b4cebf5db22e4ddf68fcc45d14929c89c0f0c1a951f2da2dfe3df5aae171df1",
- "exeSize": 46669312,
- "macSha256": "e1bcdb5eb58f52b49a9f8516c511182a54890b95f8a5181e00b02fd36a7bd1b8",
- "macSize": 90659280
+ "exeSha256": "01185f422ff048e1340870ff5928592d340d554e95679949217d37f3fb71d2f6",
+ "exeSize": 46771712,
+ "macSha256": "b3f7ae3385ee05828f0f46477aa459acdb6b66040f5361f9c876c2ed1fdd609d",
+ "macSize": 90858848
 }
