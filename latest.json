@@ -1,13 +1,13 @@
 {
- "version": "7.43",
- "notes": "A small update for the owner's own copy. Nothing changes for other offices.",
+ "version": "7.44",
+ "notes": "The top of each property is tidier. Its four buttons are now in this order: Email, Text, Work order, Diary, on the computer and the phone. On the phone, the \"PC not in touch\" words are gone from Your properties and Owners, because the dot at the top right already shows it.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "01185f422ff048e1340870ff5928592d340d554e95679949217d37f3fb71d2f6",
+ "exeSha256": "fe90edbbf27a7bf942347293bc8eef8ed1d23e62ed0de0244ef0d6895dae2d90",
  "exeSize": 46771712,
- "macSha256": "b3f7ae3385ee05828f0f46477aa459acdb6b66040f5361f9c876c2ed1fdd609d",
+ "macSha256": "36c9f2768d7b88617cf61d214e11a77f1cd3c60a6bb83eec33eb208fb3aa7e51",
  "macSize": 90858848
 }
