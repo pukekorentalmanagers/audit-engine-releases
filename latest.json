@@ -1,13 +1,13 @@
 {
- "version": "7.35",
- "notes": "More pages now have a Settings tab at the end of their tabs: Set up & run audit, All properties, Suppliers, Owners, Tenants, Checklists, Google reviews, Phone Apps and Make scans searchable. They're the same settings as on the Settings page, just next to the page they belong to. Turn on Edit (top right) to change them; it turns off by itself when you leave.",
+ "version": "7.36",
+ "notes": "Each property now has a row of picture buttons along the top, on your PC and your phone: Work order (the same choices as in Inspections: a work order, a quote, or a work task on the PC), Diary (write in that property's diary), Email (a new email about the property) and Text. Text an owner or tenant from Audit Engine: pick a quick message, send it from your iPhone, and it's kept in the property's diary.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "e6a0a0a72dc5634f311836a8dfc6f085b03e16185a93465ca68e6db5562ee49a",
- "exeSize": 46500864,
- "macSha256": "b525132128c850e6e5dd29cc98e37108700f601d4143cfc23820e40d5551d233",
- "macSize": 90328800
+ "exeSha256": "f79a74d7b9ea876cd15739f2205a9426abafe833147275c74977a499ce6ac3af",
+ "exeSize": 46566400,
+ "macSha256": "c01dda25237c99178a9220c957df70f9fbe15fe27fa65478dcb87da07cef175e",
+ "macSize": 90444352
 }
