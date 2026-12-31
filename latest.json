@@ -1,13 +1,13 @@
 {
- "version": "7.50",
- "notes": "Each property now has its own diary, on the PC and the phone. Tap Diary: every email sent, note, call, inspection report, notice and tenancy change for that home, newest first. Pick a time (this month, this year, any dates), a kind (emails, notices, reports, work orders, quotes, invoices, notes) or a person (the owner, each tenant past and present). Tap a line to see the email or open its document where it's filed: nothing is copied. Each line shows who may see it: ★ the owner, 🔑 the tenant, pūkeko just us. Codes, bank details and applicants' papers stay just us.",
+ "version": "7.51",
+ "notes": "Press and hold to change. On the phone, press and hold any detail that can change, on a property or an owner: it turns into a box right there, with the old one in sight until you Save. New on the phone: key notes, property notes, storeys, parking, the guarantor's phone and email, and the owner's notes. Codes and bank accounts still ask \"are you sure?\". Things that can't be changed there, like rent, dates and the bond, tell you why when you hold them. On the PC, double-click a detail (or right-click > Change…) to change it.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "b262fba0ef06d322b6f281dca3280ad7a965f418005790b3f89e9b2e3f5cff80",
- "exeSize": 46918144,
- "macSha256": "14d8885f12e04b67b6d9a222a3beed1860eaab2df57d7e600ac071492f307f76",
- "macSize": 91123872
+ "exeSha256": "0f0135587ed3177f67eae6d22596635da8c2f8956921063affaea3ec76ac2d1c",
+ "exeSize": 46965760,
+ "macSha256": "b9782c37117fa1df1152548062ba666dfb1e94f7ed7a0498a54788fb868e6435",
+ "macSize": 91222832
 }
