@@ -1,13 +1,13 @@
 {
- "version": "7.57",
- "notes": "Bank details on invoices: the name on the bank account is never filled in with the business name any more. If it isn't saved, Audit Engine asks for it before an invoice can be made, on the computer and the phone, because people can't pay when the name doesn't match the account. Change the account number and the old name is asked for again. Invoices out now lists unpaid invoices that went out with old bank details at the top, each with Correct and resend (a corrected copy with today's details; the old one is cancelled with a credit note, nothing is sent until you press Send) or ⋯ They're right as they are. The phone shows the same list.",
+ "version": "7.58",
+ "notes": "Bank details checked wherever they're typed or read: a calm line under the box says when a number can't be a real NZ account, when no name is saved for it, or when the same number is saved for someone else. A supplier's bill asking to be paid into a different account from the one saved gets a warning to ring them first, and a management agreement showing another account for the owner offers Ours is right or Use the agreement's (which still asks first). Audit Engine can't tell whose account a number is: only the bank can. Also: the phone keeps 20 invoice numbers for making invoices with the PC off, and Today says calmly when the PC has gone quiet; \"Did you mean ...@gmail.com?\" before an email goes to a mistyped address; the month-end report counts Holly's answers from the phone, and the phone's Month end has Copy my answers.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "9658cea32d43428e65f2df8b1ba984cd832cc63a33ed581d5cd56a391d7a10c8",
- "exeSize": 47397888,
- "macSha256": "b26138001e1cc624a4e3f124ed74436e6c0f16182b20bcefa4bd419d9e6ffa77",
- "macSize": 92084256
+ "exeSha256": "ea86661dd89da5c9dfaa872d7ecde32c3bfdba28fd3f97ad0a06063fb64f520d",
+ "exeSize": 47601664,
+ "macSha256": "149e3ef921f4c86e70446273a17d3d8f1ed4ec84a109d12cf4f5344c275e9592",
+ "macSize": 92432096
 }
