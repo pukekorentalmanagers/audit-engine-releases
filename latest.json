@@ -1,13 +1,13 @@
 {
- "version": "7.56",
- "notes": "Get today's bank data: each day (and each time Audit Engine starts) Today asks for today's bank data first. Its page shows the steps: open the bank, export the trust account, save it in your Bank Data folder (the folder's address is there to copy, with Open folder). Audit Engine then does the rest by itself: rent, bonds and invoice payments, and shows \"Bank data as at\". A quiet day's Westpac file with only one payment, or none, is no longer turned away. Also new: Money > Month-end report for Palace, each owner's invoices smallest first with a running total, beside the rent and commission, ready on Today in the first days of the month.",
+ "version": "7.57",
+ "notes": "Bank details on invoices: the name on the bank account is never filled in with the business name any more. If it isn't saved, Audit Engine asks for it before an invoice can be made, on the computer and the phone, because people can't pay when the name doesn't match the account. Change the account number and the old name is asked for again. Invoices out now lists unpaid invoices that went out with old bank details at the top, each with Correct and resend (a corrected copy with today's details; the old one is cancelled with a credit note, nothing is sent until you press Send) or ⋯ They're right as they are. The phone shows the same list.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "e6a516e4693041236c59952d38900ec2c618dde5a44c8c5806a4d1901fa60829",
- "exeSize": 47388160,
- "macSha256": "4844130f9ab8648116082e76ccd91330fb604967013056d3424cd35314b3b258",
- "macSize": 92051456
+ "exeSha256": "9658cea32d43428e65f2df8b1ba984cd832cc63a33ed581d5cd56a391d7a10c8",
+ "exeSize": 47397888,
+ "macSha256": "b26138001e1cc624a4e3f124ed74436e6c0f16182b20bcefa4bd419d9e6ffa77",
+ "macSize": 92084256
 }
