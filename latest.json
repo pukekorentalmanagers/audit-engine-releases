@@ -1,13 +1,13 @@
 {
- "version": "7.59",
- "notes": "No owner left without bank details by surprise: when a management agreement holds the owner's bank account, the phone and the PC show it as found, with a picture of where it's written, and one tap saves it once you've checked it (never by itself). Core details missing (an owner's bank account, email or phone; a home's address, insurance or management agreement; a tenancy's rent, rent day, start, bond or bond number; a tenant's name, mobile or email) now show as one red line on Today, with a page to fill them in or say they don't have one. On the phone, Owners and Properties say what each is missing.",
+ "version": "7.60",
+ "notes": "Suburbs go in the right town: Audit Engine now knows New Zealand's official list of suburbs and towns, so each Market rent suburb sits under its own town, and a word cut off at the edge of a listing picture (like \"Gisbo\") is never a town or a suburb. Listings that were filed under such a word earlier are moved to their real suburb by themselves, with Undo. Month end: the phone's list uses each owner's own agreed fee. Check it, then file it: a paid invoice can be marked \"Receipt (paid already)\" and goes to the Receipts folder for the accountant, on the PC and the phone. Suburbs and towns: sourced from the LINZ Data Service and licensed for reuse under the CC BY 4.0 licence.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "0b57647ec6b1116e8991fd1326c6ccd800eedf19bc47a7945fcfc1c2b3351a1d",
- "exeSize": 47674368,
- "macSha256": "7a715670674a55786de18dec1858ac8788e71200164bb8b2940f227e12ced383",
- "macSize": 92581040
+ "exeSha256": "dc95165952a12570d87910feff89a65101f8d19e27537759012dbc2195b557bb",
+ "exeSize": 47884800,
+ "macSha256": "bfa3e2195ee6ccf81ca1da619a471fa8a94e4bd4b4f789d06a91f816f6afe034",
+ "macSize": 92993184
 }
