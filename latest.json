@@ -1,13 +1,13 @@
 {
- "version": "7.58",
- "notes": "Bank details checked wherever they're typed or read: a calm line under the box says when a number can't be a real NZ account, when no name is saved for it, or when the same number is saved for someone else. A supplier's bill asking to be paid into a different account from the one saved gets a warning to ring them first, and a management agreement showing another account for the owner offers Ours is right or Use the agreement's (which still asks first). Audit Engine can't tell whose account a number is: only the bank can. Also: the phone keeps 20 invoice numbers for making invoices with the PC off, and Today says calmly when the PC has gone quiet; \"Did you mean ...@gmail.com?\" before an email goes to a mistyped address; the month-end report counts Holly's answers from the phone, and the phone's Month end has Copy my answers.",
+ "version": "7.59",
+ "notes": "No owner left without bank details by surprise: when a management agreement holds the owner's bank account, the phone and the PC show it as found, with a picture of where it's written, and one tap saves it once you've checked it (never by itself). Core details missing (an owner's bank account, email or phone; a home's address, insurance or management agreement; a tenancy's rent, rent day, start, bond or bond number; a tenant's name, mobile or email) now show as one red line on Today, with a page to fill them in or say they don't have one. On the phone, Owners and Properties say what each is missing.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "ea86661dd89da5c9dfaa872d7ecde32c3bfdba28fd3f97ad0a06063fb64f520d",
- "exeSize": 47601664,
- "macSha256": "149e3ef921f4c86e70446273a17d3d8f1ed4ec84a109d12cf4f5344c275e9592",
- "macSize": 92432096
+ "exeSha256": "0b57647ec6b1116e8991fd1326c6ccd800eedf19bc47a7945fcfc1c2b3351a1d",
+ "exeSize": 47674368,
+ "macSha256": "7a715670674a55786de18dec1858ac8788e71200164bb8b2940f227e12ced383",
+ "macSize": 92581040
 }
