@@ -1,13 +1,13 @@
 {
- "version": "7.65",
- "notes": "An urgent fix for using Audit Engine on a Mac. After an update, a Mac can stop letting Audit Engine open your office's files in OneDrive. Audit Engine now says so plainly on every page, with the steps to let it back in, and saves nothing and collects nothing from your phone until it can. On a Mac it no longer updates by itself: it tells you a new version is ready and you choose when. Afterwards your Mac asks to let Audit Engine into OneDrive again: click Allow. A file Audit Engine couldn't read is never saved over. Invoice numbers are now safe with the PC and the Mac both on: each keeps its own, so no number is given twice, and invoices made on the second computer use a higher set of numbers (Invoices out shows why there's a gap).",
+ "version": "7.66",
+ "notes": "One Jobs page for everything. Quotes, work orders and Work Tasks now sit together, each on the same five steps: Asked, Owner OK, Done, Invoice, Paid. A job waits under To send while it's being written or sent, then moves to Under way, where you can see exactly how far it has got. Click a job's name for its details. The same page is on the phone. Also: a Team page for sharing out who does what (it starts on One person, so nothing changes until you switch it on); Market rent now says plainly when a Mac won't let it open the listings folder; a Mac that joined the office no longer shows the office's own folders in the filing cabinet; and four small fixes found setting up the MacBook.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "b43d4cfda2836eb58bab39bd1ee23f2413bd4ac32862f81fb285c298929651db",
- "exeSize": 48372224,
- "macSha256": "50b694080cef9e1b4c80fc2a4b85bd422c8dbfcd2bc55b38c9f10591202dfe15",
- "macSize": 93953760
+ "exeSha256": "9f60ed3a3e24f7e5e5903c412c1828d12b01864357b5942f9325e51a9e246ee6",
+ "exeSize": 48472576,
+ "macSha256": "a48b05b29d37f91bbd6935f5e30b969df11fbda8e993f53516409bea7e985a66",
+ "macSize": 94169968
 }
