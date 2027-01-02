@@ -1,13 +1,13 @@
 {
- "version": "7.63",
- "notes": "You can now change an inspection after you've finished it. Open a saved inspection on your phone and change anything: it says Changed since it was sent, and the button becomes Send the update. It goes as the same inspection, not a second copy. On the PC, Unprocessed inspections shows Updated on the phone with a short list of what changed. Approve puts it where the first one was filed, and the first one is kept in Old Versions. If the owner already got the first report, that email stays as it was sent, and the new email is headed Updated: and says it replaces the earlier report.",
+ "version": "7.64",
+ "notes": "Sorting repairs after an inspection. On the phone the rating buttons are now Excellent, Good, Fair, Poor and N/A, ratings only. Tap the red Flag issue for review button on anything you want to decide later, or tap the three dots to send a work order, ask for a quote, add a work task or ask the owner straight away. Everything flagged waits on Review issues (Maintenance on the PC, and on the phone's Inspections page): choose a work order, a quote, a work task, ask the owner, monitor until the next inspection, or remove the flag. Work orders for the same supplier go in one email, each with its own numbered PDF. An inspection's report can't be sent until its flags are sorted, and it now says what's being done about each item and ends with a colour key. Also in this update: make and email the inspection report from your phone with the PC off, and a rough market rent guide in the owner's report.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "0c3a3e405a22a1151c1b9a05caf5cd21601670065ea8288e69fe27c80a02f46f",
- "exeSize": 48111616,
- "macSha256": "6be93ae892906b1851d169868272e13210309423cdf8eab7325467c4f96988f8",
- "macSize": 93456816
+ "exeSha256": "a2996c6d1b5f2eb56a783c3c2799ae62156915d90fc70215f5964c75c579a00b",
+ "exeSize": 48322560,
+ "macSha256": "f6aa2c20781665ed3427bc8871c05078da71187892c1d54eed2518488560dfdf",
+ "macSize": 93855200
 }
