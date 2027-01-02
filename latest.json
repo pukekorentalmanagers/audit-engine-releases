@@ -1,13 +1,13 @@
 {
- "version": "7.60",
- "notes": "Suburbs go in the right town: Audit Engine now knows New Zealand's official list of suburbs and towns, so each Market rent suburb sits under its own town, and a word cut off at the edge of a listing picture (like \"Gisbo\") is never a town or a suburb. Listings that were filed under such a word earlier are moved to their real suburb by themselves, with Undo. Month end: the phone's list uses each owner's own agreed fee. Check it, then file it: a paid invoice can be marked \"Receipt (paid already)\" and goes to the Receipts folder for the accountant, on the PC and the phone. Suburbs and towns: sourced from the LINZ Data Service and licensed for reuse under the CC BY 4.0 licence.",
+ "version": "7.61",
+ "notes": "360 photos: a new phone app takes your Insta360 photos, suggests the room for each, lets you look around, and cuts the ordinary photos you choose for the report (0 to 8 a room). The full 360 is kept untouched in the property's Photos folder, room by room, with a look-around copy you can open offline. Photo history: pick a property, a room and a date or range to see the inspection photos from then, on the PC and the phone. Follow-ups show what's happened on each one. Market listings: Audit Engine makes the Listing Data folder and tells the phone where it is. A plain start-up screen while Audit Engine opens.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "dc95165952a12570d87910feff89a65101f8d19e27537759012dbc2195b557bb",
- "exeSize": 47884800,
- "macSha256": "bfa3e2195ee6ccf81ca1da619a471fa8a94e4bd4b4f789d06a91f816f6afe034",
- "macSize": 92993184
+ "exeSha256": "2b4b26be259c2c2edf272e7ffe096d353e55a3ca0b74f57c54e1afa668313ea9",
+ "exeSize": 48059392,
+ "macSha256": "cc49a46d8f0964bdb92fc32342012e414a02fae46f6da5972a1a123122c4c394",
+ "macSize": 93356992
 }
