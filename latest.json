@@ -1,13 +1,13 @@
 {
- "version": "7.62",
- "notes": "Before you leave: every line now has a note box and a camera. A 'where is it' answer goes to the home's Where things are and a new welcome pack page with photos; a Look again answer goes on that item in the report; anything else goes in the home's diary as a private note, photos and all. Diary notes can hold photos. Inspections shows rooms not yet looked at in grey, has a 360 button on each room, and a room with a 360 photo waiting lights up blue so it isn't missed.",
+ "version": "7.63",
+ "notes": "You can now change an inspection after you've finished it. Open a saved inspection on your phone and change anything: it says Changed since it was sent, and the button becomes Send the update. It goes as the same inspection, not a second copy. On the PC, Unprocessed inspections shows Updated on the phone with a short list of what changed. Approve puts it where the first one was filed, and the first one is kept in Old Versions. If the owner already got the first report, that email stays as it was sent, and the new email is headed Updated: and says it replaces the earlier report.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "97030082052bfc0a8a4edf1b2501d802565290f0c37c063b84afbb2c353284c5",
- "exeSize": 48074240,
- "macSha256": "b9b38fa2a41d61015cc2a22e0c315d04dea2c47d475be330cd56f79e92ba4923",
- "macSize": 93389824
+ "exeSha256": "0c3a3e405a22a1151c1b9a05caf5cd21601670065ea8288e69fe27c80a02f46f",
+ "exeSize": 48111616,
+ "macSha256": "6be93ae892906b1851d169868272e13210309423cdf8eab7325467c4f96988f8",
+ "macSize": 93456816
 }
