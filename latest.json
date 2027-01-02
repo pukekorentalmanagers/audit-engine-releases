@@ -1,13 +1,13 @@
 {
- "version": "7.66",
- "notes": "One Jobs page for everything. Quotes, work orders and Work Tasks now sit together, each on the same five steps: Asked, Owner OK, Done, Invoice, Paid. A job waits under To send while it's being written or sent, then moves to Under way, where you can see exactly how far it has got. Click a job's name for its details. The same page is on the phone. Also: a Team page for sharing out who does what (it starts on One person, so nothing changes until you switch it on); Market rent now says plainly when a Mac won't let it open the listings folder; a Mac that joined the office no longer shows the office's own folders in the filing cabinet; and four small fixes found setting up the MacBook.",
+ "version": "7.67",
+ "notes": "Someone else can now do your inspections from their own phone. Switch it on in Inspections > Settings > \"Someone else does the inspections\" (it's off until you do). Their phone only gets the homes you give them, with no money, owners or other homes, the key box code only on the visit day, and its own lock (PIN and Face ID). They book the visits, your computer sends the notices, and their phone shows whether each notice went and by when it must go; it pings them if it didn't, and passes on the tenant's reply. You're told on Today if a booking goes past the cycle or a home isn't booked in time. You can turn their phone off at any time and the list clears itself.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "9f60ed3a3e24f7e5e5903c412c1828d12b01864357b5942f9325e51a9e246ee6",
- "exeSize": 48472576,
- "macSha256": "a48b05b29d37f91bbd6935f5e30b969df11fbda8e993f53516409bea7e985a66",
- "macSize": 94169968
+ "exeSha256": "e38b06947031bcad633496e8a3d42bdd3e79adf4688c49bc4db75baffb234984",
+ "exeSize": 48620544,
+ "macSha256": "f0d1bbfa489ac03696f867e783dff6bb21d30fc26eca3dbe69b9944eee01f738",
+ "macSize": 94451184
 }
