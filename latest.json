@@ -1,13 +1,13 @@
 {
- "version": "7.68",
- "notes": "Pin an icon… (right-click the toolbar) now shows each tool's icon just in front of its Pin button, and there's no limit of four: pin as many as fit on the bar. Also: new Inspections and Market rent pictures (PC and phone); the filing cabinet's right-click menu is tidier and starts with what's waiting; settings pages can be scrolled and looked at with Edit off, and property photos need no lock; a Mac no longer offers scans the PC already made searchable; a computer that joins the office finds its own accountant's and receipts folders, and won't file receipts in the wrong place before it knows them.",
+ "version": "7.71",
+ "notes": "One Reports page: every report in one place, at Modules > Business books > Reports (and + New > Report). It keeps count of how often each report is asked for and puts the most used at the top once a week; reports the law, the Tribunal, your accountant or an owner need are marked and never drop out of sight. Your picks are in: Monthly reports for Palace, end-of-month and custom reports, the section Report buttons and the viewing record buttons are hidden (Bring back at the foot of the page), and the year archive, the Work Orders sheet and Palace entry sheets are only made when you ask. Also: the phone's Home is now icons like an iPhone, with your own choice of apps on the top bar (press and hold to move them, Settings > Your apps), and a new Reports app on the phone; the Jobs page starts with Work order | Quote | Work Task at the top, then jobs waiting to finish and send, under way, and finished ones with their dates; an accepted quote fills in a work order ready to send.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "a8ba5ef565d32c4093cd218f7c0c2e7ae79fdb5efcd3a8f2b49e7b162bab3321",
- "exeSize": 48704512,
- "macSha256": "990d25776001374a69ac0da7445d2043f93896d2f1263b6419fa1a1b4914e496",
- "macSize": 94665552
+ "exeSha256": "f6005444e0fa091b52e4bec741559e8c83d63bab2f033aee49c6ba6a31cc8cba",
+ "exeSize": 48780288,
+ "macSha256": "45e5e0e93dfafea4d72da52eb3fccbda40dc687b99ec74b2362c309b3a92056d",
+ "macSize": 94814624
 }
