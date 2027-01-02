@@ -1,13 +1,13 @@
 {
- "version": "7.67",
- "notes": "Someone else can now do your inspections from their own phone. Switch it on in Inspections > Settings > \"Someone else does the inspections\" (it's off until you do). Their phone only gets the homes you give them, with no money, owners or other homes, the key box code only on the visit day, and its own lock (PIN and Face ID). They book the visits, your computer sends the notices, and their phone shows whether each notice went and by when it must go; it pings them if it didn't, and passes on the tenant's reply. You're told on Today if a booking goes past the cycle or a home isn't booked in time. You can turn their phone off at any time and the list clears itself.",
+ "version": "7.68",
+ "notes": "Pin an icon… (right-click the toolbar) now shows each tool's icon just in front of its Pin button, and there's no limit of four: pin as many as fit on the bar. Also: new Inspections and Market rent pictures (PC and phone); the filing cabinet's right-click menu is tidier and starts with what's waiting; settings pages can be scrolled and looked at with Edit off, and property photos need no lock; a Mac no longer offers scans the PC already made searchable; a computer that joins the office finds its own accountant's and receipts folders, and won't file receipts in the wrong place before it knows them.",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "e38b06947031bcad633496e8a3d42bdd3e79adf4688c49bc4db75baffb234984",
- "exeSize": 48620544,
- "macSha256": "f0d1bbfa489ac03696f867e783dff6bb21d30fc26eca3dbe69b9944eee01f738",
- "macSize": 94451184
+ "exeSha256": "a8ba5ef565d32c4093cd218f7c0c2e7ae79fdb5efcd3a8f2b49e7b162bab3321",
+ "exeSize": 48704512,
+ "macSha256": "990d25776001374a69ac0da7445d2043f93896d2f1263b6419fa1a1b4914e496",
+ "macSize": 94665552
 }
