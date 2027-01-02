@@ -1,13 +1,13 @@
 {
- "version": "7.64",
- "notes": "Sorting repairs after an inspection. On the phone the rating buttons are now Excellent, Good, Fair, Poor and N/A, ratings only. Tap the red Flag issue for review button on anything you want to decide later, or tap the three dots to send a work order, ask for a quote, add a work task or ask the owner straight away. Everything flagged waits on Review issues (Maintenance on the PC, and on the phone's Inspections page): choose a work order, a quote, a work task, ask the owner, monitor until the next inspection, or remove the flag. Work orders for the same supplier go in one email, each with its own numbered PDF. An inspection's report can't be sent until its flags are sorted, and it now says what's being done about each item and ends with a colour key. Also in this update: make and email the inspection report from your phone with the PC off, and a rough market rent guide in the owner's report.",
+ "version": "7.65",
+ "notes": "An urgent fix for using Audit Engine on a Mac. After an update, a Mac can stop letting Audit Engine open your office's files in OneDrive. Audit Engine now says so plainly on every page, with the steps to let it back in, and saves nothing and collects nothing from your phone until it can. On a Mac it no longer updates by itself: it tells you a new version is ready and you choose when. Afterwards your Mac asks to let Audit Engine into OneDrive again: click Allow. A file Audit Engine couldn't read is never saved over. Invoice numbers are now safe with the PC and the Mac both on: each keeps its own, so no number is given twice, and invoices made on the second computer use a higher set of numbers (Invoices out shows why there's a gap).",
  "exe": "Audit Engine.exe",
  "mac": "Audit Engine Mac",
  "revoked": [],
  "coming": [],
  "aiNotebook": "https://notebook.google.com/notebook/be0fe53b-f217-4ae0-b818-bb2df9c6d55d/preview",
- "exeSha256": "a2996c6d1b5f2eb56a783c3c2799ae62156915d90fc70215f5964c75c579a00b",
- "exeSize": 48322560,
- "macSha256": "f6aa2c20781665ed3427bc8871c05078da71187892c1d54eed2518488560dfdf",
- "macSize": 93855200
+ "exeSha256": "b43d4cfda2836eb58bab39bd1ee23f2413bd4ac32862f81fb285c298929651db",
+ "exeSize": 48372224,
+ "macSha256": "50b694080cef9e1b4c80fc2a4b85bd422c8dbfcd2bc55b38c9f10591202dfe15",
+ "macSize": 93953760
 }
